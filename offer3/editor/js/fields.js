@@ -23,7 +23,6 @@ const FIELDS = {
     { key: 'photo-cover', label: 'Cover photo',    type: 'photo', target: '.photo', size: '2480 × 3508 px' },
     { type: 'section', label: 'Per offer' },
     { key: 'city',         label: 'City',         type: 'text', def: 'Zreče' },
-    { key: 'country-name', label: 'Country',      type: 'text', def: 'Slovenia' },
     { key: 'h-pre',    label: 'Headline — before', type: 'text',     def: 'Train where ' },
     { key: 'h-blue',   label: 'Headline — blue',   type: 'text',     def: 'Alpine calm' },
     { key: 'h-mid',    label: 'Headline — middle', type: 'text',     def: ' meets' },

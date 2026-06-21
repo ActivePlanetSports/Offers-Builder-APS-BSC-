@@ -11,13 +11,13 @@ const state = {
 // Слайды по бренду (BSC не имеет swimming/athletics/basketball и некоторых менеджеров)
 const BRAND_META = {
   activeplanetsports: {
-    sports:       ['football', 'swimming', 'athletics', 'basketball'],
+    sports:       ['football', 'swimming', 'athletics', 'basketball', 'tennis'],
     managers:     ['oleg', 'diana', 'violetta'],
     has13:        ['oleg', 'diana', 'violetta'],
     readyManagers: ['oleg', 'diana', 'violetta'], // менеджеры с готовыми слайдами
   },
   bestcampsports: {
-    sports:        ['football', 'swimming', 'athletics', 'basketball'],
+    sports:        ['football', 'swimming', 'athletics', 'basketball', 'tennis'],
     managers:      ['oleg', 'diana', 'violetta'],
     has13:         ['oleg', 'diana', 'violetta'],
     readyManagers: ['oleg', 'diana', 'violetta'],
@@ -33,7 +33,7 @@ const PRICE_FILES = {
   triple:     '02triple-room.html',
 };
 
-const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball' };
+const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball', tennis: '🎾 Tennis' };
 const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta' };
 const PRICES_LABELS  = { standard: '2 цены', triple: '3 цены', '4prices': '4 цены', '5prices': '5 цен' };
 const BRAND_LABELS   = { activeplanetsports: 'ActivePlanet Sports', bestcampsports: 'BestSportCamps' };
@@ -117,7 +117,7 @@ function getSlides() {
 function renderSlideNav() {
   const nav    = document.getElementById('slide-nav');
   const slides = getSlides();
-  nav.innerHTML = '<div class="nav-label">Слайды</div>';
+  nav.innerHTML = '<div class="nav-label">Pages</div>';
 
   if (state.slide >= slides.length) state.slide = 0;
 

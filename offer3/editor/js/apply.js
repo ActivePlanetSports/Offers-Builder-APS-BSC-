@@ -10,7 +10,7 @@ const COUNTRY_FLAGS_APPLY = {
 // ── Page 1: class-based apply ──
 
 const SPORT_PREFIX = {
-  football:   'Football Soccer Camps in',
+  football:   'Football Camps in',
   swimming:   'Swimming Camps in',
   athletics:  'Athletics Camps in',
   basketball: 'Basketball Camps in',

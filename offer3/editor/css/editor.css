@@ -619,7 +619,7 @@ textarea.field-input {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  font-weight: 700;
+
 }
 
 .meta-chip--add {

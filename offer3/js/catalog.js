@@ -173,7 +173,7 @@ function render() {
   const container = document.getElementById('cards');
   const counter   = document.getElementById('count-total');
 
-  counter.textContent = offers.length ? `${visible.length} / ${offers.length}` : '';
+  counter.textContent = offers.length ? `(${visible.length} / ${offers.length})` : '';
   container.innerHTML = '';
 
   if (visible.length === 0) {
@@ -326,15 +326,17 @@ async function createOffer() {
     + '&created=' + enc(now);
 }
 
-document.getElementById('btn-create').addEventListener('click', createOffer);
+if (document.getElementById('btn-create')) {
+  document.getElementById('btn-create').addEventListener('click', createOffer);
+}
 
 // ── Автогенерация названия ──
 
 function autoNameValue() {
-  const brand   = document.getElementById('m-brand').value;
-  const sport   = document.getElementById('m-sport').value;
-  const country = document.getElementById('m-country').value;
-  const lang    = document.getElementById('m-lang').value;
+  const brand   = (document.getElementById('m-brand')   || {}).value || 'aps';
+  const sport   = (document.getElementById('m-sport')   || {}).value || 'football';
+  const country = (document.getElementById('m-country') || {}).value || '';
+  const lang    = (document.getElementById('m-lang')    || {}).value || 'EN';
   const sLabel  = { football: 'Football-Soccer', swimming: 'Swimming', athletics: 'Athletics', basketball: 'Basketball' }[sport] || cap(sport);
   const cLabel  = { slovenia: 'Slovenia' }[country] || cap(country);
   return (brand + '-offer-' + sLabel + '-' + cLabel + '-' + new Date().getFullYear() + '-' + lang).toLowerCase();
@@ -342,12 +344,14 @@ function autoNameValue() {
 
 function autoName() {
   const field = document.getElementById('m-name');
-  if (!field._edited) field.value = autoNameValue();
+  if (field && !field._edited) field.value = autoNameValue();
 }
 
-document.getElementById('m-name').addEventListener('input', function () {
-  this._edited = this.value.trim() !== '';
-});
+if (document.getElementById('m-name')) {
+  document.getElementById('m-name').addEventListener('input', function () {
+    this._edited = this.value.trim() !== '';
+  });
+}
 
 ['m-sport', 'm-country', 'm-lang', 'm-brand'].forEach(id => {
   const el = document.getElementById(id);
@@ -434,4 +438,3 @@ function updateCounts() {
 // ── Запуск ──
 
 loadOffers();
-autoName();

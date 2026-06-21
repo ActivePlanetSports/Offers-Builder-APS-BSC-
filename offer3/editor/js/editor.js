@@ -30,15 +30,11 @@ var COUNTRY_NAMES = {
 function autoFillCountry(countryKey) {
   var name = COUNTRY_NAMES[countryKey] || (countryKey.charAt(0).toUpperCase() + countryKey.slice(1));
 
-  // Auto-fill country-name input
+  // Auto-fill country-name in fieldData (apply happens via loadSlide onload)
+  if (!fieldData[1]) fieldData[1] = {};
+  fieldData[1]['country-name'] = name;
   var countryInput = document.getElementById('field-1-country-name');
-  if (countryInput) {
-    countryInput.value = name;
-    if (!fieldData[1]) fieldData[1] = {};
-    fieldData[1]['country-name'] = name;
-    scheduleApply(1);
-    scheduleSave();
-  }
+  if (countryInput) countryInput.value = name;
 
   // Highlight city input as a hint
   var cityInput = document.getElementById('field-1-city');
@@ -677,7 +673,5 @@ document.getElementById('btn-pdf').addEventListener('click', function() {
     + '&prices='  + encodeURIComponent(prices);
   window.open(url, '_blank');
 });
-
-// ── Start ──
 
 init();
