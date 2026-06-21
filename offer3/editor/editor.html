@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор оффера · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="../index.html" class="header-brand">
+      <img src="../img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet" class="header-logo">
+    </a>
+    <div class="header-offer">
+      <span class="header-offer-label">Name / PDF filename</span>
+      <div class="header-offer-input-wrap">
+        <span class="header-offer-prefix" id="offer-prefix">aps-</span>
+        <input class="header-offer-input" id="offer-title" type="text" placeholder="offer-name">
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Digital Product</span>
+      <div class="header-chips" id="chips-brand">
+        <button class="header-chip" data-brand="aps">Active Planet Sports</button>
+        <button class="header-chip" data-brand="bsc">Best Sport Camps</button>
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Manager</span>
+      <div class="header-chips" id="chips-manager">
+        <button class="header-chip" data-manager="oleg">Oleg</button>
+        <button class="header-chip" data-manager="diana">Diana</button>
+        <button class="header-chip" data-manager="violetta">Violetta</button>
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Language</span>
+      <div class="header-chips" id="chips-lang">
+        <button class="header-chip" data-lang="EN">EN</button>
+        <button class="header-chip" data-lang="DE">DE</button>
+        <button class="header-chip header-chip--add" id="btn-add-lang">+ Add</button>
+      </div>
+      <input class="meta-add-input" id="input-lang" placeholder="FR, ES..." class="hidden">
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-dates">
+      <div class="header-date-item">
+        <span class="header-date-label">Created</span>
+        <span class="header-date-val" id="meta-created">—</span>
+      </div>
+      <div class="header-date-item">
+        <span class="header-date-label">Modified</span>
+        <span class="header-date-val" id="meta-modified">—</span>
+      </div>
+    </div>
+    <div class="header-actions-zone">
+      <a class="btn-header btn-header--ghost" href="../catalog.html">
+        <img src="../img/svg-icons/catalog.svg" alt="">
+        Каталог
+      </a>
+      <button class="btn-header btn-header--ghost" id="btn-pdf">
+        <img src="../img/svg-icons/pdf.svg" alt="">
+        PDF
+      </button>
+      <button class="btn-header" id="btn-save">
+        <img src="../img/svg-icons/create.svg" alt="">
+        Сохранить
+      </button>
+    </div>
+  </header>
+
+  <div class="editor-body">
+
+    <!-- Left panel: offer meta -->
+    <div class="right-panel">
+      <div class="right-scroll">
+
+        <div class="panel-section-label panel-section-label--mt">Sport</div>
+        <div class="meta-chips" id="chips-sport">
+          <button class="meta-chip" data-sport="football">⚽ Football Soccer</button>
+          <button class="meta-chip" data-sport="swimming">🏊 Swimming</button>
+          <button class="meta-chip" data-sport="athletics">🏃 Athletics</button>
+          <button class="meta-chip" data-sport="basketball">🏀 Basketball</button>
+          <button class="meta-chip meta-chip--add" id="btn-add-sport">+ Add</button>
+        </div>
+        <input class="meta-add-input" id="input-sport" placeholder="Sport name" class="hidden">
+
+        <div class="panel-section-label">Country</div>
+        <div id="chips-country">
+
+          <div class="continent-label" data-continent-label="europe">Europe</div>
+          <div class="meta-chips" data-continent="europe">
+            <button class="meta-chip" data-country="cyprus"><img class="flag-icon" src="../img/svg-icons/flags/flag-cy.svg" alt="">Cyprus</button>
+            <button class="meta-chip" data-country="denmark"><img class="flag-icon" src="../img/svg-icons/flags/flag-dk.svg" alt="">Denmark</button>
+            <button class="meta-chip" data-country="estonia"><img class="flag-icon" src="../img/svg-icons/flags/flag-ee.svg" alt="">Estonia</button>
+            <button class="meta-chip" data-country="finland"><img class="flag-icon" src="../img/svg-icons/flags/flag-fi.svg" alt="">Finland</button>
+            <button class="meta-chip" data-country="germany"><img class="flag-icon" src="../img/svg-icons/flags/flag-de.svg" alt="">Germany</button>
+            <button class="meta-chip" data-country="hungary"><img class="flag-icon" src="../img/svg-icons/flags/flag-hu.svg" alt="">Hungary</button>
+            <button class="meta-chip" data-country="ireland"><img class="flag-icon" src="../img/svg-icons/flags/flag-ie.svg" alt="">Ireland</button>
+            <button class="meta-chip" data-country="italy"><img class="flag-icon" src="../img/svg-icons/flags/flag-it.svg" alt="">Italy</button>
+            <button class="meta-chip" data-country="poland"><img class="flag-icon" src="../img/svg-icons/flags/flag-pl.svg" alt="">Poland</button>
+            <button class="meta-chip" data-country="portugal"><img class="flag-icon" src="../img/svg-icons/flags/flag-pt.svg" alt="">Portugal</button>
+            <button class="meta-chip" data-country="slovakia"><img class="flag-icon" src="../img/svg-icons/flags/flag-sk.svg" alt="">Slovakia</button>
+            <button class="meta-chip" data-country="slovenia"><img class="flag-icon" src="../img/svg-icons/flags/flag-si.svg" alt="">Slovenia</button>
+            <button class="meta-chip" data-country="spain"><img class="flag-icon" src="../img/svg-icons/flags/flag-es.svg" alt="">Spain</button>
+            <button class="meta-chip" data-country="ukraine"><img class="flag-icon" src="../img/svg-icons/flags/flag-ua.svg" alt="">Ukraine</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="europe">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="europe" placeholder="Country name" class="hidden">
+
+          <div class="continent-label" data-continent-label="asia">Asia</div>
+          <div class="meta-chips" data-continent="asia">
+            <button class="meta-chip meta-chip--add" data-add-continent="asia">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="asia" placeholder="Country name" class="hidden">
+
+          <div class="continent-label" data-continent-label="middleeast">Middle East</div>
+          <div class="meta-chips" data-continent="middleeast">
+            <button class="meta-chip meta-chip--add" data-add-continent="middleeast">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="middleeast" placeholder="Country name" class="hidden">
+
+          <div class="continent-label" data-continent-label="africa">Africa</div>
+          <div class="meta-chips" data-continent="africa">
+            <button class="meta-chip" data-country="egypt"><img class="flag-icon" src="../img/svg-icons/flags/flag-eg.svg" alt="">Egypt</button>
+            <button class="meta-chip" data-country="ethiopia"><img class="flag-icon" src="../img/svg-icons/flags/flag-et.svg" alt="">Ethiopia</button>
+            <button class="meta-chip" data-country="mauritius"><img class="flag-icon" src="../img/svg-icons/flags/flag-mu.svg" alt="">Mauritius</button>
+            <button class="meta-chip" data-country="southafrica"><img class="flag-icon" src="../img/svg-icons/flags/flag-za.svg" alt="">South Africa</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="africa">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="africa" placeholder="Country name" class="hidden">
+
+          <div class="continent-label" data-continent-label="americas">Americas</div>
+          <div class="meta-chips" data-continent="americas">
+            <button class="meta-chip meta-chip--add" data-add-continent="americas">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="americas" placeholder="Country name" class="hidden">
+
+          <div class="continent-label" data-continent-label="oceania">Oceania</div>
+          <div class="meta-chips" data-continent="oceania">
+            <button class="meta-chip meta-chip--add" data-add-continent="oceania">+ Add</button>
+          </div>
+          <input class="meta-add-input" data-continent-input="oceania" placeholder="Country name" class="hidden">
+
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="slide-col">
+      <div class="slide-wrap" id="slide-wrap">
+        <div class="slide-scale" id="slide-scale">
+          <iframe id="slide-frame" scrolling="no" title="Слайд"></iframe>
+        </div>
+      </div>
+      <nav id="page-nav" class="page-nav-bar"></nav>
+    </div>
+
+    <!-- Right panel: fields -->
+    <div class="left-panel">
+      <div class="fields-panel" id="fields-panel">
+        <div class="no-fields">Загрузка...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="js/fields.js"></script>
+  <script src="js/apply.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

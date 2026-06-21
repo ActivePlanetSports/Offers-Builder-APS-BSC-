@@ -1,0 +1,308 @@
+/* ============================================================
+   GLOBAL — reset, variables, body
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.offer-label      { display: flex; align-items: center; gap: 6px; }
+.flag-offer       { width: 18px; height: 12px; flex-shrink: 0; vertical-align: middle; }
+.flag-contact     { width: 20px; height: 15px; border-radius: 2px; flex-shrink: 0; }
+.h-accent-blue    { color: var(--b); }
+.h-accent-orange  { color: var(--o); }
+.p07-photos-row   { height: 155px; }
+.p07-ph--sq       { flex: none; width: 155px; }
+.p07-ph--third    { flex: none; width: calc(33.33% - 6px); }
+.p07-ph--third-sm { flex: none; width: calc(33.33% - 4px); }
+.sec-divider      { border-top: 1px solid rgba(0,0,0,.07); padding-top: 32px; }
+.contact-row--last { border-bottom: none; }
+.c-ico-sm         { width: 12px; height: 12px; opacity: .5; }
+.c-ico-md         { width: 15px; height: 15px; opacity: .5; }
+.c-ico-app        { width: 20px; height: 20px; }
+.c-ico-ig         { width: 14px; height: 14px; border-radius: 3px; opacity: .8; }
+.c-social-lbl     { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); width: 72px; flex-shrink: 0; }
+.h-stars          { font-family: 'Inter', sans-serif; font-weight: 800; }
+.c-val--lg        { font-size: 15px; font-weight: 500; width: auto; }
+.c-val--md        { font-size: 14px; }
+.c-val--sm        { font-size: 13px; }
+
+:root {
+  --o: #F39540;
+  --g: #95C032;
+  --b: #5BBCE4;
+  --navy: #060e16;
+  --ink: #1A1F2E;
+  --muted: #7A8799;
+  --W: 595px;
+  --H: 842px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #111;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   LAYOUT — frame, page, logo, header, footer
+   ============================================================ */
+
+.frame--dark { width:var(--W);height:var(--H);position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 48px 120px rgba(0,0,0,.9);border-radius:2px; }
+.frame--light { width:var(--W);height:var(--H);position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 32px 80px rgba(0,0,0,.5);border-radius:2px; }
+.page { width:100%;height:100%;display:flex;flex-direction:column;background:#fff; }
+.logo { height:44px;width:auto;display:block; }
+.hdr { display:flex;justify-content:space-between;align-items:center;padding:24px 44px 20px;flex-shrink:0;border-bottom:1px solid rgba(0,0,0,.07); }
+.hdr-section { font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); }
+.ftr { display:flex;align-items:center;gap:8px;flex-shrink:0;margin-top:auto;padding:16px 44px 24px; }
+.ftr--spaced { padding:24px 44px 28px; }
+.ftr--p28 { padding-bottom:28px; }
+.ftr--p15 { padding:10px 44px 32px; }
+.ftr-line { flex:1;height:1px;background:rgba(0,0,0,.08); }
+.ftr-num { font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:rgba(0,0,0,.2);letter-spacing:.06em;flex-shrink:0; }
+
+/* ============================================================
+   P01 — COVER
+   ============================================================ */
+
+.ui-top { display:flex;align-items:center;gap:16px;margin-bottom:24px; }
+.brand { font-size:15px;font-weight:600;color:#fff; }
+.brand em { color:var(--o);font-style:normal; }
+.meta { font-size:10px;color:rgba(255,255,255,.22);letter-spacing:.1em;text-transform:uppercase; }
+.cover { width:100%;height:100%;position:relative;background:#060e16;overflow:hidden; }
+.photo { position:absolute;inset:0; }
+.photo--football  { background:url(../../img/p01-cover/p01-cover-bg-2480x3508-football.jpg)  center/cover no-repeat; }
+.photo--swimming  { background:url(../../img/p01-cover/p01-cover-bg-2480x3508-swimming.jpg)  center/cover no-repeat; }
+.photo--athletics { background:url(../../img/p01-cover/p01-cover-bg-2480x3508-athletics.jpg) center/cover no-repeat; }
+.photo::before,.photo::after { display:none; }
+.overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,22,1) 0%,rgba(6,14,22,.99) 20%,rgba(6,14,22,.88) 38%,rgba(6,14,22,.55) 54%,rgba(6,14,22,.15) 68%,transparent 82%),linear-gradient(to bottom,rgba(6,14,22,.82) 0%,rgba(6,14,22,.4) 18%,transparent 36%); }
+.content { position:absolute;inset:0;display:flex;flex-direction:column;padding:44px; }
+.top-bar { display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0; }
+.contacts { display:flex;flex-direction:column;gap:8px;align-items:flex-end; }
+.c-row { display:flex;align-items:center;gap:4px; }
+.c-row a { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:rgba(255,255,255,.58);letter-spacing:.06em;text-decoration:none; }
+.c-row a:hover { color:rgba(255,255,255,.85); }
+.ico { width:14px;height:14px;opacity:.6;flex-shrink:0;display:block;filter:invert(1); }
+.cyp { font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:rgba(255,255,255,.25);letter-spacing:0; }
+.mid { flex:1; }
+.bottom { flex-shrink:0; }
+.offer-label { font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:14px; }
+.h-main { display:block;font-family:'Playfair Display',serif;font-size:46px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.15;margin-bottom:18px; }
+.h-creds { display:flex;flex-direction:column;gap:6px;margin-bottom:24px; }
+.h-cred { font-family:'Inter',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px;letter-spacing:.02em; }
+.h-cred::before { content:'';display:inline-block;width:14px;height:1px;background:rgba(255,255,255,.3);flex-shrink:0; }
+.h-pills { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px; }
+.h-pill { display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:8px 24px; }
+.h-pill-val { font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em;line-height:1.2; }
+.h-pill-sub { font-family:'Inter',sans-serif;font-size:10px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.04em; }
+.h-flag { width:28px;height:19px;margin-left:10px;align-self:center;margin-bottom:3px;border-radius:2px;overflow:hidden;flex-shrink:0; }
+.bottom-bar { display:flex;align-items:center;gap:8px;margin-top:44px; }
+.bottom-line { flex:1;height:1px;background:rgba(255,255,255,.08); }
+.pg-num { font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:rgba(255,255,255,.22);letter-spacing:.06em;flex-shrink:0; }
+
+/* ============================================================
+   P02 — PRICES
+   ============================================================ */
+
+.p02-body { flex:1;padding:36px 44px 0;overflow:hidden;display:flex;flex-direction:column;gap:28px; }
+.meta-row { display:flex;gap:0;border-bottom:1px solid rgba(0,0,0,.07);padding-bottom:28px; }
+.meta-col { flex:1; }
+.meta-col+.meta-col { border-left:1px solid rgba(0,0,0,.07);padding-left:32px; }
+.meta-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px; }
+.meta-value { font-family:'Inter',sans-serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.4; }
+.meta-sub { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);margin-top:4px; }
+.section-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px; }
+.price-cards { display:flex;gap:14px;margin-bottom:12px; }
+.price-card { flex:1;border-radius:0 10px 10px 0;padding:18px 20px;background:#F2F8E6;border:1px solid rgba(149,192,50,.2);border-left:3px solid var(--g); }
+.price-card-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:10px; }
+.price-card-label--sm { font-size:13px; }
+.price-amount { font-family:'Inter',sans-serif;font-size:44px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.02em; }
+.price-currency { font-family:'Inter',sans-serif;font-size:20px;font-weight:400;color:var(--muted);margin-right:4px; }
+.price-unit { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);margin-top:5px; }
+.price-notes { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);line-height:1.7; }
+.support-v2 { border-left:3px solid var(--b);background:#EAF6FD;border-radius:0 8px 8px 0;padding:12px 16px;font-family:'Inter',sans-serif;font-size:14px;font-weight:400;color:var(--ink);line-height:1.5; }
+.two-col { display:grid;grid-template-columns:1fr 1fr;gap:0 32px;flex:1; }
+.col-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.07); }
+.col-label--sm { font-size:11px; }
+.bullet-list { display:flex;flex-direction:column;gap:8px; }
+.bullet-item { display:flex;align-items:flex-start;gap:10px; }
+.bullet-dot { width:4px;height:4px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:6px; }
+.bullet-text { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--ink);line-height:1.55; }
+
+/* ============================================================
+   P03 — TRAINING & TRANSFERS
+   ============================================================ */
+
+.p03-body { flex:1;padding:28px 44px 0;overflow:hidden;display:flex;flex-direction:column;gap:24px; }
+.sec-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:12px; }
+.bullet-grid { display:grid;grid-template-columns:1fr 1fr;gap:6px 24px; }
+.bullet-grid .bullet-dot { margin-top:7px; }
+.bullet-grid .bullet-text { line-height:1.5; }
+.price-row { display:flex;gap:14px; }
+.price-row .price-card { padding:14px 16px; }
+.price-row .price-amount { font-size:24px; }
+.price-row .price-currency { font-size:16px; }
+.price-note { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);margin-top:5px;line-height:1.5; }
+.transfer-block { border-left:3px solid var(--b);background:#EAF6FD;border-radius:0 10px 10px 0;padding:14px 16px; }
+.transfer-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--b);margin-bottom:6px; }
+.transfer-route { font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:4px; }
+.transfer-note { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted); }
+
+/* ============================================================
+   P04 — TRAINING FACILITIES
+   ============================================================ */
+
+.p04-photo-main { width:100%;height:220px;flex-shrink:0;background:url(../../img/p04-facilities/p04-main-field-2480x920.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative; }
+.p04-photo-main::before { content:'';position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 28px,transparent 28px,transparent 56px); }
+.p04-body { padding:32px 44px 0;overflow:hidden;display:flex;flex-direction:column;gap:12px; }
+.page-title { font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;margin-bottom:12px; }
+.page-title--wide { margin-bottom:20px; }
+.page-title--sm { font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:8px; }
+.para { font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--ink);line-height:1.7; }
+.photo-row { display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-shrink:0;margin-top:32px; }
+.photo-row--sm { margin-top:16px; }
+.photo-sm { height:180px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:10px 12px;position:relative;background:#1a1f2e;background-size:cover;background-position:center; }
+.photo-sm--sm { height:150px; }
+.photo-sm::after { content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,rgba(0,0,0,.1) 50%,transparent 100%);border-radius:10px; }
+.photo-sm-caption { position:relative;z-index:1;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:#fff;line-height:1.35; }
+.photo-sm-icon { font-size:20px;opacity:.4;position:absolute;top:50%;left:50%;transform:translate(-50%,-70%); }
+.photo-sm-label { display:none; }
+.photo-sm-size { position:absolute;z-index:1;top:10px;right:12px;font-family:'Inter',sans-serif;font-size:8px;color:rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:2px 6px;border-radius:3px; }
+#photo-pitch { background:url(../../img/p04-facilities/p04-pitch-1190x750.jpg) center/cover no-repeat; }
+#photo-gym { background:url(../../img/p04-facilities/p04-gym-1190x750.jpg) center/cover no-repeat; }
+
+/* ============================================================
+   P05 P07 P08 — PHOTO PAGES
+   ============================================================ */
+
+.photos { flex:1;padding:20px 44px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden; }
+.p07-body { flex:1;padding:20px 44px 0;overflow:hidden;display:flex;flex-direction:column;gap:8px; }
+.p07-photos-row { display:flex;gap:8px;flex-shrink:0; }
+.ph { flex:1;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:14px 16px;position:relative;background:#1a1f2e;background-size:cover;background-position:center; }
+.ph--sm { padding:10px 12px; }
+.ph::after { content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,rgba(0,0,0,.1) 45%,transparent 100%);border-radius:10px; }
+.ph-caption { position:relative;z-index:1;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:#fff;line-height:1.35; }
+.ph-caption--sm { font-size:11px; }
+.ph-size--overlay { position:absolute;z-index:1;top:12px;right:14px;font-family:'Inter',sans-serif;font-size:8px;color:rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:2px 6px;border-radius:3px; }
+.ph-size--overlay-sm { position:absolute;z-index:1;top:8px;right:10px;font-family:'Inter',sans-serif;font-size:8px;color:rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:2px 5px;border-radius:3px; }
+
+/* ============================================================
+   P06 — HOTEL
+   ============================================================ */
+
+.p06-body { padding:24px 44px 0;display:flex;flex-direction:column;gap:0; }
+.p06-photo-main { width:100%;height:220px;flex-shrink:0;background:linear-gradient(160deg,#8aa0b8 0%,#6080a0 40%,#4a6888 70%,#2a4060 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative; }
+.p06-photo-main::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 60%); }
+.ph-size--inline { font-family:'Inter',sans-serif;font-size:9px;color:rgba(255,255,255,.22);position:relative;margin-top:2px; }
+.paras { display:flex;flex-direction:column;gap:12px; }
+
+/* ============================================================
+   P09 — BOOKING
+   ============================================================ */
+
+.p09-body { padding:32px 44px 0;display:flex;flex-direction:column;gap:22px;overflow:hidden; }
+.sec-title { font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:12px;overflow:hidden; }
+.steps { display:flex;flex-direction:column;gap:8px; }
+.step { display:flex;align-items:flex-start;gap:10px; }
+.step-num { width:5px;height:5px;border-radius:50%;background:var(--o);flex-shrink:0;margin-top:6px; }
+.step-text { font-family:'Inter',sans-serif;font-size:13px;font-weight:300;color:var(--ink);line-height:1.6; }
+.step-text a { color:var(--o);text-decoration:none;font-weight:400; }
+.extra-grid { display:grid;grid-template-columns:1fr 1fr;gap:5px 24px; }
+.extra-grid .bullet-item { gap:8px; }
+.extra-grid .bullet-dot { background:var(--muted); }
+.extra-grid .bullet-text { font-size:13px;line-height:1.5; }
+
+/* ============================================================
+   P10-P11 — CAMP PACKAGE
+   ============================================================ */
+
+.camp-pkg .hdr { padding:24px 44px 14px; }
+.camp-pkg .logo { height:36px; }
+.camp-pkg .hdr-section { font-size:11px;letter-spacing:.06em; }
+.camp-pkg .ftr { padding:10px 44px 14px; }
+.camp-pkg .ftr-num { font-size:10px; }
+.hdr-right { display:flex;flex-direction:column;align-items:flex-end;gap:3px; }
+.hdr-title { font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink); }
+.camp-body { flex:1;padding:24px 44px 0;overflow:hidden;display:flex;flex-direction:column; }
+.cols { display:grid;flex:1; }
+.col { display:flex;flex-direction:column; }
+.col .sec-label:first-child { margin-top:0; }
+.cols-2 { grid-template-columns:1fr 1fr;gap:0 24px; }
+.cols-2 .sec-label { font-size:13px;margin-bottom:6px;margin-top:10px;letter-spacing:.03em; }
+.cols-2 .bullet-dot { width:4px;height:4px;margin-top:8px; }
+.cols-2 .bullet-text { font-size:12px;line-height:1.5; }
+.cols-3 { grid-template-columns:1fr 1fr 1fr;gap:0 18px; }
+.cols-3 .sec-label { font-size:9px;margin-bottom:5px;margin-top:9px;letter-spacing:.03em; }
+.cols-3 .bullet-item { margin-bottom:1px; }
+.cols-3 .bullet-dot { width:3px;height:3px;margin-top:5px; }
+.cols-3 .bullet-text { font-size:10px;line-height:1.35; }
+.cols-3 .sub-label { font-size:10px;letter-spacing:.04em; }
+.camp-pkg .sec-label { font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--b);padding-bottom:4px;border-bottom:1px solid rgba(0,0,0,.07); }
+.sub-label { font-size:7.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:2px;margin-bottom:3px; }
+.camp-pkg .bullet-item { display:flex;align-items:flex-start;gap:4px; }
+.camp-pkg .bullet-dot { border-radius:50%;flex-shrink:0; }
+.dot-m { background:var(--muted); }
+.dot-o { background:var(--o); }
+.dot-g { background:var(--g); }
+.dot-b { background:var(--b); }
+.camp-pkg .bullet-text { font-weight:300;color:var(--ink); }
+
+/* ============================================================
+   P12 — ABOUT
+   ============================================================ */
+
+.p12-photo-hero { margin:20px 44px 0;border-radius:12px;overflow:hidden;height:200px;position:relative;background:linear-gradient(145deg,#4a6070,#2a3a4e); }
+.p12-photo-hero::after { content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,.1) 50%,transparent 100%); }
+.p12-photo-hero-img { width:100%;height:100%;object-fit:cover;display:block; }
+.p12-photo-hero-caption { position:absolute;z-index:1;bottom:12px;left:16px;font-family:"Inter",sans-serif;font-size:12px;font-weight:500;color:#fff;letter-spacing:.02em; }
+.p12-photo-hero-size { position:absolute;z-index:1;top:10px;right:12px;font-family:"Inter",sans-serif;font-size:8px;color:rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:2px 5px;border-radius:3px; }
+.p12-photo-main { width:100%;height:220px;flex-shrink:0;background:linear-gradient(160deg,#8aa0b8 0%,#6080a0 40%,#4a6888 70%,#2a4060 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative; }
+.p12-photo-main::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 60%); }
+
+/* ============================================================
+   P12-P13 — ABOUT & CONTACT
+   ============================================================ */
+
+.hdr-label { font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); }
+.sec-hdr { display:flex;align-items:center;gap:8px;padding:18px 44px 10px;flex-shrink:0; }
+.sec-dot { width:5px;height:5px;border-radius:50%;flex-shrink:0; }
+.sec-dot--blue { background:var(--b); }
+.sec-dot--green { background:var(--g); }
+.p13-sec-title { font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);flex-shrink:0; }
+.sec-line { flex:1;height:1px;background:rgba(0,0,0,.08); }
+.about-block { padding:24px 44px 0;flex-shrink:0; }
+.intro-text { font-family:'Inter',sans-serif;font-size:13px;font-weight:300;color:var(--ink);line-height:1.8; }
+.intro-text p { margin-bottom:6px; }
+.intro-text p:last-child { margin-bottom:0; }
+.contact-row { display:flex;align-items:center;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);gap:4px; }
+.contact-row:last-child { border-bottom:none; }
+.c-icon { width:26px;height:26px;border-radius:6px;background:rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.c-label { font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-shrink:0;margin-right:4px;min-width:46px; }
+.c-label::after { content:':'; }
+.company-block .c-label { min-width:62px; }
+.c-val { font-family:'Inter',sans-serif;font-size:13px;font-weight:300;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(26,31,46,.4);letter-spacing:.02em; }
+.c-val:hover { color:var(--o);text-decoration-color:var(--o); }
+span.c-val { pointer-events:none;text-decoration:none; }
+.c-flag { display:flex;align-items:center;gap:5px;flex-shrink:0;min-width:68px;background:rgba(0,0,0,.05);border-radius:4px;padding:3px 6px; }
+.c-flag-name { font-family:'Inter',sans-serif;font-size:9px;font-weight:500;color:var(--muted); }
+.c-apps { display:flex;gap:3px;flex-shrink:0;align-items:center; }
+.phone-rows { display:flex;flex-direction:column;flex:1; }
+.phone-row { display:flex;align-items:center;gap:4px;padding:4px 0; }
+.phone-row+.phone-row { border-top:1px solid rgba(0,0,0,.05); }
+.phone-row .c-val { display:inline-block;width:134px; }
+.contact-block { padding:4px 44px 0;flex-shrink:0; }
+.contact-inner { display:flex;gap:22px;align-items:flex-start; }
+.avatar-col { flex-shrink:0; }
+.avatar { width:68px;height:68px;border-radius:50%;background:#E8ECF0;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(149,192,50,1); }
+.avatar img { width:100%;height:100%;object-fit:cover; }
+.manager-name { font-family:'Playfair Display',serif;font-size:17px;font-weight:800;color:var(--ink);margin-top:8px; }
+.manager-role { font-family:'Inter',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.4;margin-top:4px;max-width:105px; }
+.contacts-col { flex:1; }
+.company-block { padding:4px 44px 0;flex-shrink:0; }
+
+/* ============================================================
+   PHOTO PLACEHOLDERS — P04, P06, P12
+   ============================================================ */
+
+.ph-icon { font-size:28px;opacity:.4;position:relative; }
+.ph-label { font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);position:relative; }

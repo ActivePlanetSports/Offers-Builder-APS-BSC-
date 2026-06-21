@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Превью демо-оффера · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet Sports" class="header-logo"></a>
+    <span class="header-title">Превью демо-оффера</span>
+    <div class="header-actions">
+      <a class="btn-header btn-header--ghost" href="catalog.html">
+        <img src="img/svg-icons/catalog.svg" alt="">
+        Каталог
+      </a>
+      <button class="btn-header btn-header--ghost" id="btn-pdf">
+        <img src="img/svg-icons/pdf.svg" alt="">
+        PDF
+      </button>
+      <a class="btn-header" data-href="editor/create.html">
+        <img src="img/svg-icons/create.svg" alt="">
+        Создать оффер
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <nav class="slide-nav" id="slide-nav">
+      <div class="nav-label">Слайды</div>
+    </nav>
+
+    <div class="phone-wrap">
+      <div class="phone-scale">
+        <div class="phone-shell">
+          <iframe id="slide-frame" src="" title="Слайд оффера" scrolling="no"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <aside class="filters">
+      <div class="filters-label">Настройки демо</div>
+      <div class="filter-group">
+        <span class="filter-label">Бренд / Digital Product</span>
+        <div id="filter-brand"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Спорт</span>
+        <div id="filter-sport"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Менеджер</span>
+        <div id="filter-manager"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Цены</span>
+        <div id="filter-prices"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">2026 · v1.3</footer>
+
+  <script src="js/preview.js"></script>
+</body>
+</html>

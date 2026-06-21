@@ -1,0 +1,139 @@
+// apply.js — apply field data to slide iframes
+
+const COUNTRY_FLAGS_APPLY = {
+  cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
+  hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
+  slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
+  egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+};
+
+// ── Page 1: class-based apply ──
+
+const SPORT_PREFIX = {
+  football:   'Football Soccer Camps in',
+  swimming:   'Swimming Camps in',
+  athletics:  'Athletics Camps in',
+  basketball: 'Basketball Camps in',
+};
+
+function applyPage1(doc, data, meta) {
+  // Offer label + flag
+  const label = doc.querySelector('.offer-label');
+  if (label) {
+    const code     = COUNTRY_FLAGS_APPLY[meta.country];
+    const flagHtml = code
+      ? '<img src="../img/svg-icons/flags/flag-' + code + '.svg" class="flag-offer">'
+      : '';
+
+    var text;
+    if (data['city'] != null || data['country-name'] != null) {
+      const pfx      = SPORT_PREFIX[meta.sport] || (meta.sport + ' Camps in');
+      const city     = data['city']         != null ? escHtml(data['city'])         : '';
+      const country  = data['country-name'] != null ? escHtml(data['country-name']) : '';
+      const location = [city, country].filter(Boolean).join(', ');
+      text = location ? pfx + ' ' + location : label.textContent.trim();
+    } else if (data['label'] != null) {
+      text = escHtml(data['label']); // backward compat
+    } else {
+      text = label.textContent.trim();
+    }
+    label.innerHTML = text + (flagHtml ? ' ' + flagHtml : '');
+  }
+
+  // Headline .h-main — only apply if at least one part has saved data
+  const hMain = doc.querySelector('.h-main');
+  const headlineKeys = ['h-pre', 'h-blue', 'h-mid', 'h-orange', 'h-tail'];
+  if (hMain && headlineKeys.some(function(k) { return data[k] != null; })) {
+    const pre    = data['h-pre']    != null ? escHtml(data['h-pre'])    : '';
+    const blue   = data['h-blue']   != null ? escHtml(data['h-blue'])   : '';
+    const mid    = data['h-mid']    != null ? escHtml(data['h-mid'])    : '';
+    const orange = data['h-orange'] != null ? escHtml(data['h-orange']) : '';
+    const tail   = data['h-tail']   != null ? escHtml(data['h-tail'])   : '';
+    hMain.innerHTML =
+      pre +
+      (blue   ? '<span class="h-accent-blue">'   + blue   + '</span>' : '') +
+      mid +
+      (orange ? '<span class="h-accent-orange">' + orange + '</span>' : '') +
+      tail;
+  }
+
+  // Credentials .h-cred ×2
+  const creds = doc.querySelectorAll('.h-cred');
+  if (creds[0] && data['cred1'] != null) creds[0].textContent = data['cred1'];
+  if (creds[1] && data['cred2'] != null) creds[1].textContent = data['cred2'];
+
+  // Pills .h-pill ×4
+  const pills = doc.querySelectorAll('.h-pill');
+  [1, 2, 3, 4].forEach(function(n, i) {
+    const pill = pills[i];
+    if (!pill) return;
+    const valEl = pill.querySelector('.h-pill-val');
+    const subEl = pill.querySelector('.h-pill-sub');
+    if (valEl && data['pill' + n + '-val'] != null) valEl.textContent = data['pill' + n + '-val'];
+    if (subEl && data['pill' + n + '-sub'] != null) subEl.textContent = data['pill' + n + '-sub'];
+  });
+
+  // Contacts .c-row ×3: email, website, phone
+  const rows = doc.querySelectorAll('.c-row');
+  if (rows[0] && data['email'] != null) {
+    const a = rows[0].querySelector('a');
+    if (a) { a.href = 'mailto:' + data['email']; a.textContent = data['email']; }
+  }
+  if (rows[1] && data['website'] != null) {
+    const a = rows[1].querySelector('a');
+    if (a) { a.href = 'https://' + data['website']; a.textContent = data['website']; }
+  }
+  if (rows[2] && data['phone'] != null) {
+    const a = rows[2].querySelector('a') || rows[2].querySelector('span');
+    if (a && a.tagName === 'A') { a.href = 'tel:' + data['phone']; a.textContent = data['phone']; }
+  }
+}
+
+// ── Pages 2–13: data-pN attribute inject ──
+
+function applyPageN(doc, pageNum, data) {
+  const attr = 'data-p' + pageNum;
+  doc.querySelectorAll('[' + attr + ']').forEach(function(el) {
+    const key = el.getAttribute(attr);
+    if (data[key] != null) el.textContent = data[key];
+  });
+}
+
+// ── Photos: set background-image by target selector ──
+
+function applyPhotos(doc, fields, data) {
+  (fields || []).forEach(function(f) {
+    if (f.type !== 'photo') return;
+    var url = data[f.key];
+    if (!url) return;
+    var el = doc.querySelector(f.target);
+    if (!el) return;
+    el.style.backgroundImage = 'url(' + url + ')';
+    el.style.backgroundSize  = 'cover';
+    el.style.backgroundPosition = 'center';
+  });
+}
+
+// ── Main entry ──
+
+function applyToIframe(iframe, pageNum, data, meta, fields) {
+  try {
+    const doc = iframe.contentDocument;
+    if (!doc || !doc.body) return;
+    if (pageNum === 1) {
+      applyPage1(doc, data, meta);
+    } else {
+      applyPageN(doc, pageNum, data);
+    }
+    applyPhotos(doc, fields, data);
+  } catch (e) {
+    // cross-origin or not yet loaded — silently skip
+  }
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}

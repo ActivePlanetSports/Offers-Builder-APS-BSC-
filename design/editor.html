@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Редактор</title>
+<link rel="stylesheet" href="css/ui/base.css">
+<link rel="stylesheet" href="css/ui/components.css">
+<link rel="stylesheet" href="css/ui/editor.css">
+<link rel="stylesheet" href="css/ui/layout.css">
+<style>
+  body { display: flex; flex-direction: row-reverse; height: 100vh; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- ===== ЛЕВАЯ ПАНЕЛЬ ===== -->
+<div id="panel">
+
+  <!-- Шапка: всегда видна -->
+  <div id="panel-header">
+    <h1>Offer Editor</h1>
+    <span id="save-status">Not saved yet</span>
+    <div style="display:flex;gap:8px;width:100%;margin-top:4px;">
+      <button onclick="window.location.href='offers-map.html'" style="flex:1;padding:7px 10px;font-size:12px;font-weight:500;font-family:inherit;border-radius:6px;cursor:pointer;border:1px solid #3d4450;background:#1e2228;color:#c8d0dc;text-align:center;box-sizing:border-box;transition:background .15s,color .15s;">📁 Offer Catalogue</button>
+      <button onclick="window.location.href='index.html'" style="flex:1;padding:7px 10px;font-size:12px;font-weight:500;font-family:inherit;border-radius:6px;cursor:pointer;border:1px solid #3d4450;background:#1e2228;color:#c8d0dc;text-align:center;box-sizing:border-box;transition:background .15s,color .15s;">🖨 PDF Generator</button>
+    </div>
+  </div>
+
+  <!-- Верхняя часть: настройки оффера + переключатель страниц — всегда видна -->
+  <div id="panel-top">
+
+    <div class="field-group">
+      <label>Digital Product</label>
+      <select id="f-brand" onchange="handleBrandChange(this.value)">
+        <option value="aps">Active Planet Sports</option>
+        <option value="bsc">Best Sport Camps</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Название оффера / Offer name</label>
+      <input id="f-offer-name" type="text" value="">
+    </div>
+
+    <div class="field-group">
+      <label>Вид спорта / Sport</label>
+      <select id="f-sport" onchange="if(this.value==='__add__'){showAddEditor('sport',this)}else{setSport(this.value);saveToStorage();}">
+        <option value="football" selected>⚽ Football</option>
+        <option value="swimming">🏊 Swimming</option>
+        <option value="athletics">🏃 Athletics</option>
+        <option value="__add__">+ Добавить вид спорта...</option>
+      </select>
+      <input id="f-sport-new" type="text" placeholder="Название вида спорта" class="add-new-input">
+    </div>
+
+    <div class="field-group">
+      <label>Страна / Country</label>
+      <select id="f-country-setting" onchange="if(this.value==='__add__'){showAddEditor('country-setting',this)}else{saveToStorage();}">
+        <option value="slovenia" selected>🇸🇮 Slovenia</option>
+        <option value="cyprus">🇨🇾 Cyprus</option>
+        <option value="croatia">🇭🇷 Croatia</option>
+        <option value="__add__">+ Добавить страну...</option>
+      </select>
+      <input id="f-country-setting-new" type="text" placeholder="Название страны" class="add-new-input">
+    </div>
+
+    <div class="field-group">
+      <label>Язык / Language</label>
+      <select id="f-lang-setting" onchange="if(this.value==='__add__'){showAddEditor('lang-setting',this)}else{saveToStorage();}">
+        <option value="EN" selected>🇬🇧 English</option>
+        <option value="DE">🇩🇪 Deutsch</option>
+        <option value="__add__">+ Добавить язык...</option>
+      </select>
+      <input id="f-lang-setting-new" type="text" placeholder="Код языка, например: FR" class="add-new-input">
+    </div>
+
+    <div class="field-group">
+      <label>Менеджер / Manager</label>
+      <select id="f-manager" onchange="switchManager(this.value)">
+        <option value="oleg">Oleg</option>
+        <option value="diana">Diana</option>
+        <option value="violetta">Violetta</option>
+      </select>
+    </div>
+
+    <div class="top-divider"></div>
+
+    <div class="section-label-sm">Страница / Page</div>
+    <div id="page-switcher"></div>
+
+  </div><!-- /panel-top -->
+
+  <!-- Нижняя часть: меняется при переключении страниц -->
+  <div id="panel-pages">
+
+    <!-- Поля страницы 1 -->
+    <div id="fields-p1">
+
+      <div class="section-title">Заголовок / Headline</div>
+
+      <div class="field-group">
+        <label>Лейбл оффера / Offer label</label>
+        <input id="f-label" type="text" value="Football Camps in Zrece, Slovenia">
+      </div>
+      <div class="field-group">
+        <label>Строка 1 заголовка</label>
+        <input id="f-h1" type="text" value="Train where">
+      </div>
+      <div class="field-group">
+        <label>Выделение синим / Blue highlight</label>
+        <input id="f-blue" type="text" value="Alpine calm">
+      </div>
+      <div class="field-group">
+        <label>Продолжение строки 1</label>
+        <input id="f-h1b" type="text" value="meets">
+      </div>
+      <div class="field-group">
+        <label>Выделение оранжевым / Orange highlight</label>
+        <input id="f-orange" type="text" value="Olympic-grade">
+      </div>
+      <div class="field-group">
+        <label>Строка 2 заголовка</label>
+        <input id="f-h2" type="text" value="infrastructure">
+      </div>
+
+      <div class="section-title">Подзаголовки / Credentials</div>
+
+      <div class="field-group">
+        <label>Подзаголовок 1</label>
+        <input id="f-cred1" type="text" value="Offer built according to UEFA/FIFA standards">
+      </div>
+      <div class="field-group">
+        <label>Подзаголовок 2</label>
+        <input id="f-cred2" type="text" value="Suitable for professional training camps and international-level preparation">
+      </div>
+
+      <div class="section-title">Плашки / Pills</div>
+
+      <div class="row2">
+        <div class="field-group">
+          <label>Длительность</label>
+          <input id="f-dur" type="text" value="4 nights">
+        </div>
+        <div class="field-group">
+          <label>Группа</label>
+          <input id="f-group" type="text" value="21 people">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field-group">
+          <label>Даты</label>
+          <input id="f-dates" type="text" value="09.06 – 13.06">
+        </div>
+        <div class="field-group">
+          <label>Отель</label>
+          <input id="f-hotel" type="text" value="Hotel 3★">
+        </div>
+      </div>
+
+      <div class="section-title">Контакты / Contacts</div>
+
+      <div class="field-group">
+        <label>Email</label>
+        <input id="f-email" type="text" value="info@activeplanet.com">
+      </div>
+      <div class="field-group">
+        <label>Сайт / Website</label>
+        <input id="f-web" type="text" value="www.activeplanet.com">
+      </div>
+      <div class="field-group">
+        <label>Код страны</label>
+        <input id="f-country" type="text" value="CYP">
+      </div>
+      <div class="field-group">
+        <label>Телефон</label>
+        <input id="f-phone" type="text" value="+357 (96) 78 59 22">
+      </div>
+
+      <div class="section-title">Фото обложки / Cover photo</div>
+
+      <div class="field-group">
+        <label>Фоновое фото страницы 1</label>
+        <button class="upload-btn" onclick="document.getElementById('cover-file-input').click()">
+          ↑ Загрузить фото / Upload photo
+        </button>
+        <input type="file" id="cover-file-input" accept="image/*" style="display:none">
+        <img id="cover-thumb" class="upload-thumb">
+        <div class="upload-status" id="cover-status"></div>
+      </div>
+
+      <div class="section-title">Флаг страны / Country flag</div>
+
+      <div class="field-group">
+        <label>Файл флага (из папки flags)</label>
+        <select id="f-flag">
+          <option value="flag-si.svg">🇸🇮 Slovenia (flag-si.svg)</option>
+          <option value="flag-cy.svg">🇨🇾 Cyprus (flag-cy.svg)</option>
+          <option value="flag-de.svg">🇩🇪 Germany (flag-de.svg)</option>
+          <option value="flag-es.svg">🇪🇸 Spain (flag-es.svg)</option>
+          <option value="flag-hr.svg">🇭🇷 Croatia (flag-hr.svg)</option>
+          <option value="flag-tr.svg">🇹🇷 Turkey (flag-tr.svg)</option>
+          <option value="flag-pt.svg">🇵🇹 Portugal (flag-pt.svg)</option>
+          <option value="flag-gr.svg">🇬🇷 Greece (flag-gr.svg)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Или введите имя файла вручную</label>
+        <input id="f-flag-custom" type="text" placeholder="например: flag-it.svg">
+      </div>
+
+    </div><!-- /fields-p1 -->
+
+    <!-- Поля страницы 2 -->
+    <div id="fields-p2" style="display:none;">
+
+      <div class="section-title" style="cursor:default;">Шаблон / Template</div>
+      <div id="room-type-switcher">
+        <button class="page-btn active" data-room="double" onclick="setRoomType('double')">Double</button>
+        <button class="page-btn"        data-room="triple" onclick="setRoomType('triple')">Triple</button>
+        <button class="page-btn"        data-room="4prices" onclick="setRoomType('4prices')">4 prices</button>
+        <button class="page-btn"        data-room="5prices" onclick="setRoomType('5prices')">5 prices</button>
+      </div>
+
+      <div class="section-title">Группа / Group</div>
+
+      <div class="row2">
+        <div class="field-group">
+          <label>Ночей / Nights</label>
+          <input id="p2-nights" type="text" value="4 nights">
+        </div>
+        <div class="field-group">
+          <label>Даты / Dates</label>
+          <input id="p2-dates" type="text" value="09.06 – 13.06 / 2026">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field-group">
+          <label>Спортсменов</label>
+          <input id="p2-athletes" type="text" value="18 Athletes">
+        </div>
+        <div class="field-group">
+          <label>Тренеров</label>
+          <input id="p2-coaches" type="text" value="3 Coaches">
+        </div>
+      </div>
+
+      <div class="section-title">Цены / Prices</div>
+
+      <div class="row2">
+        <div class="field-group">
+          <label>Single Room €</label>
+          <input id="p2-price-single" type="text" value="195">
+        </div>
+        <div class="field-group">
+          <label>Double Room €</label>
+          <input id="p2-price-double" type="text" value="165">
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Triple Room €</label>
+        <input id="p2-price-triple" type="text" value="145">
+      </div>
+      <div class="field-group">
+        <label>4-sharing Room €</label>
+        <input id="p2-price-quad" type="text" value="135">
+      </div>
+      <div class="field-group">
+        <label>5-sharing Room €</label>
+        <input id="p2-price-5bed" type="text" value="130">
+      </div>
+
+      <div class="section-title">Сноски / Notes</div>
+
+      <div class="field-group">
+        <label>Сноска 1</label>
+        <input id="p2-note1" type="text" value="Tourist tax — 3 euro per person / per day">
+      </div>
+      <div class="field-group">
+        <label>Сноска 2</label>
+        <input id="p2-note2" type="text" value="Check-in fee — 3 euro, above 18 y.o.">
+      </div>
+
+      <div class="section-title">Accommodation</div>
+
+      <div class="field-group">
+        <label>Пункт 1</label>
+        <input id="p2-acc1" type="text" value="Hotel 3* — 500m from the football field">
+      </div>
+      <div class="field-group">
+        <label>Пункт 2</label>
+        <input id="p2-acc2" type="text" value="Double and Single rooms">
+      </div>
+      <div class="field-group">
+        <label>Пункт 3</label>
+        <input id="p2-acc3" type="text" value="Free Wi-Fi">
+      </div>
+
+      <div class="section-title">Meal Plan</div>
+
+      <div class="field-group">
+        <label>Пункт 1</label>
+        <input id="p2-meal1" type="text" value="Full Board (menus can be agreed with team manager / doctor)">
+      </div>
+      <div class="field-group">
+        <label>Пункт 2</label>
+        <input id="p2-meal2" type="text" value="Natural water for the trainings and matches">
+      </div>
+      <div class="field-group">
+        <label>Пункт 3</label>
+        <input id="p2-meal3" type="text" value="Self service buffet (soft drinks)">
+      </div>
+
+    </div><!-- /fields-p2 -->
+
+    <!-- Поля страницы 3 -->
+    <div id="fields-p3" style="display:none;">
+
+      <div class="section-title">Training Sessions</div>
+
+      <div class="field-group">
+        <label>Основное описание</label>
+        <input id="p3-training-main" type="text" value="Two 1.5-hour training sessions per day on a professional, full-size grass field">
+      </div>
+      <div class="field-group">
+        <label>Зал / Gym</label>
+        <input id="p3-training-note" type="text" value="Gym: 1 hour per day (futsal court, fitness hall, weightlifting room)">
+      </div>
+      <div class="field-group">
+        <label>Зал / Gym</label>
+        <input id="p3-training-note" type="text" value="Gym: 1 hour per day (futsal court, fitness hall, weightlifting room)">
+      </div>
+
+      <div class="section-title">Services Included</div>
+
+      <div class="field-group">
+        <label>Punkt 1</label>
+        <input id="p3-srv1" type="text" value="Dressing room">
+      </div>
+      <div class="field-group">
+        <label>Punkt 2</label>
+        <input id="p3-srv2" type="text" value="Laundry (sportswear - 2 times per day)">
+      </div>
+      <div class="field-group">
+        <label>Punkt 3</label>
+        <input id="p3-srv3" type="text" value="Swimming pool, sauna">
+      </div>
+      <div class="field-group">
+        <label>Punkt 4</label>
+        <input id="p3-srv4" type="text" value="Ice for training / 10 kg per training">
+      </div>
+      <div class="field-group">
+        <label>Punkt 5</label>
+        <input id="p3-srv5" type="text" value="Meeting room with A/V equipment">
+      </div>
+      <div class="field-group">
+        <label>Punkt 6</label>
+        <input id="p3-srv6" type="text" value="Room for kit manager and equipment">
+      </div>
+
+      <div class="section-title">Additional Services</div>
+
+      <div class="field-group">
+        <label>Snack price (euro)</label>
+        <input id="p3-snack-price" type="text" value="7">
+      </div>
+      <div class="field-group">
+        <label>Game price (euro)</label>
+        <input id="p3-game-price" type="text" value="1 200">
+      </div>
+      <div class="field-group">
+        <label>Game note</label>
+        <input id="p3-game-note" type="text" value="Organization, pitch, dressing room, referees, ambulance">
+      </div>
+
+      <div class="section-title">Transfer</div>
+
+      <div class="field-group">
+        <label>Route</label>
+        <input id="p3-transfer-route" type="text" value="Ljubljana Airport - Hotel - Ljubljana Airport">
+      </div>
+      <div class="field-group">
+        <label>Note</label>
+        <input id="p3-transfer-note" type="text" value="A 2-hour shuttle bus transfer on arrival and departure days">
+      </div>
+
+    </div><!-- /fields-p3 -->
+
+    <!-- Page 4 fields -->
+    <div id="fields-p4" style="display:none;">
+
+      <div class="section-title">Training Facilities</div>
+
+      <div class="field-group">
+        <label>Paragraph 1</label>
+        <input id="p4-para1" type="text" value="Professional natural grass full-size football pitch with floodlights, certified by UEFA Category 2 standards. Modern gym, indoor futsal court, athletics track and recovery zone with ice baths, sauna and massage rooms.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 2</label>
+        <input id="p4-para2" type="text" value="Video analysis room with 65&quot; screen and projector. Meeting room with A/V equipment for tactical sessions and team briefings.">
+      </div>
+
+      <div class="section-title">Photos</div>
+
+      <div class="field-group">
+        <label>Main photo (full width)</label>
+        <button class="upload-btn" onclick="document.getElementById('p4-photo-main-input').click()">Upload photo</button>
+        <input type="file" id="p4-photo-main-input" accept="image/*" style="display:none">
+        <img id="p4-photo-main-thumb" class="upload-thumb">
+        <div class="upload-status" id="p4-photo-main-status"></div>
+      </div>
+
+      <div class="field-group">
+        <label>Photo 1 - Football Pitch</label>
+        <button class="upload-btn" onclick="document.getElementById('p4-photo-pitch-input').click()">Upload photo</button>
+        <input type="file" id="p4-photo-pitch-input" accept="image/*" style="display:none">
+        <img id="p4-photo-pitch-thumb" class="upload-thumb">
+        <div class="upload-status" id="p4-photo-pitch-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p4-cap1" type="text" value="Football Pitch">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 2 - Gym &amp; Recovery</label>
+        <button class="upload-btn" onclick="document.getElementById('p4-photo-gym-input').click()">Upload photo</button>
+        <input type="file" id="p4-photo-gym-input" accept="image/*" style="display:none">
+        <img id="p4-photo-gym-thumb" class="upload-thumb">
+        <div class="upload-status" id="p4-photo-gym-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p4-cap2" type="text" value="Gym &amp; Recovery">
+      </div>
+
+    </div><!-- /fields-p4 -->
+
+    <!-- Page 5 fields - photos only -->
+    <div id="fields-p5" style="display:none;">
+
+      <div class="section-title">Football Fields - Photos</div>
+
+      <div class="field-group">
+        <label>Photo 1 - Aerial view</label>
+        <button class="upload-btn" onclick="document.getElementById('p5-photo1-input').click()">
+          Upload photo
+        </button>
+        <input type="file" id="p5-photo1-input" accept="image/*" style="display:none">
+        <img id="p5-photo1-thumb" class="upload-thumb">
+        <div class="upload-status" id="p5-photo1-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p5-cap1" type="text" value="Aerial view — Football Training Complex">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 2 - Field level view</label>
+        <button class="upload-btn" onclick="document.getElementById('p5-photo2-input').click()">
+          Upload photo
+        </button>
+        <input type="file" id="p5-photo2-input" accept="image/*" style="display:none">
+        <img id="p5-photo2-thumb" class="upload-thumb">
+        <div class="upload-status" id="p5-photo2-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p5-cap2" type="text" value="Professional natural grass pitch — field level view">
+      </div>
+
+    </div><!-- /fields-p5 -->
+
+    <!-- Page 6 fields - Hotel -->
+    <div id="fields-p6" style="display:none;">
+
+      <div class="section-title">Hotel</div>
+
+      <div class="field-group">
+        <label>Stars</label>
+        <input id="p6-stars" type="text" value="3">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 1</label>
+        <input id="p6-para1" type="text" value="The hotel sits in the Rogla Olympic and Ski Centre in Zrece, 1,517 m above sea level, with a wellness area (indoor pool, saunas, hot tub, and kids' pool) and a large sports hall.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 2</label>
+        <input id="p6-para2" type="text" value="The 2,200 m hall includes courts for volleyball, basketball, tennis, and squash, plus a climbing wall, fitness studio, and equipment rental.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 3</label>
+        <input id="p6-para3" type="text" value="Guests can dine at two restaurants or the Stara Koca (Old Cottage), and enjoy occasional traditional music and summer terrace drinks.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 4</label>
+        <input id="p6-para4" type="text" value="From late autumn to spring, the area offers 11 tow lifts, 2 chair lifts, and 10 km of cross-country tracks.">
+      </div>
+
+      <div class="section-title">Hotel - Photos</div>
+
+      <div class="field-group">
+        <label>Main panoramic photo</label>
+        <button class="upload-btn" onclick="document.getElementById('p6-photo-main-input').click()">
+          Upload photo
+        </button>
+        <input type="file" id="p6-photo-main-input" accept="image/*" style="display:none">
+        <img id="p6-photo-main-thumb" class="upload-thumb">
+        <div class="upload-status" id="p6-photo-main-status"></div>
+      </div>
+
+      <div class="field-group">
+        <label>Guest room photo</label>
+        <button class="upload-btn" onclick="document.getElementById('p6-photo-room-input').click()">
+          Upload photo
+        </button>
+        <input type="file" id="p6-photo-room-input" accept="image/*" style="display:none">
+        <img id="p6-photo-room-thumb" class="upload-thumb">
+        <div class="upload-status" id="p6-photo-room-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p6-cap1" type="text" value="Guest room">
+      </div>
+
+      <div class="field-group">
+        <label>Indoor pool photo</label>
+        <button class="upload-btn" onclick="document.getElementById('p6-photo-pool-input').click()">
+          Upload photo
+        </button>
+        <input type="file" id="p6-photo-pool-input" accept="image/*" style="display:none">
+        <img id="p6-photo-pool-thumb" class="upload-thumb">
+        <div class="upload-status" id="p6-photo-pool-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p6-cap2" type="text" value="Indoor swimming pool">
+      </div>
+
+    </div><!-- /fields-p6 -->
+
+    <!-- Page 7 fields - Hotel Gallery (9 photos) -->
+    <div id="fields-p7" style="display:none;">
+
+      <div class="section-title">Hotel Gallery - Photos</div>
+
+      <div class="field-group">
+        <label>Photo 1 - Observation tower</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph1-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph1-input" accept="image/*" style="display:none">
+        <img id="p7-ph1-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph1-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap1" type="text" value="Observation tower">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 2 - Hotel exterior</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph2-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph2-input" accept="image/*" style="display:none">
+        <img id="p7-ph2-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph2-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap2" type="text" value="Hotel exterior">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 3 - Stara Koca restaurant</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph3-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph3-input" accept="image/*" style="display:none">
+        <img id="p7-ph3-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph3-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap3" type="text" value="Stara Koca restaurant">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 4 - Indoor swimming pool</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph4-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph4-input" accept="image/*" style="display:none">
+        <img id="p7-ph4-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph4-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap4" type="text" value="Indoor swimming pool">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 5 - Buffet dining area</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph5-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph5-input" accept="image/*" style="display:none">
+        <img id="p7-ph5-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph5-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap5" type="text" value="Buffet dining area">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 6 - Conference hall</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph6-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph6-input" accept="image/*" style="display:none">
+        <img id="p7-ph6-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph6-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap6" type="text" value="Conference hall">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 7 - Guest room</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph7-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph7-input" accept="image/*" style="display:none">
+        <img id="p7-ph7-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph7-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap7" type="text" value="Guest room">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 8 - Hotel terrace</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph8-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph8-input" accept="image/*" style="display:none">
+        <img id="p7-ph8-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph8-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap8" type="text" value="Hotel terrace in summer">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 9 - Private bathroom</label>
+        <button class="upload-btn" onclick="document.getElementById('p7-ph9-input').click()">Upload photo</button>
+        <input type="file" id="p7-ph9-input" accept="image/*" style="display:none">
+        <img id="p7-ph9-thumb" class="upload-thumb">
+        <div class="upload-status" id="p7-ph9-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p7-cap9" type="text" value="Modern private bathroom">
+      </div>
+
+    </div><!-- /fields-p7 -->
+
+    <!-- Page 8 fields - Wellness & Gym (2 photos) -->
+    <div id="fields-p8" style="display:none;">
+
+      <div class="section-title">Wellness &amp; Gym - Photos</div>
+
+      <div class="field-group">
+        <label>Photo 1 - Wellness &amp; Sauna</label>
+        <button class="upload-btn" onclick="document.getElementById('p8-ph1-input').click()">Upload photo</button>
+        <input type="file" id="p8-ph1-input" accept="image/*" style="display:none">
+        <img id="p8-ph1-thumb" class="upload-thumb">
+        <div class="upload-status" id="p8-ph1-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p8-cap1" type="text" value="Wellness & Sauna">
+      </div>
+
+      <div class="field-group">
+        <label>Photo 2 - Gym &amp; Fitness Hall</label>
+        <button class="upload-btn" onclick="document.getElementById('p8-ph2-input').click()">Upload photo</button>
+        <input type="file" id="p8-ph2-input" accept="image/*" style="display:none">
+        <img id="p8-ph2-thumb" class="upload-thumb">
+        <div class="upload-status" id="p8-ph2-status"></div>
+        <label style="margin-top:6px;">Caption</label>
+        <input id="p8-cap2" type="text" value="Gym & Fitness Hall">
+      </div>
+
+    </div><!-- /fields-p8 -->
+
+    <!-- Page 12 fields - About -->
+    <div id="fields-p12" style="display:none;">
+
+      <div class="section-title">About</div>
+
+      <div class="field-group">
+        <label>Main photo</label>
+        <button class="upload-btn" onclick="document.getElementById('p12-photo-input').click()">Upload photo</button>
+        <input type="file" id="p12-photo-input" accept="image/*" style="display:none">
+        <img id="p12-photo-thumb" class="upload-thumb">
+        <div class="upload-status" id="p12-photo-status"></div>
+      </div>
+      <div class="field-group">
+        <label>Paragraph 1</label>
+        <input id="p12-para1" type="text" value="Founded in 2012, Active Planet Sports has become a trusted international partner for professional sports training camps worldwide.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 2</label>
+        <input id="p12-para2" type="text" value="Trusted by international clubs and national teams worldwide, Active Planet Sports delivers professional training camp solutions across multiple sports and destinations.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 3</label>
+        <input id="p12-para3" type="text" value="We specialize in organizing tailor-made training camps, tournaments, seminars, and sports travel experiences for clubs, academies, federations, and professional athletes.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 4</label>
+        <input id="p12-para4" type="text" value="Our international experience, carefully selected partners, and 24/7 support allow athletes and coaches to focus entirely on performance, preparation, and results.">
+      </div>
+      <div class="field-group">
+        <label>Paragraph 5</label>
+        <input id="p12-para5" type="text" value="Whether preparing for a preseason camp, international competition, or elite performance program, Active Planet Sports delivers professional sports experiences trusted by teams from all over the world.">
+      </div>
+
+    </div><!-- /fields-p12 -->
+
+    <!-- Pages 9-13: stub -->
+    <div id="fields-stub" style="display:none;"></div>
+
+  </div><!-- /panel-pages -->
+
+</div><!-- /panel -->
+
+<!-- Right side: preview -->
+<div id="preview-wrap" style="position:relative;">
+  </div>
+
+<script src="js/ui/api.js"></script>
+<script src="js/ui/editor.js"></script>
+<script>
+function handleBrandChange(val) {
+  setBrand(val);
+}
+</script>
+</body>
+</html>

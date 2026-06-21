@@ -1,0 +1,143 @@
+/* === EDITOR: правая панель редактора === */
+
+/* Верхняя постоянная часть панели */
+#panel-top {
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Разделитель между настройками и переключателем страниц */
+.top-divider { border-top: 1px solid var(--border); margin: 2px 0; }
+
+/* Маленький лейбл над переключателем страниц */
+.section-label-sm {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .8px;
+}
+
+/* Нижняя часть — контент страницы, без своего скролла */
+#panel-pages {
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+/* Поля страниц — flex-колонка */
+#fields-p1, #fields-p2, #fields-p3, #fields-p4,
+#fields-p5, #fields-p6, #fields-p7, #fields-p8,
+#fields-p12 {
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+/* Переключатель шаблона (double/triple/4/5) */
+#room-type-switcher { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* --- Панель (правая колонка) --- */
+
+#panel {
+  width: 540px; min-width: 540px;
+  background: #14171c;
+  border-left: 1px solid #252930;
+  display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-gutter: stable;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Шапка панели — прилипает к верху при скролле */
+#panel-header, #panel-p2-header {
+  position: sticky; top: 0; z-index: 10;
+  padding: 14px 16px 10px;
+  background: #12172280;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #ffffff18;
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+#panel-header h1, #panel-p2-header h1 { font-size: 14px; font-weight: 600; }
+#panel-header a, #panel-p2-header a { color: var(--accent); text-decoration: none; font-size: 12px; }
+
+/* Статус сохранения */
+#save-status {
+  width: 100%; font-size: 11px; color: #4a5260;
+  opacity: 1;
+  order: -1; margin-bottom: 4px;
+}
+
+/* Контейнер полей */
+#fields { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+/* --- Поля редактора --- */
+
+.field-group label {
+  display: block; font-size: 11px; font-weight: 600; color: #4a5260;
+  margin-bottom: 5px; text-transform: uppercase; letter-spacing: .06em;
+}
+.field-group input, .field-group select {
+  width: 100%; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid #2c3038; background: #1e2228;
+  color: #c8d0dc; font-size: 13px; outline: none;
+  box-sizing: border-box; font-family: inherit;
+}
+.field-group select { cursor: pointer; }
+.field-group input:hover, .field-group select:hover { border-color: #3d4450; background: #22262d; }
+.field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: #4d8fff; }
+.field-group select option { background: #1e2228; color: #c8d0dc; }
+.field-group textarea {
+  width: 100%; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid #2c3038; background: #1e2228;
+  color: #c8d0dc; font-size: 13px; outline: none;
+  resize: none; overflow: hidden;
+  font-family: inherit; line-height: 1.5;
+  min-height: 34px; box-sizing: border-box;
+}
+.field-group textarea:hover { border-color: #3d4450; background: #22262d; }
+.field-group input::placeholder, .field-group textarea::placeholder { color: #3a404a; }
+
+/* Скрытый инпут для добавления нового значения */
+.add-new-input { display: none; margin-top: 4px; }
+
+/* Двухколоночная сетка */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* --- Переключатель страниц --- */
+
+#page-switcher { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Кнопка страницы */
+.page-btn {
+  padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--border); background: #ffffff08; color: var(--muted);
+  transition: all .15s;
+}
+.page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.page-btn:hover:not(.active) { border-color: #ffffff40; color: #fff; }
+
+/* --- Загрузка фото --- */
+
+.upload-btn {
+  width: 100%; padding: 8px; border-radius: 6px;
+  border: 1px dashed #ffffff30; background: #ffffff08;
+  color: var(--muted); font-size: 13px; cursor: pointer; text-align: center;
+  transition: all .15s;
+}
+.upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+.upload-thumb { width: 100%; height: 72px; object-fit: cover; border-radius: 6px; margin-top: 6px; display: none; }
+.upload-status { font-size: 11px; margin-top: 4px; color: #555; }
+
+/* --- Сворачиваемые секции --- */
+
+.section-title {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .8px;
+  padding: 6px 8px; border-radius: 5px;
+  margin-top: 4px; cursor: pointer; user-select: none;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background .15s;
+}
+.section-title:hover { background: #ffffff0d; }
+.section-title.collapsed { color: var(--muted); }
+.section-title::after { content: '▲'; font-size: 9px; opacity: .6; }
+.section-title.collapsed::after { content: '▼'; }
+.section-body { display: flex; flex-direction: column; gap: 14px; }
+.section-body.c

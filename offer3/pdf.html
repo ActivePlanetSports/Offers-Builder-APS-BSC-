@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF · ActivePlanet Offer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pdf.css">
+</head>
+<body>
+
+  <div id="slides"></div>
+
+  <div id="controls">
+    <div class="ctrl-header">Генератор PDF</div>
+    <div class="ctrl-info" id="ctrl-info"></div>
+    <div class="slide-count" id="slide-count"></div>
+    <div class="ctrl-buttons">
+      <button class="btn-print" id="btn-print">
+        <img src="img/svg-icons/pdf.svg" alt="">
+        Сохранить PDF
+      </button>
+      <a class="btn-back" id="btn-back" href="preview.html">← Назад к превью</a>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="editor/js/fields.js"></script>
+  <script src="editor/js/apply.js"></script>
+  <script src="js/pdf.js"></script>
+</body>
+</html>

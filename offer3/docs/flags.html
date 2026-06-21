@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActivePlanet — Flags</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+  .flags-body { padding: 20px 44px 32px; }
+  .continent { margin-bottom: 28px; }
+  .continent-title {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid #e8e8e8;
+  }
+  .continent-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .flags-grid { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  .flag-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .flag-item img {
+    width: 18px; height: 12px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 0.5px solid rgba(0,0,0,.12);
+    flex-shrink: 0;
+  }
+  .flag-item span { font-size: 9px; color: #666; white-space: nowrap; }
+  .flags-empty { font-size: 10px; color: #ccc; font-style: italic; padding: 4px 0; }
+  .frame--light { box-shadow: none; }
+</style>
+</head>
+<body>
+<div class="frame--light">
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <img class="logo" src="../img/svg-icons/logos/logo-color.svg" alt="ActivePlanet">
+    <div class="hdr-section">Flags Reference</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="flags-body">
+
+    <div class="continent">
+      <div class="continent-title">
+        <span class="continent-dot" style="background:#0081C8"></span> Europe
+      </div>
+      <div class="flags-grid">
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-cy.svg"><span>Cyprus</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-de.svg"><span>Germany</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-dk.svg"><span>Denmark</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-ee.svg"><span>Estonia</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-fi.svg"><span>Finland</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-hu.svg"><span>Hungary</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-ie.svg"><span>Ireland</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-it.svg"><span>Italy</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-pl.svg"><span>Poland</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-pt.svg"><span>Portugal</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-si.svg"><span>Slovenia</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-sk.svg"><span>Slovakia</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-es.svg"><span>Spain / Tenerife</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-ua.svg"><span>Ukraine</span></div>
+      </div>
+    </div>
+
+    <div class="continent">
+      <div class="continent-title">
+        <span class="continent-dot" style="background:#1a1a1a"></span> Africa
+      </div>
+      <div class="flags-grid">
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-eg.svg"><span>Egypt</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-et.svg"><span>Ethiopia</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-mu.svg"><span>Mauritius</span></div>
+        <div class="flag-item"><img src="../img/svg-icons/flags/flag-za.svg"><span>South Africa</span></div>
+      </div>
+    </div>
+
+    <div class="continent">
+      <div class="continent-title">
+        <span class="continent-dot" style="background:#FCB131"></span> Asia
+      </div>
+      <div class="flags-empty">— no flags yet —</div>
+    </div>
+
+    <div class="continent">
+      <div class="continent-title">
+        <span class="continent-dot" style="background:#EE334E"></span> Americas
+      </div>
+      <div class="flags-empty">— no flags yet —</div>
+    </div>
+
+    <div class="continent">
+      <div class="continent-title">
+        <span class="continent-dot" style="background:#00A651"></span> Oceania
+      </div>
+      <div class="flags-empty">— no flags yet —</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ftr ftr--spaced">
+    <div class="ftr-line"></div>
+    <span class="ftr-num">flags</span>
+  </div>
+
+</div>
+</div>
+<script>if(window!==window.top){document.body.style.cssText="padding:0!important;margin:0!important;background:#fff!important;display:block!important;min-height:unset!important;";}</script>
+</body>
+</html>

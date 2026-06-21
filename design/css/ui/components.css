@@ -1,0 +1,113 @@
+/* === COMPONENTS: кнопки, инпуты, чипы, карточки офферов === */
+
+/* --- Кнопки --- */
+
+/* Основная синяя кнопка */
+.btn-primary {
+  padding: 7px 18px; border-radius: 6px; border: none;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background .15s;
+}
+.btn-primary:hover { background: #3a9fc8; }
+.btn-primary.active { background: #2a7fa0; }
+
+/* Создать оффер */
+.btn-create {
+  margin-left: auto;
+  padding: 7px 18px; border-radius: 6px; border: none;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background .15s;
+}
+.btn-create:hover { background: #3a9fc8; }
+.btn-create.active { background: #2a7fa0; }
+
+/* Кнопка-папка с состоянием connected */
+.btn-folder {
+  padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border);
+  background: #ffffff08; color: var(--muted); font-size: 13px; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; transition: all .15s;
+}
+.btn-folder:hover { border-color: #ffffff40; color: #fff; }
+.btn-folder.connected { border-color: var(--green); color: var(--green); }
+.folder-name { font-size: 11px; color: var(--green); margin-left: 4px; }
+
+/* Вторичные кнопки панели */
+.btn-cancel {
+  flex: 1; padding: 9px 14px; border-radius: 6px; border: 1px solid #3d4450;
+  background: #1e2228; color: #aab4c4; font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: inherit; transition: background .15s, color .15s;
+}
+.btn-cancel:hover { background: #252b35; color: #e8eef8; }
+.btn-go {
+  flex: 2; padding: 10px 16px; border-radius: 6px; border: 1px solid #2272d8;
+  background: #1a5fb4; color: #e8f2ff; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: background .15s;
+}
+.btn-go:hover { background: #2070cc; border-color: #3a88f0; color: #fff; }
+
+/* Кнопки действий карточки оффера */
+.offer-card-actions { display: flex; gap: 6px; margin-top: 10px; }
+.offer-card-actions a {
+  flex: 1; padding: 6px 0; border-radius: 5px; border: none;
+  font-size: 10px; font-weight: 600; cursor: pointer; text-align: center;
+  text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1;
+}
+.offer-card-actions a .btn-icon { font-size: 16px; }
+.offer-card-actions a .btn-label { font-size: 10px; }
+.btn-edit { background: var(--accent); color: #fff; }
+.btn-edit:hover { background: #3a9fc8; }
+.btn-pdf  { background: #ffffff15; color: #ccc; }
+.btn-pdf:hover  { background: #ffffff25; color: #fff; }
+
+/* --- Инпуты и селекты (форма создания оффера) --- */
+
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field label {
+  font-size: 11px; font-weight: 600; color: #4a5260;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.form-field select {
+  padding: 8px 10px; border-radius: 6px; border: 1px solid #2c3038;
+  background: #1e2228; color: #c8d0dc; font-size: 14px;
+  outline: none; cursor: pointer; width: 100%; box-sizing: border-box;
+}
+.form-field select:hover { border-color: #3d4450; background: #22262d; }
+.form-field select:focus { border-color: #4d8fff; }
+.form-field select option { background: #1e2228; color: #c8d0dc; }
+.form-field input[type="text"] {
+  padding: 8px 10px; border-radius: 6px; border: 1px solid #2c3038;
+  background: #1e2228; color: #c8d0dc; font-size: 14px;
+  outline: none; font-family: inherit; width: 100%; box-sizing: border-box;
+}
+.form-field input[type="text"]:focus { border-color: #4d8fff; }
+.form-field input[type="text"]::placeholder { color: #3a404a; }
+
+/* --- Чипы-фильтры --- */
+
+.chip {
+  padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--border); background: #ffffff08; color: var(--muted);
+  transition: all .15s; user-select: none;
+}
+.chip:hover { border-color: #ffffff40; color: #fff; }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.chip .n { opacity: .6; margin-left: 3px; }
+
+/* --- Карточки офферов --- */
+
+.offer-card {
+  background: var(--surface); border: 1px solid #ffffff15; border-radius: 10px;
+  padding: 14px 16px; width: 240px; cursor: pointer; text-decoration: none;
+  display: block; transition: border-color .15s, background .15s;
+}
+.offer-card:hover { border-color: var(--accent); background: #1a2a3a; }
+.offer-card-name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+.offer-card-meta { font-size: 11px; color: #666; display: flex; flex-direction: column; gap: 4px; }
+.offer-card-meta span { display: flex; justify-content: space-between; gap: 8px; }
+.offer-card-meta b { color: #888; font-weight: 400; }
+.offer-card-lang {
+  display: inline-block; margin-top: 10px;
+  font-size: 10px; font-weight: 700; letter-spacing: .5px;
+  background: #ffffff10; border-radius: 4px; padding: 2px 6px; color: var(--accent);
+}
+.no-results { color: #444; font-size: 13px; font-style: italic; }

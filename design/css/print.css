@@ -1,0 +1,51 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page {
+  size: 595px 842px;
+  margin: 0;
+}
+
+.page-wrap {
+  width: 595px;
+  height: 842px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  position: relative;
+}
+
+.page-wrap:last-child {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+iframe {
+  width: 595px;
+  height: 842px;
+  border: none;
+  display: block;
+  overflow: hidden;
+}
+
+/* Экранный вид */
+@media screen {
+  html, body { background: #111; }
+  body { padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .page-wrap { outline: 1px solid rgba(255,255,255,0.15); }
+  #print-btn {
+    position: fixed; top: 16px; right: 16px;
+    padding: 10px 20px; background: #e04f2a; color: #fff;
+    border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
+    cursor: pointer; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  }
+  #hint {
+    position: fixed; top: 56px; right: 16px;
+    font-size: 11px; color: #888; text-align: right; line-height: 1.6;
+  }
+}
+
+@media print {
+  html, body { width: 595px; margin: 0; padding: 0; background: #fff; height: auto; }
+  #print-btn, #hint { display: none !important; }
+  .page-wrap { margin: 0; box-shadow: none; }
+}

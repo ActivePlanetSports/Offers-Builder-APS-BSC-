@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог офферов · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet Sports" class="header-logo"></a>
+    <span class="header-title">Каталог офферов</span>
+    <div class="header-actions">
+      <a class="btn-header btn-header--ghost" href="preview.html">
+        <img src="img/svg-icons/preview.svg" alt="">
+        Превью
+      </a>
+      <a class="btn-header" href="editor/create.html">
+        <img src="img/svg-icons/create.svg" alt="">
+        Создать оффер
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- Левая часть: фильтры + карточки -->
+    <div class="catalog-main">
+
+      <div class="filters-bar">
+        <div class="filter-row">
+          <span class="filter-label">Digital Product</span>
+          <div class="chips" id="chips-brand">
+            <button class="chip on" data-filter="brand" data-value="">All <span class="chip-count" id="n-brand-all"></span></button>
+            <button class="chip" data-filter="brand" data-value="aps">ActivePlanet Sports <span class="chip-count" id="n-brand-aps"></span></button>
+            <button class="chip" data-filter="brand" data-value="bsc">BestSportCamps <span class="chip-count" id="n-brand-bsc"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Sport</span>
+          <div class="chips" id="chips-sport">
+            <button class="chip on" data-filter="sport" data-value="">All <span class="chip-count" id="n-sport-all"></span></button>
+            <button class="chip" data-filter="sport" data-value="football">⚽ Football <span class="chip-count" id="n-sport-football"></span></button>
+            <button class="chip" data-filter="sport" data-value="swimming">🏊 Swimming <span class="chip-count" id="n-sport-swimming"></span></button>
+            <button class="chip" data-filter="sport" data-value="athletics">🏃 Athletics <span class="chip-count" id="n-sport-athletics"></span></button>
+            <button class="chip" data-filter="sport" data-value="basketball">🏀 Basketball <span class="chip-count" id="n-sport-basketball"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Manager</span>
+          <div class="chips" id="chips-manager">
+            <button class="chip on" data-filter="manager" data-value="">All <span class="chip-count" id="n-manager-all"></span></button>
+            <button class="chip" data-filter="manager" data-value="oleg">Oleg <span class="chip-count" id="n-manager-oleg"></span></button>
+            <button class="chip" data-filter="manager" data-value="diana">Diana <span class="chip-count" id="n-manager-diana"></span></button>
+            <button class="chip" data-filter="manager" data-value="violetta">Violetta <span class="chip-count" id="n-manager-violetta"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Language</span>
+          <div class="chips" id="chips-lang">
+            <button class="chip on" data-filter="lang" data-value="">All <span class="chip-count" id="n-lang-all"></span></button>
+            <button class="chip" data-filter="lang" data-value="EN">EN <span class="chip-count" id="n-lang-en"></span></button>
+            <button class="chip" data-filter="lang" data-value="DE">DE <span class="chip-count" id="n-lang-de"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-header">
+        <span class="cards-count" id="count-total"></span>
+      </div>
+
+      <div class="cards" id="cards">
+        <div class="empty">
+          <img src="img/svg-icons/folder.svg" alt="" class="empty-icon">
+          <div class="empty-title">Loading...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Правая панель: создание оффера -->
+    <aside class="side-panel">
+      <div class="side-panel-header">Новый оффер</div>
+      <div class="side-panel-body">
+
+        <div class="form-field">
+          <label>Название</label>
+          <input id="m-name" type="text" placeholder="Автогенерация...">
+        </div>
+        <div class="form-field">
+          <label>Digital Product</label>
+          <select id="m-brand">
+            <option value="aps">ActivePlanet Sports</option>
+            <option value="bsc">BestSportCamps</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Спорт</label>
+          <select id="m-sport">
+            <option value="football">⚽ Football</option>
+            <option value="swimming">🏊 Swimming</option>
+            <option value="athletics">🏃 Athletics</option>
+            <option value="basketball">🏀 Basketball</option>
+            <option value="__add__">+ Добавить...</option>
+          </select>
+          <input id="m-sport-new" type="text" placeholder="Вид спорта" class="field-add">
+        </div>
+        <div class="form-field">
+          <label>Страна</label>
+          <div class="select-flag-wrap">
+            <img id="flag-preview" src="img/svg-icons/flags/flag-si.svg" alt="" class="select-flag">
+            <select id="m-country">
+              <optgroup label="Europe">
+                <option value="cyprus">Cyprus</option>
+                <option value="denmark">Denmark</option>
+                <option value="estonia">Estonia</option>
+                <option value="finland">Finland</option>
+                <option value="germany">Germany</option>
+                <option value="hungary">Hungary</option>
+                <option value="ireland">Ireland</option>
+                <option value="italy">Italy</option>
+                <option value="poland">Poland</option>
+                <option value="portugal">Portugal</option>
+                <option value="slovakia">Slovakia</option>
+                <option value="slovenia" selected>Slovenia</option>
+                <option value="spain">Spain</option>
+                <option value="ukraine">Ukraine</option>
+              </optgroup>
+              <optgroup label="Asia"></optgroup>
+              <optgroup label="Africa">
+                <option value="egypt">Egypt</option>
+                <option value="ethiopia">Ethiopia</option>
+                <option value="mauritius">Mauritius</option>
+                <option value="southafrica">South Africa</option>
+              </optgroup>
+              <optgroup label="Americas"></optgroup>
+              <optgroup label="Oceania"></optgroup>
+              <option value="__add__">+ Добавить...</option>
+            </select>
+          </div>
+          <input id="m-country-new" type="text" placeholder="Страна" class="field-add">
+        </div>
+        <div class="form-field">
+          <label>Менеджер</label>
+          <select id="m-manager">
+            <option value="oleg">Oleg</option>
+            <option value="diana">Diana</option>
+            <option value="violetta">Violetta</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Язык</label>
+          <select id="m-lang">
+            <option value="EN">EN — English</option>
+            <option value="DE">DE — Deutsch</option>
+            <option value="__add__">+ Добавить...</option>
+          </select>
+          <input id="m-lang-new" type="text" placeholder="Код языка (FR, ES...)" class="field-add">
+        </div>
+        <div class="form-field">
+          <label>Версия</label>
+          <select id="m-version">
+            <option value="full">13 страниц</option>
+            <option value="short">Короткая</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="side-panel-footer">
+        <button class="btn-create-offer" id="btn-create">Создать →</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="footer">2026 · v1.3</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

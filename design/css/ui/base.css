@@ -1,0 +1,26 @@
+/* === BASE: reset, body, CSS-переменные === */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Цветовая палитра */
+:root {
+  --bg:       #111;
+  --surface:  #1A1F2E;
+  --border:   #ffffff20;
+  --text:     #fff;
+  --muted:    #aaa;
+  --accent:   #5BBCE4;
+  --orange:   #F39540;
+  --green:    #4caf7d;
+  --red:      #e57373;
+}
+
+body {
+  background: var(--bg);
+  font-family: sans-serif;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Ссылки в интерфейсе менеджера */
+a { color: var(--accent); text-decoration: none; }

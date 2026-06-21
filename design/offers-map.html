@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Offer Catalogue</title>
+<link rel="stylesheet" href="css/ui/base.css">
+<link rel="stylesheet" href="css/ui/components.css">
+<link rel="stylesheet" href="css/ui/layout.css">
+<style>
+  /* offers-map specific */
+  body { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="main" id="main">
+
+    <div class="top"></div>
+
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-label">Digital Product</span>
+        <span class="chip active" data-filter="brand" data-value="">Все <span class="n" id="n-brand-all"></span></span>
+        <span class="chip" data-filter="brand" data-value="aps">Active Planet Sports <span class="n" id="n-brand-aps"></span></span>
+        <span class="chip" data-filter="brand" data-value="bsc">Best Sport Camps <span class="n" id="n-brand-bsc"></span></span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Язык / Lang</span>
+        <span class="chip active" data-filter="lang" data-value="">Все <span class="n" id="n-lang-all"></span></span>
+        <span class="chip" data-filter="lang" data-value="EN">EN <span class="n" id="n-lang-en"></span></span>
+        <span class="chip" data-filter="lang" data-value="DE">DE <span class="n" id="n-lang-de"></span></span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Спорт / Sport</span>
+        <span class="chip active" data-filter="sport" data-value="">Все <span class="n" id="n-sport-all"></span></span>
+        <span class="chip" data-filter="sport" data-value="football">⚽ Football <span class="n" id="n-sport-football"></span></span>
+        <span class="chip" data-filter="sport" data-value="swimming">🏊 Swimming <span class="n" id="n-sport-swimming"></span></span>
+        <span class="chip" data-filter="sport" data-value="athletics">🏃 Athletics <span class="n" id="n-sport-athletics"></span></span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Страна / Country</span>
+        <span class="chip active" data-filter="country" data-value="">Все <span class="n" id="n-country-all"></span></span>
+        <span class="chip" data-filter="country" data-value="slovenia">🇸🇮 Slovenia <span class="n" id="n-country-slovenia"></span></span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Менеджер / Manager</span>
+        <span class="chip active" data-filter="manager" data-value="">Все <span class="n" id="n-manager-all"></span></span>
+        <span class="chip" data-filter="manager" data-value="diana">Diana <span class="n" id="n-manager-diana"></span></span>
+        <span class="chip" data-filter="manager" data-value="oleg">Oleg <span class="n" id="n-manager-oleg"></span></span>
+        <span class="chip" data-filter="manager" data-value="violetta">Violetta <span class="n" id="n-manager-violetta"></span></span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Версия / Version</span>
+        <span class="chip active" data-filter="version" data-value="">Все <span class="n" id="n-version-all"></span></span>
+        <span class="chip" data-filter="version" data-value="full">13 страниц <span class="n" id="n-version-full"></span></span>
+        <span class="chip" data-filter="version" data-value="short">Короткая <span class="n" id="n-version-short"></span></span>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+  </div>
+
+  <!-- Боковая панель -->
+  <div class="side-panel" id="side-panel">
+
+    <!-- Логотип / заголовок -->
+    <div class="side-panel-header" style="flex-direction:column;align-items:flex-start;gap:16px;padding:24px 24px 20px;">
+      <div style="display:flex;align-items:baseline;gap:10px;">
+        <span style="font-size:22px;font-weight:700;letter-spacing:-.01em;color:#fff;">Offer Catalogue</span>
+        <span id="count-total" style="font-size:14px;font-weight:500;color:#4a5260;"></span>
+      </div>
+      <button onclick="window.location.href='index.html'" style="width:100%;padding:9px 14px;font-size:13px;font-weight:500;font-family:inherit;border-radius:6px;cursor:pointer;border:1px solid #3d4450;background:#1e2228;color:#c8d0dc;text-align:center;box-sizing:border-box;transition:background .15s,color .15s;">🖨 Go to PDF Generator</button>
+    </div>
+
+    <!-- Создание нового оффера -->
+    <div style="padding:16px 24px 10px;border-top:1px solid #ffffff12;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5260;">Create New Offer</div>
+    </div>
+    <div class="side-panel-body">
+      <div class="form-field">
+        <label>Название оффера / Offer name</label>
+        <input id="m-name" type="text" placeholder="Автогенерация...">
+      </div>
+      <div class="form-field">
+        <label>Вид спорта / Sport</label>
+        <select id="m-sport" onchange="showAdd('sport',this)">
+          <option value="football">⚽ Football</option>
+          <option value="swimming">🏊 Swimming</option>
+          <option value="athletics">🏃 Athletics</option>
+          <option value="__add__">+ Добавить вид спорта...</option>
+        </select>
+        <input id="m-sport-new" type="text" placeholder="Название вида спорта" style="display:none">
+      </div>
+      <div class="form-field">
+        <label>Страна / Country</label>
+        <select id="m-country" onchange="showAdd('country',this)">
+          <option value="slovenia">🇸🇮 Slovenia</option>
+          <option value="__add__">+ Добавить страну...</option>
+        </select>
+        <input id="m-country-new" type="text" placeholder="Название страны" style="display:none">
+      </div>
+      <div class="form-field">
+        <label>Менеджер / Manager</label>
+        <select id="m-manager">
+          <option value="diana">Diana</option>
+          <option value="oleg">Oleg</option>
+          <option value="violetta">Violetta</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Digital Product</label>
+        <select id="m-brand">
+          <option value="aps">Active Planet Sports</option>
+          <option value="bsc">Best Sport Camps</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Версия / Version</label>
+        <select id="m-version">
+          <option value="full">13 страниц / 13 pages</option>
+          <option value="short">Короткая / Short</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Язык / Language</label>
+        <select id="m-lang" onchange="showAdd('lang',this)">
+          <option value="EN">EN — English</option>
+          <option value="DE">DE — Deutsch</option>
+          <option value="__add__">+ Добавить язык...</option>
+        </select>
+        <input id="m-lang-new" type="text" placeholder="Код языка, например: FR" style="display:none">
+      </div>
+    </div>
+    <div class="side-panel-footer">
+      <button class="btn-go" onclick="createOffer()">Создать / Create →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/ui/api.js"></script>
+<script src="js/ui/offers-map.js"></script>
+<script>
+// inline-скрипт удалён — логика перенесена в js/ui/offers-map.js
+void 0;
+/*
+async function loadOffers() {
+  try {
+    var res = await fetch(API + '/api/list');
+    offers = await res.json();
+    offers = offers.map(function(o) {
+      o.href = 'editor.html?offer=' + encodeURIComponent(o.id);
+      return o;
+    });
+  } catch(e) {
+    offers = [];
+  }
+  render();
+}
+
+var filters = { sport:'', country:'', manager:'', lang:'' };
+
+async function createOffer() {
+  var sport      = document.getElementById('m-sport').value;
+  var country    = document.getElementById('m-country').value;
+  var manager    = document.getElementById('m-manager').value;
+  var lang       = document.getElementById('m-lang').value;
+  var offerName  = document.getElementById('m-name').value.trim()
+                   || ('offer-' + sport + '-' + country + '-' + new Date().getFullYear() + '-' + lang).toLowerCase();
+
+  // Сохраняем в Cloudflare D1 через Worker
+  try {
+    var res = await fetch(API + '/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: offerName, name: offerName,
+        sport: sport, country: country, manager: manager, lang: lang,
+        created: new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+        modified: new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
+      })
+    });
+    var result = await res.json();
+    if (!result.ok) throw new Error('Save failed');
+  } catch(e) {
+    alert('Ошибка сохранения: ' + e.message);
+    return;
+  }
+
+  await loadOffers();
+  autoName();
+  window.open('editor.html?offer=' + encodeURIComponent(offerName)
+    + '&manager=' + encodeURIComponent(manager)
+    + '&country=' + encodeURIComponent(country)
+    + '&lang='    + encodeURIComponent(lang)
+    + '&created=' + encodeURIComponent(new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})));
+}
+
+document.querySelectorAll('.chip').forEach(function(chip) {
+  chip.addEventListener('click', function() {
+    var f = chip.dataset.filter, v = chip.dataset.value;
+    filters[f] = (filters[f] === v && v !== '') ? '' : v;
+    document.querySelectorAll('[data-filter="' + f + '"]').forEach(function(c) {
+      c.classList.toggle('active', c.dataset.value === filters[f] || (filters[f] === '' && c.dataset.value === ''));
+    });
+    render();
+  });
+});
+
+function matchesFilters(o) {
+  return (!filters.sport   || o.sport   === filters.sport)
+      && (!filters.country || o.country === filters.country)
+      && (!filters.manager || o.manager === filters.manager)
+      && (!filters.lang    || o.lang    === filters.lang);
+}
+
+function render() {
+  var visible = offers.filter(matchesFilters);
+  var container = document.getElementById('cards');
+  container.innerHTML = '';
+  if (visible.length === 0) {
+    container.innerHTML = '<div class="no-results">Нет офферов по выбранным фильтрам</div>';
+  } else {
+    visible.forEach(function(o) {
+      var sportLabel   = {football:'⚽ Football', swimming:'🏊 Swimming', athletics:'🏃 Athletics'}[o.sport] || o.sport;
+      var countryLabel = {slovenia:'🇸🇮 Slovenia'}[o.country] || o.country;
+      var a = document.createElement('div');
+      a.className = 'offer-card';
+      var editUrl = 'editor.html?offer=' + encodeURIComponent(o.id)
+        + '&manager=' + encodeURIComponent(o.manager || '')
+        + '&country=' + encodeURIComponent(o.country || '')
+        + '&lang='    + encodeURIComponent(o.lang    || '')
+        + '&created=' + encodeURIComponent(o.created || '');
+      var pdfUrl = 'index.html?sport=' + encodeURIComponent(o.sport || '')
+        + '&manager=' + encodeURIComponent(o.manager || '')
+        + '&offer='   + encodeURIComponent(o.id || '');
+      a.innerHTML =
+        '<div class="offer-card-name">' + o.name + '</div>' +
+        '<div class="offer-card-meta">' +
+          '<span><b>Спорт:</b> ' + sportLabel + '</span>' +
+          '<span><b>Страна:</b> ' + countryLabel + '</span>' +
+          '<span><b>Менеджер:</b> ' + cap(o.manager) + '</span>' +
+          '<span><b>Создан:</b> ' + o.created + '</span>' +
+          '<span><b>Изменён:</b> ' + o.modified + '</span>' +
+        '</div>' +
+        '<div class="offer-card-lang">' + o.lang + '</div>' +
+        '<div class="offer-card-actions">' +
+          '<a class="btn-edit" href="' + editUrl + '"><span class="btn-icon">✏️</span><span class="btn-label">Редактировать</span></a>' +
+          '<a class="btn-pdf"  href="' + pdfUrl  + '" target="_blank"><span class="btn-icon">🖨</span><span class="btn-label">PDF</span></a>' +
+        '</div>';
+      container.appendChild(a);
+    });
+  }
+  document.getElementById('count-total').textContent = '(' + offers.length + ')';
+  updateCounts();
+}
+
+function updateCounts() {
+  function cnt(f,v) { return offers.filter(function(o){ return !v||o[f]===v; }).length; }
+  document.getElementById('n-sport-all').textContent        = '(' + offers.length + ')';
+  document.getElementById('n-sport-football').textContent   = '(' + cnt('sport','football') + ')';
+  document.getElementById('n-sport-swimming').textContent   = '(' + cnt('sport','swimming') + ')';
+  document.getElementById('n-sport-athletics').textContent  = '(' + cnt('sport','athletics') + ')';
+  document.getElementById('n-country-all').textContent      = '(' + offers.length + ')';
+  document.getElementById('n-country-slovenia').textContent = '(' + cnt('country','slovenia') + ')';
+  document.getElementById('n-manager-all').textContent      = '(' + offers.length + ')';
+  document.getElementById('n-manager-diana').textContent    = '(' + cnt('manager','diana') + ')';
+  document.getElementById('n-manager-oleg').textContent     = '(' + cnt('manager','oleg') + ')';
+  document.getElementById('n-manager-violetta').textContent = '(' + cnt('manager','violetta') + ')';
+  document.getElementById('n-lang-all').textContent         = '(' + offers.length + ')';
+  document.getElementById('n-lang-en').textContent          = '(' + cnt('lang','EN') + ')';
+  document.getElementById('n-lang-de').textContent          = '(' + cnt('lang','DE') + ')';
+}
+
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function autoName() {
+  var sport   = document.getElementById('m-sport').value;
+  var country = document.getElementById('m-country').value;
+  var lang    = document.getElementById('m-lang').value;
+  var sportLabel   = {football:'Football', swimming:'Swimming', athletics:'Athletics'}[sport] || cap(sport);
+  var countryLabel = {slovenia:'Slovenia'}[country] || cap(country);
+  var today = new Date();
+  var date  = today.getFullYear();
+  var nameField = document.getElementById('m-name');
+  nameField.value = ('offer-' + sportLabel + '-' + countryLabel + '-' + date + '-' + lang).toLowerCase();
+}
+
+// Обновлять название при смене селектов (если не редактировалось вручную)
+['m-sport','m-country','m-lang'].forEach(function(id) {
+  document.getElementById(id).addEventListener('change', autoName);
+});
+
+// TODO: При добавлении нового вида спорта, страны или языка через поле "+ Добавить..."
+// нужно автоматически добавлять новый чип-фильтр в соответствующую строку фильтров.
+// Сейчас новые значения появляются только в дропдауне формы, но не в фильтрах вверху страницы.
+// Реализовать через функцию addFilterChip(filterType, value, label) которая создаёт новый .chip
+// и вставляет его в нужный .filter-row перед чипом "Все".
+
+function showAdd(type, sel) {
+  var input = document.getElementById('m-' + type + '-new');
+  if (sel.value === '__add__') {
+    input.style.display = 'block';
+    input.focus();
+    // Когда вводят новое значение — добавляем опцию и выбираем её
+    input.onchange = function() {
+      var val = input.value.trim();
+      if (!val) return;
+      var opt = document.createElement('option');
+      opt.value = val.toLowerCase().replace(/\s+/g, '-');
+      opt.textContent = val;
+      sel.insertBefore(opt, sel.querySelector('option[value="__add__"]'));
+      sel.value = opt.value;
+      input.style.display = 'none';
+      input.value = '';
+    };
+  } else {
+    input.style.display = 'none';
+  }
+}
+
+loadOffers_REMOVED();
+autoName_REMOVED();
+*/
+</script>
+</body>
+</html>

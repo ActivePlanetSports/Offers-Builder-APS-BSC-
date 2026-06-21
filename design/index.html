@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Print — ActivePlanet Offer</title>
+<link rel="stylesheet" href="css/ui/base.css">
+<link rel="stylesheet" href="css/ui/layout.css">
+<style>
+/* Размер страницы для печати */
+@page { size: 595px 842px; margin: 0; }
+
+.page-wrap {
+  width: 595px; height: 842px;
+  overflow: hidden;
+  page-break-after: always; break-after: page;
+  position: relative;
+}
+.page-wrap:last-child { page-break-after: avoid; break-after: avoid; }
+.page-wrap iframe { box-shadow: none; overflow: hidden; }
+
+@media screen {
+  body {
+    padding: 40px 20px 60px;
+    margin-right: 556px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .page-wrap { box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+
+  /* ── Right-side control panel ── */
+  #controls {
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    width: 540px;
+    background: #14171c;
+    border-left: 1px solid #252930;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .ctrl-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid #252930;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    color: #4a5260;
+  }
+
+  .ctrl-section {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ctrl-section + .ctrl-section {
+    border-top: 1px solid #252930;
+  }
+
+  .ctrl-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ctrl-label span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #4a5260;
+  }
+  #controls .ctrl-label select {
+    font-size: 14px;
+    padding: 8px 10px;
+    background: #1e2228;
+    border: 1px solid #2c3038;
+    color: #c8d0dc;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    appearance: auto;
+  }
+  #controls .ctrl-label select:hover {
+    border-color: #3d4450;
+    background: #22262d;
+  }
+  #controls .ctrl-label select:focus {
+    border-color: #4d8fff;
+  }
+
+  .ctrl-buttons {
+    padding: 16px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    border-top: 1px solid #252930;
+  }
+
+  /* Base reset for all buttons */
+  #controls .ctrl-buttons button {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+
+  /* Primary — Save PDF */
+  #controls .btn-print {
+    background: #1a5fb4;
+    border: 1px solid #2272d8;
+    color: #e8f2ff;
+    font-weight: 600;
+  }
+  #controls .btn-print:hover {
+    background: #2070cc;
+    border-color: #3a88f0;
+    color: #fff;
+  }
+
+  /* Secondary — Edit offer */
+  #controls .btn-edit {
+    background: #1e2228;
+    border: 1px solid #3d4450;
+    color: #c8d0dc;
+  }
+  #controls .btn-edit:hover {
+    background: #252b35;
+    border-color: #556070;
+    color: #e8eef8;
+  }
+
+}
+
+@media print {
+  html, body { width: 595px; margin: 0; padding: 0; background: #fff; height: auto; }
+  #controls { display: none !important; }
+  .page-wrap { margin: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="controls">
+
+  <div class="ctrl-header">Генератор PDF</div>
+
+  <!-- Brand + Language -->
+  <div class="ctrl-section">
+    <div class="ctrl-label">
+      <span>Digital Product</span>
+      <select id="sel-brand" onchange="buildOffer()">
+        <option value="aps">Active Planet Sports</option>
+        <option value="bsc">Best Sport Camps</option>
+      </select>
+    </div>
+    <div class="ctrl-label">
+      <span>Language</span>
+      <select id="sel-lang" onchange="buildOffer()">
+        <option value="en">EN — English</option>
+        <option value="de">DE — Deutsch (в разработке)</option>
+      </select>
+    </div>
+    <div class="ctrl-label">
+      <span>Version</span>
+      <select id="sel-version" onchange="buildOffer()">
+        <option value="full">13 pages</option>
+        <option value="short">Short (в разработке)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Offer parameters -->
+  <div class="ctrl-section">
+    <div class="ctrl-label">
+      <span>Manager</span>
+      <select id="sel-manager" onchange="buildOffer()">
+        <option value="oleg">Oleg</option>
+        <option value="diana">Diana</option>
+        <option value="violetta">Violetta</option>
+      </select>
+    </div>
+    <div class="ctrl-label">
+      <span>Sport</span>
+      <select id="sel-sport" onchange="buildOffer()">
+        <option value="football">Football</option>
+        <option value="swimming">Swimming</option>
+        <option value="athletics">Athletics</option>
+      </select>
+    </div>
+    <div class="ctrl-label">
+      <span>Room type</span>
+      <select id="sel-room" onchange="buildOffer()">
+        <option value="double">Double (2 prices)</option>
+        <option value="triple">Triple (3 prices)</option>
+        <option value="4prices">4 prices</option>
+        <option value="5prices">5 prices</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Action buttons — pushed to bottom -->
+  <div class="ctrl-buttons">
+    <button class="btn-print" onclick="window.print()">🖨 Save as PDF</button>
+    <button class="btn-edit" onclick="window.open('editor.html')">✏️ Edit offer</button>
+    <button class="btn-edit" onclick="window.location.href='offers-map.html'">📁 Offer Catalogue</button>
+  </div>
+
+</div>
+
+<script src="js/ui/api.js"></script>
+<script src="js/ui/offer-apply.js"></script>
+<script>
+function buildOffer() {
+  var m = document.getElementById('sel-manager').value;
+  var s = document.getElementById('sel-sport').value;
+  var version = document.getElementById('sel-version').value;
+
+  // Заглушка для немецкого языка
+  if (document.getElementById('sel-lang').value === 'de') {
+    document.querySelectorAll('.page-wrap').forEach(function(el) { el.remove(); });
+    var stub = document.createElement('div');
+    stub.className = 'page-wrap';
+    stub.style.cssText = 'display:flex;align-items:center;justify-content:center;background:#1a1a1a;';
+    stub.innerHTML = '<div style="color:#666;font-size:14px;font-family:sans-serif;text-align:center;">' +
+      '<div style="font-size:18px;margin-bottom:8px;">DE</div>' +
+      '<div style="color:#999;margin-bottom:4px;">Deutsche Version</div>' +
+      '<div style="color:#555;font-size:12px;">В разработке</div></div>';
+    document.body.appendChild(stub);
+    return;
+  }
+
+  // Best Sport Camps
+  if (document.getElementById('sel-brand').value === 'bsc') {
+    document.querySelectorAll('.page-wrap').forEach(function(el) { el.remove(); });
+
+    var sportReady = (s === 'football');   // swimming/athletics — в разработке
+    var p13ready   = (m === 'oleg');       // diana/violetta page 13 — в разработке
+    var room = document.getElementById('sel-room').value;
+    var sportLabel = { football: 'Football', swimming: 'Swimming', athletics: 'Athletics' }[s] || s;
+    var mgrLabel   = m.charAt(0).toUpperCase() + m.slice(1);
+
+    // null = заглушка вместо iframe
+    var bscPages = [
+      sportReady ? 'bestsportcamps/01-' + s + '.html'  : null,
+      { double: 'bestsportcamps/02.html', triple: 'bestsportcamps/02triple-room.html', '4prices': 'bestsportcamps/02-4prices.html', '5prices': 'bestsportcamps/02-5prices.html' }[room] || 'bestsportcamps/02.html',
+      'bestsportcamps/03.html',
+      'bestsportcamps/04.html',
+      'bestsportcamps/05.html',
+      'bestsportcamps/06.html',
+      'bestsportcamps/07.html',
+      'bestsportcamps/08.html',
+      'bestsportcamps/09' + m + '.html',
+      sportReady ? 'bestsportcamps/10-' + s + '.html'  : null,
+      sportReady ? 'bestsportcamps/11-' + s + '.html'  : null,
+      'bestsportcamps/12.html',
+      p13ready    ? 'bestsportcamps/13oleg.html'        : null,
+    ];
+
+    function makeBscStub(note) {
+      var wrap = document.createElement('div');
+      wrap.className = 'page-wrap';
+      wrap.style.cssText = 'display:flex;align-items:center;justify-content:center;background:#111416;';
+      wrap.innerHTML = '<div style="color:#666;font-size:14px;font-family:sans-serif;text-align:center;line-height:1.9;">' +
+        '<div style="font-size:24px;margin-bottom:10px;">🏕️</div>' +
+        '<div style="color:#777;font-weight:500;font-size:13px;">Best Sport Camps</div>' +
+        '<div style="color:#444;font-size:12px;margin-top:4px;">' + note + ' — в разработке</div></div>';
+      return wrap;
+    }
+
+    bscPages.forEach(function(src, idx) {
+      if (src === null) {
+        var note = !sportReady ? sportLabel : mgrLabel;
+        document.body.appendChild(makeBscStub(note));
+        return;
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'page-wrap';
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.scrolling = 'no';
+      iframe.style.width = '595px';
+      iframe.style.height = '842px';
+      var capturedIdx = idx;
+      iframe.addEventListener('load', function() {
+        var doc = iframe.contentDocument;
+        if (!doc) return;
+        var style = doc.createElement('style');
+        var bg = capturedIdx === 0 ? '#060A0E' : '#fff';
+        style.textContent = 'body{padding:0!important;margin:0!important;background:' + bg + '!important;display:block!important;min-height:unset!important;} .frame{box-shadow:none!important;}';
+        doc.head.appendChild(style);
+      });
+      wrap.appendChild(iframe);
+      document.body.appendChild(wrap);
+    });
+
+    return;
+  }
+
+  // Заглушки для короткой версии (постранично)
+  if (version === 'short') {
+    document.querySelectorAll('.page-wrap').forEach(function(el) { el.remove(); });
+    for (var i = 1; i <= 13; i++) {
+      var wrap = document.createElement('div');
+      wrap.className = 'page-wrap';
+      wrap.style.cssText = 'display:flex;align-items:center;justify-content:center;background:#111416;';
+      wrap.innerHTML = '<div style="color:#666;font-size:14px;font-family:sans-serif;text-align:center;line-height:1.9;">' +
+        '<div style="font-size:24px;margin-bottom:10px;">📄</div>' +
+        '<div style="color:#777;font-weight:500;font-size:13px;">Short Version · Page ' + i + '</div>' +
+        '<div style="color:#444;font-size:12px;margin-top:4px;">В разработке</div></div>';
+      document.body.appendChild(wrap);
+    }
+    return;
+  }
+
+  var pages = [
+    '01-' + s + '.html',
+    { double: '02.html', triple: '02triple-room.html', '4prices': '02-4prices.html', '5prices': '02-5prices.html' }[document.getElementById('sel-room').value] || '02.html',
+    '03.html',
+    '04.html',
+    '05.html',
+    '06.html',
+    '07.html',
+    '08.html',
+    '09' + m + '.html',
+    '10-' + s + '.html',
+    '11-' + s + '.html',
+    '12.html',
+    '13' + m + '.html',
+  ];
+
+  // Удаляем старые page-wrap прямо из body
+  document.querySelectorAll('.page-wrap').forEach(function(el) { el.remove(); });
+
+  pages.forEach(function(src, idx) {
+    var wrap = document.createElement('div');
+    wrap.className = 'page-wrap';
+    var iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.scrolling = 'no';
+    iframe.style.width = '595px';
+    iframe.style.height = '842px';
+    iframe.addEventListener('load', function() {
+      var doc = iframe.contentDocument;
+      if (!doc) return;
+      var style = doc.createElement('style');
+      style.textContent = 'body { padding: 0 !important; margin: 0 !important; background: #fff !important; display: block !important; align-items: unset !important; min-height: unset !important; } .frame { box-shadow: none !important; }';
+      doc.head.appendChild(style);
+      // Применяем данные оффера к странице 1
+      if (idx === 0) {
+        if (offerData) {
+          applyOfferDataToPage1(doc, offerData);
+        } else if (offerId) {
+          // данные ещё грузятся — ждём
+          var wait = setInterval(function() {
+            if (offerData) { clearInterval(wait); applyOfferDataToPage1(doc, offerData); }
+          }, 100);
+          setTimeout(function() { clearInterval(wait); }, 5000);
+        }
+      }
+    });
+    wrap.appendChild(iframe);
+    document.body.appendChild(wrap); // прямо в body, как в оригинале
+  });
+}
+
+/* API и applyOfferDataToPage1 загружены из js/ui/api.js и js/ui/offer-apply.js */
+var offerData = null;
+
+// Читаем URL параметры и выставляем селекторы
+(function() {
+  var p = new URLSearchParams(window.location.search);
+  if (p.get('sport'))   document.getElementById('sel-sport').value   = p.get('sport');
+  if (p.get('manager')) document.getElementById('sel-manager').value = p.get('manager');
+})();
+
+// Загружаем данные оффера из D1 и применяем к странице 1
+var offerId = new URLSearchParams(window.location.search).get('offer');
+if (offerId) {
+  fetch(API + '/api/get?id=' + encodeURIComponent(offerId))
+    .then(function(r) { return r.json(); })
+    .then(function(row) {
+      if (!row || !row.data) return;
+      var outer = JSON.parse(row.data);
+      offerData = outer.data ? JSON.parse(outer.data) : outer;
+    })
+    .catch(function() {});
+}
+
+/* applyOfferDataToPage1 перенесена в js/ui/offer-apply.js, вызов ниже адаптирован */
+
+buildOffer();
+</script>
+</body>
+</html>
