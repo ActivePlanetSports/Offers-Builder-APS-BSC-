@@ -166,7 +166,6 @@ body {
 /* phone-wrap: занимает в layout ровно scaled-размер */
 .phone-wrap {
   flex-shrink: 0;
-  overflow: hidden;
 }
 
 /* phone-scale: натуральный размер + CSS transform, origin top left */

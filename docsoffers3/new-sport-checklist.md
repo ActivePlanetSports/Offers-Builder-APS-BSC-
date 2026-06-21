@@ -48,3 +48,15 @@ sports: ['football', 'swimming', 'athletics', 'basketball', 'tennis'],
 ```
 
 Добавить перед кнопкой `+ Add` в блоке `chips-sport`.
+
+**7. Добавить спорт в фильтр каталога — `catalog.html`**
+
+```html
+<button class="chip" data-filter="sport" data-value="tennis">🎾 Tennis <span class="chip-count" id="n-sport-tennis"></span></button>
+```
+
+Добавить в блок `chips-sport`. Также добавить в `SPORT_LABELS` в `catalog.js`:
+
+```js
+const SPORT_LABELS = { ..., tennis: '🎾 Tennis' };
+```

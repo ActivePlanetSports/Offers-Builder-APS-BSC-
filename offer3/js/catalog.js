@@ -1,6 +1,6 @@
 // catalog.js — каталог офферов
 
-const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball' };
+const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball', tennis: '🎾 Tennis' };
 const COUNTRY_LABELS = {
   // Europe
   cyprus: 'Cyprus', denmark: 'Denmark', estonia: 'Estonia', finland: 'Finland',
@@ -20,6 +20,36 @@ const COUNTRY_FLAGS  = {
 };
 const BRAND_LABELS   = { aps: 'ActivePlanet Sports', bsc: 'BestSportCamps' };
 const BRAND_PREVIEW  = { aps: 'activeplanetsports', bsc: 'bestcampsports' };
+
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function enc(s) { return encodeURIComponent(s || ''); }
+
+function updateCounts() {
+  const countEl = (id) => document.getElementById(id);
+  const count = (fn) => offers.filter(fn).length;
+
+  const set = (el, n) => { if (el) el.textContent = n ? '(' + n + ')' : ''; };
+
+  set(countEl('n-brand-all'),  offers.length);
+  set(countEl('n-brand-aps'),  count(o => o.brand === 'aps'));
+  set(countEl('n-brand-bsc'),  count(o => o.brand === 'bsc'));
+
+  set(countEl('n-sport-all'),       offers.length);
+  set(countEl('n-sport-football'),  count(o => o.sport === 'football'));
+  set(countEl('n-sport-swimming'),  count(o => o.sport === 'swimming'));
+  set(countEl('n-sport-athletics'), count(o => o.sport === 'athletics'));
+  set(countEl('n-sport-basketball'),count(o => o.sport === 'basketball'));
+  set(countEl('n-sport-tennis'),    count(o => o.sport === 'tennis'));
+
+  set(countEl('n-manager-all'),      offers.length);
+  set(countEl('n-manager-oleg'),     count(o => o.manager === 'oleg'));
+  set(countEl('n-manager-diana'),    count(o => o.manager === 'diana'));
+  set(countEl('n-manager-violetta'), count(o => o.manager === 'violetta'));
+
+  set(countEl('n-lang-all'), offers.length);
+  set(countEl('n-lang-en'),  count(o => o.lang === 'EN'));
+  set(countEl('n-lang-de'),  count(o => o.lang === 'DE'));
+}
 
 function flagImg(country) {
   const code = COUNTRY_FLAGS[country];
@@ -283,158 +313,6 @@ document.querySelectorAll('.chip').forEach(chip => {
     render();
   });
 });
-
-// ── Создание нового оффера ──
-
-async function createOffer() {
-  const btn     = document.getElementById('btn-create');
-  const sport   = document.getElementById('m-sport').value;
-  const country = document.getElementById('m-country').value;
-  const manager = document.getElementById('m-manager').value;
-  const lang    = document.getElementById('m-lang').value;
-  const brand   = document.getElementById('m-brand').value;
-  const version = document.getElementById('m-version').value;
-  const name    = document.getElementById('m-name').value.trim() || autoNameValue();
-
-  const now = new Date().toLocaleString('ru-RU', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
-  });
-
-  btn.disabled   = true;
-  btn.textContent = 'Сохранение...';
-
-  try {
-    const result = await apiSave({ id: name, name, sport, country, manager, lang, brand, version, created: now, modified: now });
-    if (!result.ok) throw new Error('Save failed');
-  } catch (e) {
-    alert('Ошибка: ' + e.message);
-    btn.disabled    = false;
-    btn.textContent = 'Создать →';
-    return;
-  }
-
-  await loadOffers();
-  autoName();
-  btn.disabled    = false;
-  btn.textContent = 'Создать →';
-
-  window.location.href = 'editor/editor.html'
-    + '?offer='   + enc(name)
-    + '&manager=' + enc(manager)
-    + '&country=' + enc(country)
-    + '&lang='    + enc(lang)
-    + '&created=' + enc(now);
-}
-
-if (document.getElementById('btn-create')) {
-  document.getElementById('btn-create').addEventListener('click', createOffer);
-}
-
-// ── Автогенерация названия ──
-
-function autoNameValue() {
-  const brand   = (document.getElementById('m-brand')   || {}).value || 'aps';
-  const sport   = (document.getElementById('m-sport')   || {}).value || 'football';
-  const country = (document.getElementById('m-country') || {}).value || '';
-  const lang    = (document.getElementById('m-lang')    || {}).value || 'EN';
-  const sLabel  = { football: 'Football-Soccer', swimming: 'Swimming', athletics: 'Athletics', basketball: 'Basketball' }[sport] || cap(sport);
-  const cLabel  = { slovenia: 'Slovenia' }[country] || cap(country);
-  return (brand + '-offer-' + sLabel + '-' + cLabel + '-' + new Date().getFullYear() + '-' + lang).toLowerCase();
-}
-
-function autoName() {
-  const field = document.getElementById('m-name');
-  if (field && !field._edited) field.value = autoNameValue();
-}
-
-if (document.getElementById('m-name')) {
-  document.getElementById('m-name').addEventListener('input', function () {
-    this._edited = this.value.trim() !== '';
-  });
-}
-
-['m-sport', 'm-country', 'm-lang', 'm-brand'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('change', () => { autoName(); handleAdd(id); updateFlagPreview(); });
-});
-
-function updateFlagPreview() {
-  const country = document.getElementById('m-country').value;
-  const code    = COUNTRY_FLAGS[country];
-  const img     = document.getElementById('flag-preview');
-  if (!img) return;
-  if (code) {
-    img.src   = `img/svg-icons/flags/flag-${code}.svg`;
-    img.style.display = '';
-  } else {
-    img.style.display = 'none';
-  }
-}
-
-// ── Поле "+ Добавить..." ──
-
-function handleAdd(selectId) {
-  const sel   = document.getElementById(selectId);
-  const type  = selectId.replace('m-', '');
-  const input = document.getElementById('m-' + type + '-new');
-  if (!input) return;
-
-  if (sel.value === '__add__') {
-    input.classList.add('visible');
-    input.focus();
-    input.onchange = () => {
-      const val = input.value.trim();
-      if (!val) return;
-      const opt = document.createElement('option');
-      opt.value       = val.toLowerCase().replace(/\s+/g, '-');
-      opt.textContent = val;
-      sel.insertBefore(opt, sel.querySelector('option[value="__add__"]'));
-      sel.value = opt.value;
-      input.classList.remove('visible');
-      input.value = '';
-      autoName();
-    };
-  } else {
-    input.classList.remove('visible');
-  }
-}
-
-// ── Утилиты ──
-
-function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
-function enc(s) { return encodeURIComponent(s); }
-
-// ── Счётчики фильтров ──
-
-function updateCounts() {
-  function cnt(field, val) {
-    return offers.filter(o => !val || o[field] === val).length;
-  }
-  function set(id, n) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = n ? `(${n})` : '';
-  }
-
-  set('n-brand-all',       offers.length);
-  set('n-brand-aps',       cnt('brand', 'aps'));
-  set('n-brand-bsc',       cnt('brand', 'bsc'));
-
-  set('n-sport-all',       offers.length);
-  set('n-sport-football',  cnt('sport', 'football'));
-  set('n-sport-swimming',  cnt('sport', 'swimming'));
-  set('n-sport-athletics', cnt('sport', 'athletics'));
-  set('n-sport-basketball',cnt('sport', 'basketball'));
-
-  set('n-manager-all',      offers.length);
-  set('n-manager-oleg',     cnt('manager', 'oleg'));
-  set('n-manager-diana',    cnt('manager', 'diana'));
-  set('n-manager-violetta', cnt('manager', 'violetta'));
-
-  set('n-lang-all',  offers.length);
-  set('n-lang-en',   cnt('lang', 'EN'));
-  set('n-lang-de',   cnt('lang', 'DE'));
-}
 
 // ── Запуск ──
 
