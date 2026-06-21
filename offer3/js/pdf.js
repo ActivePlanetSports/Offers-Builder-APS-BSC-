@@ -108,7 +108,7 @@ function buildSlides(slides, fieldData, meta) {
     iframe.setAttribute('scrolling', 'no');
     iframe.style.width  = '595px';
     iframe.style.height = '842px';
-    iframe.addEventListener('load', () => {
+    iframe.addEventListener('load', async () => {
       try {
         const doc = iframe.contentDocument;
         if (!doc) return;
@@ -119,12 +119,78 @@ function buildSlides(slides, fieldData, meta) {
       if (fieldData && meta && typeof applyToIframe === 'function') {
         applyToIframe(iframe, pageNum, fieldData[pageNum] || {}, meta, FIELDS[pageNum]);
       }
+      // Merge photo + gradient for iOS (page 1, all sports and brands)
+      if (pageNum === 1) {
+        await mergePhotoCover(iframe);
+      }
     });
     wrap.appendChild(iframe);
     container.appendChild(wrap);
   });
 
   document.getElementById('slide-count').textContent = slides.length + ' страниц';
+}
+
+// ── TEST: merge photo + gradient for iOS (slide 1 / football only) ──
+
+async function mergePhotoCover(iframe) {
+  try {
+    const doc = iframe.contentDocument;
+    if (!doc) return;
+
+    const photoEl = doc.querySelector('.photo');
+    if (!photoEl) return;
+
+    // Get background image URL
+    const bgImg = doc.defaultView.getComputedStyle(photoEl).backgroundImage;
+    const match = bgImg.match(/url\(["']?([^"')]+)["']?\)/);
+    if (!match) return;
+
+    let imgUrl = match[1];
+    if (!imgUrl.startsWith('http')) {
+      imgUrl = new URL(imgUrl, iframe.src).href;
+    }
+
+    // Load image
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = imgUrl; });
+
+    // Draw photo + gradients on canvas
+    const W = 595, H = 842;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.drawImage(img, 0, 0, W, H);
+
+    // gradient 1: to top (bottom dark)
+    const g1 = ctx.createLinearGradient(0, H, 0, 0);
+    g1.addColorStop(0,    'rgba(6,14,22,1)');
+    g1.addColorStop(0.20, 'rgba(6,14,22,0.99)');
+    g1.addColorStop(0.38, 'rgba(6,14,22,0.88)');
+    g1.addColorStop(0.54, 'rgba(6,14,22,0.55)');
+    g1.addColorStop(0.68, 'rgba(6,14,22,0.15)');
+    g1.addColorStop(0.82, 'rgba(6,14,22,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    // gradient 2: to bottom (top dark)
+    const g2 = ctx.createLinearGradient(0, 0, 0, H);
+    g2.addColorStop(0,    'rgba(6,14,22,0.82)');
+    g2.addColorStop(0.18, 'rgba(6,14,22,0.4)');
+    g2.addColorStop(0.36, 'rgba(6,14,22,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Replace background and hide overlay
+    photoEl.style.backgroundImage = `url('${canvas.toDataURL('image/jpeg', 0.92)}')`;
+    const overlayEl = doc.querySelector('.overlay');
+    if (overlayEl) overlayEl.style.display = 'none';
+
+  } catch (e) {
+    console.warn('[mergePhotoCover] failed, keeping original layers:', e);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

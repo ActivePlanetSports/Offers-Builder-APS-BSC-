@@ -17,10 +17,10 @@ const BRAND_META = {
     readyManagers: ['oleg', 'diana', 'violetta'], // менеджеры с готовыми слайдами
   },
   bestcampsports: {
-    sports:        ['football'],
+    sports:        ['football', 'swimming', 'athletics', 'basketball'],
     managers:      ['oleg', 'diana', 'violetta'],
     has13:         ['oleg'],
-    readyManagers: ['oleg'], // diana и violetta — заглушка
+    readyManagers: ['oleg', 'diana', 'violetta'],
   },
 };
 
@@ -49,14 +49,14 @@ const SLIDE_COUNTS = {
   '07': 1,
   '08': 1,
   '09': 3, // oleg, diana, violetta
-  '10': 3, // football, swimming, athletics
-  '11': 3, // football, swimming, athletics
+  '10': 4, // football, swimming, athletics, basketball
+  '11': 4, // football, swimming, athletics, basketball
   '12': 1,
   '13': 3, // oleg, diana, violetta
 };
 
 const BSC_SLIDE_COUNTS = {
-  '01': 1, // только football
+  '01': 4, // football готов, остальные заглушки
   '02': 4,
   '03': 1,
   '04': 1,
@@ -64,9 +64,9 @@ const BSC_SLIDE_COUNTS = {
   '06': 1,
   '07': 1,
   '08': 1,
-  '09': 3,
-  '10': 1, // только football
-  '11': 1, // только football
+  '09': 3, // oleg, diana, violetta — все готовы
+  '10': 4, // football готов, остальные заглушки
+  '11': 4, // football готов, остальные заглушки
   '12': 1,
   '13': 1, // только oleg
 };

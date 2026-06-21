@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>В разработке</title>
-  <link rel="stylesheet" href="placeholder.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 595px; height: 842px; background: #0d1520; }
+    .wrap { width: 595px; height: 842px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-family: 'Inter', sans-serif; }
+    .icon { width: 48px; height: 48px; opacity: 0.2; }
+    .title { font-size: 18px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+  </style>
 </head>
 <body>
-  <img class="icon" src="../img/svg-icons/placeholder.svg" alt="">
-  <div class="title">В разработке</div>
+  <div class="wrap">
+    <img class="icon" src="../img/svg-icons/placeholder.svg" alt="">
+    <div class="title">В разработке</div>
+  </div>
 </body>
 </html>

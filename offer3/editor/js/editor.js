@@ -9,7 +9,7 @@ var COUNTRY  = params.get('country') || 'slovenia';
 var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
-var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG };
+var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps' };
 var fieldData    = {};   // { pageNum: { key: value, ... } }
 var currentPage  = 1;
 var offerRecord  = null;
@@ -111,6 +111,7 @@ async function init() {
       if (offerRecord.manager) meta.manager = offerRecord.manager;
       if (offerRecord.country) meta.country = offerRecord.country;
       if (offerRecord.lang)    meta.lang    = offerRecord.lang;
+      if (offerRecord.brand)   meta.brand   = offerRecord.brand;
       if (offerRecord.roomType) roomType = offerRecord.roomType;
       if (offerRecord.data) {
         try { fieldData = JSON.parse(offerRecord.data); } catch (e) {}
@@ -198,20 +199,20 @@ function buildRightPanel() {
   });
 
   // Brand chips
-  var currentBrand = (offerRecord && offerRecord.brand) || 'aps';
   function updateOfferPrefix(brand) {
     var prefix = document.getElementById('offer-prefix');
     if (prefix) prefix.textContent = brand + '-';
   }
-  updateOfferPrefix(currentBrand);
+  updateOfferPrefix(meta.brand);
   document.querySelectorAll('[data-brand]').forEach(function(btn) {
-    btn.classList.toggle('active', btn.dataset.brand === currentBrand);
+    btn.classList.toggle('active', btn.dataset.brand === meta.brand);
     btn.addEventListener('click', function() {
+      meta.brand = btn.dataset.brand;
       if (offerRecord) offerRecord.brand = btn.dataset.brand;
       document.querySelectorAll('[data-brand]').forEach(function(b) {
-        b.classList.toggle('active', b.dataset.brand === btn.dataset.brand);
+        b.classList.toggle('active', b.dataset.brand === meta.brand);
       });
-      updateOfferPrefix(btn.dataset.brand);
+      updateOfferPrefix(meta.brand);
       loadSlide(currentPage);
     });
   });
@@ -353,8 +354,7 @@ function selectPage(num) {
 
 function loadSlide(num) {
   var page   = PAGES.find(function(p) { return p.id === num; });
-  var brand  = (offerRecord && offerRecord.brand) || 'aps';
-  var folder = brand === 'bsc' ? '../bestcampsports/' : '../activeplanetsports/';
+  var folder = meta.brand === 'bsc' ? '../bestcampsports/' : '../activeplanetsports/';
   var file   = page.file(meta);
   if (num === 2) {
     var p2map = { double: '02.html', triple: '02triple-room.html', '4prices': '02-4prices.html', '5prices': '02-5prices.html' };
@@ -499,25 +499,46 @@ function buildFields(pageNum) {
       group.appendChild(fileInput);
       group.appendChild(status);
 
-    } else {
-      // ── Text / textarea ──
-      var input;
-      if (f.type === 'textarea') {
-        input = document.createElement('textarea');
-        input.rows = 1;
-      } else {
-        input = document.createElement('input');
-        input.type = 'text';
+      // ── Inline caption (if photo has cap defined) ──
+      if (f.cap) {
+        (function(capDef) {
+          var capLbl = document.createElement('label');
+          capLbl.className = 'field-label field-cap-label';
+          capLbl.textContent = 'Caption';
+          group.appendChild(capLbl);
+
+          var capInput = document.createElement('textarea');
+          capInput.rows = 1;
+          capInput.className   = 'field-input field-cap-input';
+          capInput.id          = 'field-' + pageNum + '-' + capDef.key;
+          capInput.value       = data[capDef.key] !== undefined ? data[capDef.key] : (capDef.def || '');
+          capInput.placeholder = 'Caption text';
+
+          setTimeout(function() { autoResize(capInput); }, 0);
+          capInput.addEventListener('input', function() { autoResize(capInput); });
+
+          capInput.addEventListener('input', function() {
+            if (!fieldData[pageNum]) fieldData[pageNum] = {};
+            fieldData[pageNum][capDef.key] = capInput.value;
+            scheduleApply(pageNum);
+            scheduleSave();
+          });
+
+          group.appendChild(capInput);
+        })(f.cap);
       }
+
+    } else {
+      // ── Text / textarea — все поля растягиваются по содержимому ──
+      var input = document.createElement('textarea');
+      input.rows = 1;
       input.className   = 'field-input';
       input.id          = 'field-' + pageNum + '-' + f.key;
       input.value       = data[f.key] !== undefined ? data[f.key] : (f.def || '');
       input.placeholder = f.label;
 
-      if (f.type === 'textarea') {
-        setTimeout(function() { autoResize(input); }, 0);
-        input.addEventListener('input', function() { autoResize(input); });
-      }
+      setTimeout(function() { autoResize(input); }, 0);
+      input.addEventListener('input', function() { autoResize(input); });
 
       input.addEventListener('input', function() {
         if (!fieldData[pageNum]) fieldData[pageNum] = {};
@@ -587,6 +608,7 @@ async function doSave(silent) {
       country:  meta.country,
       lang:     meta.lang,
       sport:    meta.sport,
+      brand:    meta.brand,
       roomType: roomType,
       created:  CREATED || now,
       modified: now,
