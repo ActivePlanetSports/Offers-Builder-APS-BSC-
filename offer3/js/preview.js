@@ -19,7 +19,7 @@ const BRAND_META = {
   bestcampsports: {
     sports:        ['football', 'swimming', 'athletics', 'basketball'],
     managers:      ['oleg', 'diana', 'violetta'],
-    has13:         ['oleg'],
+    has13:         ['oleg', 'diana', 'violetta'],
     readyManagers: ['oleg', 'diana', 'violetta'],
   },
 };
@@ -68,7 +68,7 @@ const BSC_SLIDE_COUNTS = {
   '10': 4, // football готов, остальные заглушки
   '11': 4, // football готов, остальные заглушки
   '12': 1,
-  '13': 1, // только oleg
+  '13': 3, // oleg, diana, violetta — diana/violetta заглушки
 };
 
 function slideLabel(num, name) {
@@ -178,7 +178,6 @@ function renderChips(containerId, values, labels, key) {
         if (!newMeta.sports.includes(state.sport))     state.sport   = newMeta.sports[0];
         if (!newMeta.managers.includes(state.manager)) state.manager = newMeta.managers[0];
         state.prices = 'standard';
-        state.slide  = 0;
       }
 
       renderFilters();

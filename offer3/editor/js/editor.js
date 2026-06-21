@@ -9,7 +9,7 @@ var COUNTRY  = params.get('country') || 'slovenia';
 var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
-var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps' };
+var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', seasons: [] };
 var fieldData    = {};   // { pageNum: { key: value, ... } }
 var currentPage  = 1;
 var offerRecord  = null;
@@ -111,8 +111,10 @@ async function init() {
       if (offerRecord.manager) meta.manager = offerRecord.manager;
       if (offerRecord.country) meta.country = offerRecord.country;
       if (offerRecord.lang)    meta.lang    = offerRecord.lang;
-      if (offerRecord.brand)   meta.brand   = offerRecord.brand;
-      if (offerRecord.roomType) roomType = offerRecord.roomType;
+      if (offerRecord.brand)    meta.brand   = offerRecord.brand;
+      if (offerRecord.base)     meta.base    = offerRecord.base;
+      if (offerRecord.seasons)  meta.seasons = typeof offerRecord.seasons === 'string' ? JSON.parse(offerRecord.seasons) : offerRecord.seasons;
+      if (offerRecord.roomType) roomType     = offerRecord.roomType;
       if (offerRecord.data) {
         try { fieldData = JSON.parse(offerRecord.data); } catch (e) {}
       }
@@ -315,6 +317,30 @@ function buildRightPanel() {
       inputLang.classList.add('hidden');
     });
   }
+
+  // ── Base name ──
+  var inputBase = document.getElementById('input-base');
+  if (inputBase) {
+    inputBase.value = meta.base || '';
+    inputBase.addEventListener('input', function() {
+      meta.base = inputBase.value.trim();
+      scheduleSave();
+    });
+  }
+
+  // ── Seasons (multi-select) ──
+  document.querySelectorAll('.season-chip').forEach(function(btn) {
+    btn.classList.toggle('active', (meta.seasons || []).includes(btn.dataset.season));
+    btn.addEventListener('click', function() {
+      var s = btn.dataset.season;
+      if (!meta.seasons) meta.seasons = [];
+      var idx = meta.seasons.indexOf(s);
+      if (idx === -1) meta.seasons.push(s);
+      else meta.seasons.splice(idx, 1);
+      btn.classList.toggle('active', meta.seasons.includes(s));
+      scheduleSave();
+    });
+  });
 }
 
 // ── Page nav ──
@@ -609,10 +635,12 @@ async function doSave(silent) {
       lang:     meta.lang,
       sport:    meta.sport,
       brand:    meta.brand,
+      base:     meta.base,
+      seasons:  meta.seasons,
       roomType: roomType,
+      data:     fieldData,
       created:  CREATED || now,
       modified: now,
-      data:     JSON.stringify(fieldData),
     });
     await apiSave(payload);
     var modEl = document.getElementById('meta-modified');

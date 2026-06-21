@@ -652,6 +652,22 @@ textarea.field-input {
 
 .meta-add-input:focus { border-color: rgba(255,255,255,0.4); }
 
+.meta-text-input {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  padding: 7px 12px;
+  background: #0f1826;
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+  width: calc(100% - 32px);
+  margin: 0 16px 12px;
+  color-scheme: dark;
+  transition: border-color 0.15s;
+}
+
+.meta-text-input:focus { border-color: rgba(255,255,255,0.4); }
+
 .right-scroll {
   flex: 1;
   overflow-y: auto;

@@ -49,6 +49,28 @@
           </div>
         </div>
         <div class="filter-row">
+          <span class="filter-label">Season</span>
+          <div class="chips" id="chips-season">
+            <button class="chip on" data-filter="season" data-value="">All</button>
+            <button class="chip" data-filter="season" data-value="spring">🌱 Spring</button>
+            <button class="chip" data-filter="season" data-value="summer">☀️ Summer</button>
+            <button class="chip" data-filter="season" data-value="autumn">🍂 Autumn</button>
+            <button class="chip" data-filter="season" data-value="winter">❄️ Winter</button>
+          </div>
+        </div>
+        <div class="filter-row" id="filter-row-country">
+          <span class="filter-label">Country</span>
+          <div class="chips" id="chips-country"></div>
+        </div>
+        <div class="filter-row" id="filter-row-city" style="display:none">
+          <span class="filter-label">City</span>
+          <div class="chips" id="chips-city"></div>
+        </div>
+        <div class="filter-row" id="filter-row-base" style="display:none">
+          <span class="filter-label">Base</span>
+          <div class="chips" id="chips-base"></div>
+        </div>
+        <div class="filter-row">
           <span class="filter-label">Manager</span>
           <div class="chips" id="chips-manager">
             <button class="chip on" data-filter="manager" data-value="">All <span class="chip-count" id="n-manager-all"></span></button>

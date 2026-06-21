@@ -28,7 +28,19 @@ function flagImg(country) {
 }
 
 let offers  = [];
-const filters = { brand: '', sport: '', manager: '', lang: '' };
+const filters = { brand: '', sport: '', season: '', country: '', city: '', base: '', manager: '', lang: '' };
+
+// ── Извлечь город из JSON data оффера ──
+function offerCity(o) {
+  try {
+    const d = JSON.parse(o.data || '{}');
+    // Новый формат: data = { "1": { city: "..." }, ... }
+    if (d['1']) return (d['1']['city'] || '');
+    // Старый формат: data = { ..., data: "{\"1\":{...}}" }
+    if (d.data) return (JSON.parse(d.data)['1'] || {})['city'] || '';
+    return '';
+  } catch (e) { return ''; }
+}
 
 // ── Загрузка офферов ──
 
@@ -38,6 +50,7 @@ async function loadOffers() {
   } catch (e) {
     offers = [];
   }
+  buildCountryFilter();
   updateCounts();
   render();
 }
@@ -47,8 +60,110 @@ async function loadOffers() {
 function matchesFilters(o) {
   return (!filters.brand   || o.brand   === filters.brand)
       && (!filters.sport   || o.sport   === filters.sport)
+      && (!filters.season  || (function(s){ return Array.isArray(s) ? s : JSON.parse(s||'[]'); })(o.seasons).includes(filters.season))
+      && (!filters.country || o.country === filters.country)
+      && (!filters.city    || offerCity(o) === filters.city)
+      && (!filters.base    || offerBase(o) === filters.base)
       && (!filters.manager || o.manager === filters.manager)
       && (!filters.lang    || o.lang    === filters.lang);
+}
+
+// ── Извлечь название базы из оффера ──
+function offerBase(o) {
+  if (o.base) return o.base;
+  try {
+    const d = JSON.parse(o.data || '{}');
+    return d.base || '';
+  } catch (e) { return ''; }
+}
+
+// ── Динамические фильтры Country / City ──
+
+function buildCountryFilter() {
+  const countries = [...new Set(offers.map(o => o.country).filter(Boolean))].sort();
+  const wrap = document.getElementById('chips-country');
+  wrap.innerHTML = '';
+
+  const allBtn = makeChip('country', '', 'All');
+  allBtn.classList.add('on');
+  wrap.appendChild(allBtn);
+
+  countries.forEach(c => {
+    const label = (COUNTRY_LABELS[c] || cap(c));
+    const flag  = flagImg(c);
+    wrap.appendChild(makeChip('country', c, flag + label));
+  });
+}
+
+function buildCityFilter() {
+  const cityRow = document.getElementById('filter-row-city');
+  const wrap    = document.getElementById('chips-city');
+
+  const filtered = filters.country ? offers.filter(o => o.country === filters.country) : offers;
+  const cities   = [...new Set(filtered.map(offerCity).filter(Boolean))].sort();
+
+  if (!filters.country || cities.length === 0) {
+    filters.city = '';
+    cityRow.style.display = 'none';
+    buildBaseFilter();
+    return;
+  }
+
+  wrap.innerHTML = '';
+  const allBtn = makeChip('city', '', 'All');
+  allBtn.classList.add('on');
+  wrap.appendChild(allBtn);
+  cities.forEach(city => wrap.appendChild(makeChip('city', city, city)));
+  cityRow.style.display = '';
+
+  buildBaseFilter();
+}
+
+function buildBaseFilter() {
+  const baseRow = document.getElementById('filter-row-base');
+  const wrap    = document.getElementById('chips-base');
+
+  if (!filters.country || !filters.city) {
+    filters.base = '';
+    baseRow.style.display = 'none';
+    return;
+  }
+
+  const filtered = offers.filter(o => o.country === filters.country && offerCity(o) === filters.city);
+  const bases    = [...new Set(filtered.map(offerBase).filter(Boolean))].sort();
+
+  if (bases.length === 0) {
+    filters.base = '';
+    baseRow.style.display = 'none';
+    return;
+  }
+
+  wrap.innerHTML = '';
+  const allBtn = makeChip('base', '', 'All');
+  allBtn.classList.add('on');
+  wrap.appendChild(allBtn);
+  bases.forEach(b => wrap.appendChild(makeChip('base', b, b)));
+  baseRow.style.display = '';
+}
+
+function makeChip(filterKey, value, html) {
+  const btn = document.createElement('button');
+  btn.className        = 'chip';
+  btn.dataset.filter   = filterKey;
+  btn.dataset.value    = value;
+  btn.innerHTML        = html;
+  btn.addEventListener('click', () => {
+    filters[filterKey] = (filters[filterKey] === value && value !== '') ? '' : value;
+    if (filterKey === 'country') { filters.city = ''; filters.base = ''; buildCityFilter(); }
+    if (filterKey === 'city')    { filters.base = ''; buildBaseFilter(); }
+    // подсветить активный чип
+    document.querySelectorAll(`[data-filter="${filterKey}"]`).forEach(c => {
+      c.classList.toggle('on', c.dataset.value === filters[filterKey]
+        || (filters[filterKey] === '' && c.dataset.value === ''));
+    });
+    render();
+  });
+  return btn;
 }
 
 // ── Рендер карточек ──
