@@ -1,0 +1,246 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent:       #1a4a8a;
+  --accent-dark:  #0f2f5e;
+  --bg:           #080e1a;
+  --surface:      rgba(255, 255, 255, 0.04);
+  --surface2:     rgba(255, 255, 255, 0.07);
+  --border:       rgba(255, 255, 255, 0.1);
+  --text:         rgba(255, 255, 255, 0.9);
+  --muted:        rgba(255, 255, 255, 0.4);
+  --panel-w:      350px;
+  --header-h:     92px;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+
+.header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.header-brand {
+  width: var(--panel-w);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+  border-right: 1px solid var(--border);
+  height: 100%;
+}
+
+.header-logo {
+  height: 60px;
+  width: auto;
+}
+
+.header-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.header-offer-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-offer-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #0f1826;
+  border: 1px solid var(--border);
+  transition: border-color 0.15s;
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.header-offer-input-wrap:focus-within { border-color: rgba(255,255,255,0.4); }
+
+.header-offer-prefix {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 0 6px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.header-offer-input {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px 6px 3px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  color-scheme: dark;
+}
+
+.header-offer-input::placeholder { color: var(--muted); }
+
+.header-meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.header-meta-label {
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-chips {
+  display: flex;
+  gap: 3px;
+}
+
+.header-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.header-chip:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.header-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.header-chip--add {
+  border-style: dashed;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.header-dates {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+.header-date-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.header-date-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-date-val {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.header-actions-zone {
+  width: var(--panel-w);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-right: 24px;
+  border-left: 1px solid var(--border);
+  height: 100%;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.15s;
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.btn-header:hover { background: var(--accent-dark); }
+
+.btn-header--ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-header--ghost:hover {
+  border-color: var(--text);
+  color: var(--text);
+  background: transparent;
+}
+
+.btn-header img { width: 14px; height: 14px; }
+
