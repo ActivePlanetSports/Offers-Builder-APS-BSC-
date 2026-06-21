@@ -230,6 +230,7 @@ function render() {
         '<div class="card-pills">' +
           '<span class="pill">' + sportLabel + '</span>' +
           '<span class="pill">' + flagImg(o.country) + countryLabel + '</span>' +
+          (offerCity(o) ? '<span class="pill">' + offerCity(o) + '</span>' : '') +
           '<span class="pill">' + cap(o.manager) + '</span>' +
           (o.lang ? '<span class="pill">' + o.lang + '</span>' : '') +
         '</div>' +
