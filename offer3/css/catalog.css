@@ -303,9 +303,15 @@ body {
 .card--bsc .card-btn-edit { background: #3a8a4a; }
 .card--bsc .card-btn-edit:hover { background: #2a6a38; }
 
+.card-btns-row {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card-btn-copy,
 .card-btn-pdf {
+  flex: 1;
   display: block;
-  width: 100%;
   padding: 8px;
   font-family: 'Roboto', sans-serif;
   font-size: 10px;
@@ -313,7 +319,6 @@ body {
   letter-spacing: 0.08em;
   background: transparent;
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.3);
   cursor: pointer;
   transition: all 0.15s;
@@ -322,9 +327,19 @@ body {
   box-sizing: border-box;
 }
 
+.card-btn-copy {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card-btn-copy:hover,
 .card-btn-pdf:hover {
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.65);
+}
+
+.card-btn-copy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 /* ── Empty state ── */

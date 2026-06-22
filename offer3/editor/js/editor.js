@@ -176,7 +176,8 @@ function loadSlide(num) {
     if (!doc || !doc.body) return;
     try {
       var s = doc.createElement('style');
-      s.textContent = 'body{padding:0!important;margin:0!important;display:block!important;min-height:unset!important;}';
+      s.textContent = 'body{padding:0!important;margin:0!important;display:block!important;min-height:unset!important;overflow:hidden!important;}' +
+        '.frame--dark,.frame--light{box-shadow:none!important;}';
       doc.head.appendChild(s);
     } catch (e) {}
     applyToIframe(iframe, num, fieldData[num] || {}, meta, FIELDS[num]);
@@ -377,21 +378,39 @@ function scheduleSave() {
 
 // ── Slide scale ──
 
+var zoomMode = 'fit'; // 'fit' | 'full'
+
 function scaleSlide() {
   var wrap  = document.getElementById('slide-wrap');
   var scale = document.getElementById('slide-scale');
   if (!wrap || !scale) return;
 
   var PW = 595, PH = 842;
-  var wW = wrap.clientWidth  - 48;
-  var wH = wrap.clientHeight - 48;
-  var s  = Math.min(wW / PW, wH / PH, 1);
 
-  scale.style.transform       = 'scale(' + s + ')';
-  scale.style.transformOrigin = 'center center';
-  // Keep the scaled wrapper from collapsing its parent
-  wrap.style.minHeight = Math.round(PH * s + 48) + 'px';
+  if (zoomMode === 'full') {
+    scale.style.transform       = 'scale(1)';
+    scale.style.transformOrigin = 'top center';
+    scale.style.margin          = '24px auto';
+    wrap.classList.add('slide-wrap--full');
+  } else {
+    wrap.classList.remove('slide-wrap--full');
+    var wW = wrap.clientWidth  - 48;
+    var wH = wrap.clientHeight - 48;
+    var s  = Math.min(wW / PW, wH / PH, 1);
+    scale.style.transform       = 'scale(' + s + ')';
+    scale.style.transformOrigin = 'center center';
+    var negV = Math.round((PH * s - PH) / 2);
+    var negH = Math.round((PW * s - PW) / 2);
+    scale.style.margin = negV + 'px ' + negH + 'px';
+  }
 }
+
+document.getElementById('btn-zoom').addEventListener('click', function() {
+  zoomMode = (zoomMode === 'fit') ? 'full' : 'fit';
+  this.textContent = zoomMode === 'full' ? '⤡ Fit' : '⤢ 100%';
+  this.classList.toggle('active', zoomMode === 'full');
+  scaleSlide();
+});
 
 window.addEventListener('resize', scaleSlide);
 

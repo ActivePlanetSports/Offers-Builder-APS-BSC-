@@ -266,7 +266,10 @@ function render() {
         '</div>' +
       '</div>' +
       '<button class="card-btn-edit">✏ Edit</button>' +
-      '<a class="card-btn-pdf" href="' + pdfUrl + '">↓ PDF</a>';
+      '<div class="card-btns-row">' +
+        '<button class="card-btn-copy">⎘ Copy</button>' +
+        '<a class="card-btn-pdf" href="' + pdfUrl + '">↓ PDF</a>' +
+      '</div>';
 
     // Масштаб iframe под А4-пропорцию
     const thumb  = card.querySelector('.card-thumb');
@@ -281,6 +284,40 @@ function render() {
     // Переход в редактор
     card.querySelector('.card-btn-edit').addEventListener('click', () => {
       window.location.href = editUrl;
+    });
+
+    // Копирование оффера
+    card.querySelector('.card-btn-copy').addEventListener('click', async () => {
+      const btn = card.querySelector('.card-btn-copy');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const original = await apiGet(o.id);
+        const now = new Date().toLocaleString('ru-RU', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit',
+        });
+        const newId = o.id + '-copy';
+        const newOffer = Object.assign({}, original, {
+          id:       newId,
+          name:     (original.name || o.id) + ' copy',
+          created:  now,
+          modified: now,
+        });
+        await apiSave(newOffer);
+        const newEditUrl = 'editor/editor.html'
+          + '?offer='   + enc(newId)
+          + '&manager=' + enc(newOffer.manager || '')
+          + '&country=' + enc(newOffer.country || '')
+          + '&lang='    + enc(newOffer.lang    || '')
+          + '&created=' + enc(now);
+        window.open(newEditUrl, '_blank');
+      } catch (e) {
+        alert('Ошибка копирования: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⎘ Copy';
+      }
     });
 
     // Сброс body-паддингов внутри iframe

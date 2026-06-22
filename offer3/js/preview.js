@@ -132,6 +132,18 @@ function renderSlideNav() {
     });
     nav.appendChild(btn);
   });
+
+  // Кнопка зума — всегда в конце nav
+  const btnZoom = document.createElement('button');
+  btnZoom.id = 'btn-zoom';
+  btnZoom.className = 'btn-zoom' + (zoomMode === 'full' ? ' active' : '');
+  btnZoom.textContent = zoomMode === 'full' ? '⤡ Fit' : '⤢ 100%';
+  btnZoom.addEventListener('click', () => {
+    zoomMode = zoomMode === 'fit' ? 'full' : 'fit';
+    scalePhone();
+    renderSlideNav();
+  });
+  nav.appendChild(btnZoom);
 }
 
 const IFRAME_RESET = 'body{padding:0!important;margin:0!important;display:block!important;align-items:unset!important;min-height:unset!important;}';
@@ -190,13 +202,14 @@ function renderChips(containerId, values, labels, key) {
 
 // ── Масштабирование телефона под высоту экрана ──
 
+let zoomMode = 'fit'; // 'fit' | 'full'
+
 function scalePhone() {
   const header  = document.querySelector('.header');
   const footer  = document.querySelector('.footer');
-  const nav     = document.querySelector('.slide-nav');
-  const filters = document.querySelector('.filters');
-  const wrap    = document.querySelector('.phone-wrap');
-  const scale_  = document.querySelector('.phone-scale');
+  const wrap    = document.querySelector('.slide-wrap');
+  const scale_  = document.querySelector('.slide-scale');
+  const main    = document.querySelector('.main');
 
   const phoneW = 601; // 595 + 6 border
   const phoneH = 848; // 842 + 6 border
@@ -205,20 +218,40 @@ function scalePhone() {
   const usedH  = (header ? header.offsetHeight : 0) + (footer ? footer.offsetHeight : 0) + 48;
   const availH = window.innerHeight - usedH;
 
-  // Доступная ширина: viewport минус боковые колонки, их gap и паддинги main (32px×2)
-  const navW     = nav     ? nav.offsetWidth     : 0;
-  const filtersW = filters ? filters.offsetWidth : 0;
-  const availW   = window.innerWidth - 64 - navW - filtersW - 64; // 64=mainPad, 64=gaps×2
+  // Ширина wrap — всегда фиксирована на 100%-размере, чтобы боковые панели не двигались
+  wrap.style.width = phoneW + 'px';
 
-  const s = Math.min(1, availH / phoneH, availW / phoneW);
-
-  // phone-wrap держит scaled layout-размер (без transform)
-  wrap.style.width  = `${Math.round(phoneW * s)}px`;
-  wrap.style.height = `${Math.round(phoneH * s)}px`;
-
-  // phone-scale получает transform для визуального масштаба
-  if (scale_) {
-    scale_.style.transform = `scale(${s})`;
+  if (zoomMode === 'full') {
+    // Скролл всей страницы — скроллбар у края вьюпорта, не перекрывает слайд
+    document.documentElement.style.height    = 'auto';
+    document.documentElement.style.overflowY = 'auto';
+    document.body.style.height    = 'auto';
+    document.body.style.minHeight = '100vh';
+    if (main) main.style.minHeight = (phoneH + 48) + 'px';
+    wrap.style.height      = '';
+    wrap.style.overflowY   = '';
+    wrap.style.overflowX   = '';
+    wrap.style.paddingRight = '';
+    if (scale_) {
+      scale_.style.transform       = 'scale(1)';
+      scale_.style.transformOrigin = 'top left';
+    }
+  } else {
+    // Восстанавливаем фиксированный вьюпорт
+    document.documentElement.style.height    = '';
+    document.documentElement.style.overflowY = '';
+    document.body.style.height    = '';
+    document.body.style.minHeight = '';
+    if (main) main.style.minHeight = '';
+    wrap.style.overflowY    = '';
+    wrap.style.overflowX    = '';
+    wrap.style.paddingRight = '';
+    const s = Math.min(1, availH / phoneH);
+    wrap.style.height = `${Math.round(phoneH * s)}px`;
+    if (scale_) {
+      scale_.style.transform       = `scale(${s})`;
+      scale_.style.transformOrigin = 'top center';
+    }
   }
 }
 
@@ -232,19 +265,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('resize', scalePhone);
 
-  document.querySelectorAll('[data-href]').forEach(btn => {
+document.querySelectorAll('[data-href]').forEach(btn => {
     btn.addEventListener('click', () => {
       window.location.href = btn.dataset.href;
     });
   });
 
   document.getElementById('btn-pdf').addEventListener('click', () => {
+    const pricesMap = { standard: 'standard', triple: 'triple', '4prices': '4prices', '5prices': '5prices' };
     const p = new URLSearchParams({
       brand:   state.brand,
       sport:   state.sport,
       manager: state.manager,
-      prices:  state.prices,
+      prices:  pricesMap[state.prices] || 'standard',
     });
-    window.location.href = 'pdf.html?' + p.toString();
+    window.open('pdf.html?' + p.toString(), '_blank');
   });
 });

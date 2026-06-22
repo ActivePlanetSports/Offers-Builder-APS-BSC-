@@ -103,7 +103,7 @@ body {
   padding: 24px 32px;
   align-items: flex-start;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   min-height: 0;
 }
 
@@ -163,17 +163,35 @@ body {
 
 /* ── Phone shell ── */
 
-/* phone-wrap: занимает в layout ровно scaled-размер */
-.phone-wrap {
+/* slide-wrap: занимает в layout ровно scaled-размер */
+.slide-wrap {
   flex-shrink: 0;
 }
 
-/* phone-scale: натуральный размер + CSS transform, origin top left */
-.phone-scale {
+.btn-zoom {
+  margin-top: 12px;
+  width: 100%;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 7px 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 0;
+  text-align: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-zoom:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+.btn-zoom.active { color: #fff; border-color: var(--accent); background: var(--accent); }
+
+/* slide-scale: натуральный размер + CSS transform, origin top left */
+.slide-scale {
   transform-origin: top left;
 }
 
-.phone-shell {
+.slide-shell {
   width: 595px;
   border: 3px solid #1a1a1a;
   overflow: hidden;
@@ -182,7 +200,7 @@ body {
   flex-shrink: 0;
 }
 
-.phone-shell iframe {
+.slide-shell iframe {
   display: block;
   width: 595px;
   height: 842px;
@@ -191,7 +209,7 @@ body {
   scrollbar-width: none;
 }
 
-.phone-shell iframe::-webkit-scrollbar {
+.slide-shell iframe::-webkit-scrollbar {
   display: none;
 }
 
@@ -265,15 +283,4 @@ body {
   border-color: var(--accent);
   color: #fff;
   font-weight: 700;
-}
-
-/* ── Footer ── */
-
-.footer {
-  padding: 20px 32px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-align: center;
 }
