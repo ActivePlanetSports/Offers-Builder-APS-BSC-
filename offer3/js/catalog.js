@@ -60,15 +60,19 @@ function flagImg(country) {
 let offers  = [];
 const filters = { brand: '', sport: '', season: '', country: '', city: '', base: '', manager: '', lang: '' };
 
-// ── Извлечь город из JSON data оффера ──
-function offerCity(o) {
+// ── Извлечь JSON data оффера ──
+function parsedOfferData(o) {
   try {
     const d = JSON.parse(o.data || '{}');
-    // Новый формат: data = { "1": { city: "..." }, ... }
-    if (d['1']) return (d['1']['city'] || '');
-    // Старый формат: data = { ..., data: "{\"1\":{...}}" }
-    if (d.data) return (JSON.parse(d.data)['1'] || {})['city'] || '';
-    return '';
+    if (d['1']) return d;
+    if (d.data) return JSON.parse(d.data);
+    return {};
+  } catch (e) { return {}; }
+}
+
+function offerCity(o) {
+  try {
+    return (parsedOfferData(o)['1'] || {})['city'] || '';
   } catch (e) { return ''; }
 }
 
@@ -305,6 +309,7 @@ function render() {
           modified: now,
         });
         await apiSave(newOffer);
+        await loadOffers();
         const newEditUrl = 'editor/editor.html'
           + '?offer='   + enc(newId)
           + '&manager=' + enc(newOffer.manager || '')
@@ -320,7 +325,7 @@ function render() {
       }
     });
 
-    // Сброс body-паддингов внутри iframe
+    // Сброс паддингов + применение данных оффера к превью
     iframe.addEventListener('load', () => {
       try {
         const doc = iframe.contentDocument;
@@ -328,6 +333,10 @@ function render() {
         const s = doc.createElement('style');
         s.textContent = 'body{padding:0!important;margin:0!important;display:block!important;min-height:unset!important;}';
         doc.head.appendChild(s);
+        // Применить кастомные тексты страницы 1
+        const page1 = parsedOfferData(o)['1'] || {};
+        const meta  = { sport: o.sport, country: o.country };
+        if (typeof applyPage1 === 'function') applyPage1(doc, page1, meta);
       } catch (e) {}
     });
 
