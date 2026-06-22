@@ -130,6 +130,10 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
       applyPageN(doc, pageNum, data);
     }
     applyPhotos(doc, fields, data);
+    if (pageNum === 2) {
+      const notes = doc.querySelector('.price-notes');
+      if (notes) notes.classList.toggle('hidden', !!data['notes-hidden']);
+    }
   } catch (e) {
     // cross-origin or not yet loaded — silently skip
   }

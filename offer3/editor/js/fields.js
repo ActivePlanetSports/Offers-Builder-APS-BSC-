@@ -56,8 +56,10 @@ const FIELDS = {
     { key: 'price-triple', label: 'Price triple', type: 'text', hint: 'Fill in', def: '145' },
     { key: 'price-quad',   label: 'Price 4-bed',  type: 'text', hint: 'Fill in', def: '135' },
     { key: 'price-5bed',   label: 'Price 5-bed',  type: 'text', hint: 'Fill in', def: '130' },
-    { key: 'note1',        label: 'Note 1',       type: 'text', def: 'Tourist tax — 3 euro per person / per day' },
-    { key: 'note2',        label: 'Note 2',       type: 'text', def: 'Check-in fee — 3 euro, above 18 y.o.' },
+    { key: 'notes-hidden', label: 'Notes block', type: 'radio-toggle',
+      options: [{ value: false, label: 'Show' }, { value: true, label: 'Hide' }], def: false },
+    { key: 'note1', label: 'Note 1', type: 'text', def: 'Tourist tax — 3 euro per person / per day', hideWhen: { field: 'notes-hidden', is: true } },
+    { key: 'note2', label: 'Note 2', type: 'text', def: 'Check-in fee — 3 euro, above 18 y.o.',      hideWhen: { field: 'notes-hidden', is: true } },
   ],
   3: [
     { type: 'section', label: 'Per offer' },

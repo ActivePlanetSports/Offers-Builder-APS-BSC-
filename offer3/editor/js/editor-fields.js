@@ -49,6 +49,13 @@ function buildFields(pageNum) {
   }
 
   fields.forEach(function(f) {
+    // hideWhen — скрыть поле если контрол-поле равно заданному значению
+    if (f.hideWhen) {
+      var hw = f.hideWhen;
+      var hwVal = data[hw.field] !== undefined ? data[hw.field] : false;
+      if (hwVal === hw.is) return;
+    }
+
     // Section divider
     if (f.type === 'section') {
       var sec = document.createElement('div');
@@ -61,6 +68,32 @@ function buildFields(pageNum) {
       var div = document.createElement('div');
       div.className = 'fields-divider';
       panel.appendChild(div);
+      return;
+    }
+    if (f.type === 'radio-toggle') {
+      var rtgGroup = document.createElement('div');
+      rtgGroup.className = 'field-group';
+      var rtgLbl = document.createElement('label');
+      rtgLbl.textContent = f.label;
+      rtgGroup.appendChild(rtgLbl);
+      var rtgNav = document.createElement('div');
+      rtgNav.className = 'room-type-nav';
+      var curVal = data[f.key] !== undefined ? data[f.key] : f.def;
+      f.options.forEach(function(opt) {
+        var btn = document.createElement('button');
+        btn.className = 'room-type-btn' + (curVal === opt.value ? ' active' : '');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', function() {
+          if (!fieldData[pageNum]) fieldData[pageNum] = {};
+          fieldData[pageNum][f.key] = opt.value;
+          buildFields(pageNum);
+          scheduleApply(pageNum);
+          scheduleSave();
+        });
+        rtgNav.appendChild(btn);
+      });
+      rtgGroup.appendChild(rtgNav);
+      panel.appendChild(rtgGroup);
       return;
     }
     if (f.type === 'fontsize') {
