@@ -303,8 +303,9 @@ span.c-val { pointer-events:none;text-decoration:none; }
 .company-block { padding:4px 44px 0;flex-shrink:0; }
 
 /* ============================================================
-   PHOTO PLACEHOLDERS — P04, P06, P12
+   PHOTO PLACEHOLDERS — P04, P05, P06, P12
    ============================================================ */
 
+.ph--placeholder { background:linear-gradient(155deg,#3a6828,#1e4010); }
 .ph-icon { font-size:28px;opacity:.4;position:relative; }
 .ph-label { font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);position:relative; }

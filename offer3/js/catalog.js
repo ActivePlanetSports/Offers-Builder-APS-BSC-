@@ -138,7 +138,7 @@ function buildCityFilter() {
 
   if (!filters.country || cities.length === 0) {
     filters.city = '';
-    cityRow.style.display = 'none';
+    cityRow.classList.add('hidden');
     buildBaseFilter();
     return;
   }
@@ -148,7 +148,7 @@ function buildCityFilter() {
   allBtn.classList.add('on');
   wrap.appendChild(allBtn);
   cities.forEach(city => wrap.appendChild(makeChip('city', city, city)));
-  cityRow.style.display = '';
+  cityRow.classList.remove('hidden');
 
   buildBaseFilter();
 }
@@ -159,7 +159,7 @@ function buildBaseFilter() {
 
   if (!filters.country || !filters.city) {
     filters.base = '';
-    baseRow.style.display = 'none';
+    baseRow.classList.add('hidden');
     return;
   }
 
@@ -168,7 +168,7 @@ function buildBaseFilter() {
 
   if (bases.length === 0) {
     filters.base = '';
-    baseRow.style.display = 'none';
+    baseRow.classList.add('hidden');
     return;
   }
 
@@ -177,7 +177,7 @@ function buildBaseFilter() {
   allBtn.classList.add('on');
   wrap.appendChild(allBtn);
   bases.forEach(b => wrap.appendChild(makeChip('base', b, b)));
-  baseRow.style.display = '';
+  baseRow.classList.remove('hidden');
 }
 
 function makeChip(filterKey, value, html) {
