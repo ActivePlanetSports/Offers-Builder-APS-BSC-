@@ -93,10 +93,10 @@ body {
 .h-creds { display:flex;flex-direction:column;gap:6px;margin-bottom:24px; }
 .h-cred { font-family:'Inter',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px;letter-spacing:.02em; }
 .h-cred::before { content:'';display:inline-block;width:14px;height:1px;background:rgba(255,255,255,.3);flex-shrink:0; }
-.h-pills { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px; }
-.h-pill { display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:8px 24px; }
-.h-pill-val { font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em;line-height:1.2; }
-.h-pill-sub { font-family:'Inter',sans-serif;font-size:10px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.04em; }
+.h-pills { display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:24px; }
+.h-pill { display:flex;flex-direction:column;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:8px 20px; }
+.h-pill-val { font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.h-pill-sub { font-family:'Inter',sans-serif;font-size:10px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
 .h-flag { width:28px;height:19px;margin-left:10px;align-self:center;margin-bottom:3px;border-radius:2px;overflow:hidden;flex-shrink:0; }
 .bottom-bar { display:flex;align-items:center;gap:8px;margin-top:44px; }
 .bottom-line { flex:1;height:1px;background:rgba(255,255,255,.08); }
