@@ -134,6 +134,10 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
       const notes = doc.querySelector('.price-notes');
       if (notes) notes.classList.toggle('hidden', !!data['notes-hidden']);
     }
+    if (pageNum === 4) {
+      const photoMain = doc.querySelector('#p04-photo-main');
+      if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+    }
   } catch (e) {
     // cross-origin or not yet loaded — silently skip
   }

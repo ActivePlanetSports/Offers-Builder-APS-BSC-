@@ -83,11 +83,13 @@ const FIELDS = {
   ],
   4: [
     { type: 'section', label: 'Shared' },
-    { key: 'photo-main',  label: 'Main photo',    type: 'photo', target: '#p04-photo-main',  size: '2480 × 920 px' },
-    { key: 'photo-pitch', label: 'Pitch photo',   type: 'photo', target: '#p04-photo-pitch', size: '1190 × 750 px', cap: { key: 'cap1', def: 'Football Pitch' } },
-    { key: 'photo-gym',   label: 'Gym photo',     type: 'photo', target: '#p04-photo-gym',   size: '1190 × 750 px', cap: { key: 'cap2', def: 'Gym & Recovery' } },
-    { key: 'para1', label: 'Paragraph 1', type: 'textarea', def: 'Professional natural grass full-size football pitch with floodlights, certified by UEFA Category 2 standards. Modern gym, indoor futsal court, athletics track and recovery zone with ice baths, sauna and massage rooms.' },
-    { key: 'para2', label: 'Paragraph 2', type: 'textarea', def: 'Video analysis room with 65″ screen and projector. Meeting room with A/V equipment for tactical sessions and team briefings.' },
+    { type: 'fontsize', key: 'photo-main-h', label: 'Main photo height (default — 220px)', def: 220, min: 100, max: 400 },
+    { key: 'photo-main',  label: 'Main photo',    type: 'photo', hint: 'Fill in', target: '#p04-photo-main',  size: '2480 × 920 px' },
+    { key: 'photo-pitch', label: 'Pitch photo',   type: 'photo', hint: 'Fill in', target: '#p04-photo-pitch', size: '1190 × 750 px', cap: { key: 'cap1', def: 'Football Pitch', hint: 'Fill in' } },
+    { key: 'photo-gym',   label: 'Gym photo',     type: 'photo', hint: 'Fill in', target: '#p04-photo-gym',   size: '1190 × 750 px', cap: { key: 'cap2', def: 'Gym & Recovery', hint: 'Fill in' } },
+    { key: 'page-title', label: 'Training Facilities', type: 'text', locked: true, def: 'Training Facilities' },
+    { key: 'para1', label: 'Paragraph 1', type: 'textarea', hint: 'Fill in', def: 'Professional natural grass full-size football pitch with floodlights, certified by UEFA Category 2 standards. Modern gym, indoor futsal court, athletics track and recovery zone with ice baths, sauna and massage rooms.' },
+    { key: 'para2', label: 'Paragraph 2', type: 'textarea', hint: 'Fill in', def: 'Video analysis room with 65″ screen and projector. Meeting room with A/V equipment for tactical sessions and team briefings.' },
   ],
   5: [
     { type: 'section', label: 'Shared' },

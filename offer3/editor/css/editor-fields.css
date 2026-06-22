@@ -43,6 +43,26 @@
   text-align: center;
 }
 
+.fontsize-input {
+  width: 48px;
+  padding: 3px 6px;
+  background: #0f1826;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+}
+
+.fontsize-input:focus { border-color: rgba(255,255,255,0.4); }
+
+.fontsize-px {
+  font-size: 11px;
+  color: var(--muted);
+}
+
 .fontsize-btn {
   width: 24px;
   height: 24px;

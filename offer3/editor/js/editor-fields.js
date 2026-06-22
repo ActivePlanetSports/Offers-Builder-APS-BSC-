@@ -104,9 +104,13 @@ function buildFields(pageNum) {
       var fsCtrl = document.createElement('div');
       fsCtrl.className = 'fontsize-ctrl';
       var curSize = (data[f.key] !== undefined ? data[f.key] : f.def) || f.def;
-      var fsVal = document.createElement('span');
-      fsVal.className = 'fontsize-val';
-      fsVal.textContent = curSize + 'px';
+      var fsInput = document.createElement('input');
+      fsInput.type = 'text';
+      fsInput.className = 'fontsize-val fontsize-input';
+      fsInput.value = curSize;
+      var fsPx = document.createElement('span');
+      fsPx.className = 'fontsize-px';
+      fsPx.textContent = 'px';
       var fsMinus = document.createElement('button');
       fsMinus.className = 'fontsize-btn';
       fsMinus.textContent = '−';
@@ -114,8 +118,8 @@ function buildFields(pageNum) {
       fsPlus.className = 'fontsize-btn';
       fsPlus.textContent = '+';
       function setFontSize(val) {
-        val = Math.max(20, Math.min(80, val));
-        fsVal.textContent = val + 'px';
+        val = Math.max(f.min !== undefined ? f.min : 20, Math.min(f.max !== undefined ? f.max : 80, val));
+        fsInput.value = val;
         if (!fieldData[pageNum]) fieldData[pageNum] = {};
         fieldData[pageNum][f.key] = val;
         scheduleApply(pageNum);
@@ -129,8 +133,14 @@ function buildFields(pageNum) {
         var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
         setFontSize(cur + 1);
       });
+      fsInput.addEventListener('change', function() {
+        var val = parseInt(fsInput.value, 10);
+        if (!isNaN(val)) setFontSize(val);
+        else fsInput.value = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
+      });
       fsCtrl.appendChild(fsMinus);
-      fsCtrl.appendChild(fsVal);
+      fsCtrl.appendChild(fsInput);
+      fsCtrl.appendChild(fsPx);
       fsCtrl.appendChild(fsPlus);
       fsGroup.appendChild(fsLbl);
       fsGroup.appendChild(fsCtrl);
@@ -225,6 +235,23 @@ function buildFields(pageNum) {
           var capLbl = document.createElement('label');
           capLbl.className = 'field-label field-cap-label';
           capLbl.textContent = 'Caption';
+          var capBadge = null;
+          if (capDef.hint) {
+            var capConfirmed = confirmedFields[pageNum] && confirmedFields[pageNum][capDef.key];
+            capBadge = document.createElement('span');
+            capBadge.className = 'field-hint-badge' + (capConfirmed ? ' field-hint-badge--done' : '');
+            capBadge.textContent = capConfirmed ? capDef.hint + ' (Done)' : capDef.hint;
+            capBadge.addEventListener('click', function() {
+              if (!confirmedFields[pageNum]) confirmedFields[pageNum] = {};
+              var nowDone = !confirmedFields[pageNum][capDef.key];
+              if (nowDone) confirmedFields[pageNum][capDef.key] = true;
+              else delete confirmedFields[pageNum][capDef.key];
+              capBadge.className = 'field-hint-badge' + (nowDone ? ' field-hint-badge--done' : '');
+              capBadge.textContent = nowDone ? capDef.hint + ' (Done)' : capDef.hint;
+              scheduleSave();
+            });
+            capLbl.appendChild(capBadge);
+          }
           group.appendChild(capLbl);
 
           var capInput = document.createElement('textarea');
@@ -240,6 +267,11 @@ function buildFields(pageNum) {
           capInput.addEventListener('input', function() {
             if (!fieldData[pageNum]) fieldData[pageNum] = {};
             fieldData[pageNum][capDef.key] = capInput.value;
+            if (capBadge && confirmedFields[pageNum] && confirmedFields[pageNum][capDef.key]) {
+              delete confirmedFields[pageNum][capDef.key];
+              capBadge.className = 'field-hint-badge';
+              capBadge.textContent = capDef.hint;
+            }
             scheduleApply(pageNum);
             scheduleSave();
           });
