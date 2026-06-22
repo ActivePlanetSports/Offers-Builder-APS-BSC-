@@ -60,6 +60,13 @@ const FIELDS = {
       options: [{ value: false, label: 'Show' }, { value: true, label: 'Hide' }], def: false },
     { key: 'note1', label: 'Note 1', type: 'text', def: 'Tourist tax — 3 euro per person / per day', hideWhen: { field: 'notes-hidden', is: true } },
     { key: 'note2', label: 'Note 2', type: 'text', def: 'Check-in fee — 3 euro, above 18 y.o.',      hideWhen: { field: 'notes-hidden', is: true } },
+    { key: 'support', label: 'Support',        type: 'text', locked: true, def: '24/7 online support and an on-site coordinator' },
+    { key: 'acc1',  label: 'Accommodation 1', type: 'text', def: 'Hotel 3* — 500m from the football field' },
+    { key: 'acc2',  label: 'Accommodation 2', type: 'text', def: 'Double and Single rooms' },
+    { key: 'acc3',  label: 'Accommodation 3', type: 'text', def: 'Free Wi-Fi' },
+    { key: 'meal1', label: 'Meal Plan 1',      type: 'text', def: 'Full Board (menus can be agreed with team manager / doctor)' },
+    { key: 'meal2', label: 'Meal Plan 2',      type: 'text', def: 'Natural water for the trainings and matches' },
+    { key: 'meal3', label: 'Meal Plan 3',      type: 'text', def: 'Self service buffet (soft drinks)' },
   ],
   3: [
     { type: 'section', label: 'Per offer' },
