@@ -15,7 +15,7 @@ var RT_LABELS = { double: 'Double', triple: 'Triple', '4prices': '4 Prices', '5p
 
 function autoResize(el) {
   el.style.height = 'auto';
-  el.style.height = el.scrollHeight + 'px';
+  el.style.height = (el.scrollHeight + 4) + 'px';
 }
 
 function buildFields(pageNum) {

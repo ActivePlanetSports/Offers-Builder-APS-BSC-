@@ -140,7 +140,7 @@ function buildPageNav() {
   nav.innerHTML = '';
   PAGES.forEach(function(p) {
     var btn = document.createElement('button');
-    btn.className   = 'nav-page';
+    btn.className   = 'nav-page' + ((p.readOnly || !FIELDS[p.id] || FIELDS[p.id].length === 0) ? ' nav-page--empty' : '');
     btn.id          = 'nav-p' + p.id;
     var numEl = document.createElement('span');
     numEl.className   = 'nav-num';
