@@ -18,7 +18,7 @@ const COUNTRY_FLAGS  = {
   // Africa
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
 };
-const BRAND_LABELS   = { aps: 'ActivePlanet Sports', bsc: 'BestSportCamps' };
+const BRAND_LABELS   = { aps: 'Active Planet Sports', bsc: 'Best Sport Camps' };
 const BRAND_PREVIEW  = { aps: 'activeplanetsports', bsc: 'bestcampsports' };
 
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
