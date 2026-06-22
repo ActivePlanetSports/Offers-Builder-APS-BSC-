@@ -114,6 +114,10 @@ async function init() {
       if (offerRecord.data) {
         try { fieldData = JSON.parse(offerRecord.data); } catch (e) {}
       }
+      // Восстановить сохранённое имя файла
+      if (offerRecord.name && titleEl) {
+        titleEl.value = offerRecord.name;
+      }
     }
   } catch (e) {
     console.warn('Could not load offer:', e);
@@ -303,6 +307,7 @@ function buildFields(pageNum) {
       var hintBadge = document.createElement('span');
       hintBadge.className = 'field-hint-badge';
       hintBadge.textContent = f.hint;
+      hintBadge.style.cssText = 'display:inline-block!important;background:#e07820!important;color:#5c2d00!important;font-size:10px!important;font-weight:900!important;padding:2px 6px!important;';
       lbl.appendChild(hintBadge);
     }
     group.appendChild(lbl);
