@@ -86,6 +86,14 @@
   color: #5c2d00;
   background: #e07820;
   padding: 2px 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.field-hint-badge--done {
+  color: #0a2e0a;
+  background: #4caf50;
 }
 
 .field-input {

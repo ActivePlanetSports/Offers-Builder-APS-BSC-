@@ -10,7 +10,8 @@ var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
 var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', seasons: [] };
-var fieldData    = {};   // { pageNum: { key: value, ... } }
+var fieldData        = {};   // { pageNum: { key: value, ... } }
+var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed state
 var currentPage  = 1;
 var offerRecord  = null;
 var roomType     = 'double'; // page 2 variant
@@ -113,6 +114,9 @@ async function init() {
       if (offerRecord.roomType) roomType     = offerRecord.roomType;
       if (offerRecord.data) {
         try { fieldData = JSON.parse(offerRecord.data); } catch (e) {}
+      }
+      if (offerRecord.confirmed) {
+        try { confirmedFields = typeof offerRecord.confirmed === 'string' ? JSON.parse(offerRecord.confirmed) : offerRecord.confirmed; } catch (e) {}
       }
       // Восстановить сохранённое имя файла
       if (offerRecord.name && titleEl) {
@@ -254,6 +258,7 @@ async function doSave(silent) {
       seasons:  meta.seasons,
       roomType: roomType,
       data:     fieldData,
+      confirmed: confirmedFields,
       created:  CREATED || now,
       modified: now,
     });

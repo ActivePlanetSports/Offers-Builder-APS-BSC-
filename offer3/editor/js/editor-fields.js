@@ -146,10 +146,21 @@ function buildFields(pageNum) {
 
     var lbl = document.createElement('label');
     lbl.textContent = f.label + (f.size ? ' (' + f.size + ')' : '');
+    var hintBadge = null;
     if (f.hint) {
-      var hintBadge = document.createElement('span');
-      hintBadge.className = 'field-hint-badge';
-      hintBadge.textContent = f.hint;
+      var isConfirmed = confirmedFields[pageNum] && confirmedFields[pageNum][f.key];
+      hintBadge = document.createElement('span');
+      hintBadge.className = 'field-hint-badge' + (isConfirmed ? ' field-hint-badge--done' : '');
+      hintBadge.textContent = isConfirmed ? f.hint + ' (Done)' : f.hint;
+      hintBadge.addEventListener('click', function() {
+        if (!confirmedFields[pageNum]) confirmedFields[pageNum] = {};
+        var nowDone = !confirmedFields[pageNum][f.key];
+        if (nowDone) confirmedFields[pageNum][f.key] = true;
+        else delete confirmedFields[pageNum][f.key];
+        hintBadge.className = 'field-hint-badge' + (nowDone ? ' field-hint-badge--done' : '');
+        hintBadge.textContent = nowDone ? f.hint + ' (Done)' : f.hint;
+        scheduleSave();
+      });
       lbl.appendChild(hintBadge);
     }
     group.appendChild(lbl);
@@ -252,6 +263,12 @@ function buildFields(pageNum) {
       input.addEventListener('input', function() {
         if (!fieldData[pageNum]) fieldData[pageNum] = {};
         fieldData[pageNum][f.key] = input.value;
+        // Reset confirmed badge if field is changed
+        if (hintBadge && confirmedFields[pageNum] && confirmedFields[pageNum][f.key]) {
+          delete confirmedFields[pageNum][f.key];
+          hintBadge.className = 'field-hint-badge';
+          hintBadge.textContent = f.hint;
+        }
         scheduleApply(pageNum);
         scheduleSave();
       });
