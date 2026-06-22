@@ -136,6 +136,9 @@ body {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: 'Roboto', sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -274,6 +277,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 3px;
+}
+
+.chip .flag {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .pill .flag {
