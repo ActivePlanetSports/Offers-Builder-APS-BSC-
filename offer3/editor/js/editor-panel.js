@@ -86,6 +86,26 @@ function buildRightPanel() {
       });
       updateOfferPrefix(meta.brand);
       loadSlide(currentPage);
+      // Обновить email/website если в них ещё дефолт другого бренда
+      var BRAND_CONTACTS = {
+        aps: { email: 'info@activeplanet.com', website: 'www.activeplanet.com' },
+        bsc: { email: 'info@bestsportcamps.com', website: 'www.bestsportcamps.com' },
+      };
+      var allEmails = Object.values(BRAND_CONTACTS).map(function(b) { return b.email; });
+      var allWebs   = Object.values(BRAND_CONTACTS).map(function(b) { return b.website; });
+      var bc = BRAND_CONTACTS[meta.brand];
+      var emailEl = document.getElementById('field-1-email');
+      var webEl   = document.getElementById('field-1-website');
+      if (emailEl && allEmails.indexOf(emailEl.value) !== -1) {
+        emailEl.value = bc.email;
+        if (!fieldData[1]) fieldData[1] = {};
+        fieldData[1].email = bc.email;
+      }
+      if (webEl && allWebs.indexOf(webEl.value) !== -1) {
+        webEl.value = bc.website;
+        if (!fieldData[1]) fieldData[1] = {};
+        fieldData[1].website = bc.website;
+      }
     });
   });
 

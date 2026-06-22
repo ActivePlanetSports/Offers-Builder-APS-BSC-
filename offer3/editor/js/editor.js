@@ -243,6 +243,53 @@ function buildFields(pageNum) {
       panel.appendChild(sec);
       return;
     }
+    if (f.type === 'divider') {
+      var div = document.createElement('div');
+      div.className = 'fields-divider';
+      panel.appendChild(div);
+      return;
+    }
+    if (f.type === 'fontsize') {
+      var fsGroup = document.createElement('div');
+      fsGroup.className = 'field-group fontsize-group';
+      var fsLbl = document.createElement('label');
+      fsLbl.textContent = f.label;
+      var fsCtrl = document.createElement('div');
+      fsCtrl.className = 'fontsize-ctrl';
+      var curSize = (data[f.key] !== undefined ? data[f.key] : f.def) || f.def;
+      var fsVal = document.createElement('span');
+      fsVal.className = 'fontsize-val';
+      fsVal.textContent = curSize + 'px';
+      var fsMinus = document.createElement('button');
+      fsMinus.className = 'fontsize-btn';
+      fsMinus.textContent = '−';
+      var fsPlus = document.createElement('button');
+      fsPlus.className = 'fontsize-btn';
+      fsPlus.textContent = '+';
+      function setFontSize(val) {
+        val = Math.max(20, Math.min(80, val));
+        fsVal.textContent = val + 'px';
+        if (!fieldData[pageNum]) fieldData[pageNum] = {};
+        fieldData[pageNum][f.key] = val;
+        scheduleApply(pageNum);
+        scheduleSave();
+      }
+      fsMinus.addEventListener('click', function() {
+        var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
+        setFontSize(cur - 1);
+      });
+      fsPlus.addEventListener('click', function() {
+        var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
+        setFontSize(cur + 1);
+      });
+      fsCtrl.appendChild(fsMinus);
+      fsCtrl.appendChild(fsVal);
+      fsCtrl.appendChild(fsPlus);
+      fsGroup.appendChild(fsLbl);
+      fsGroup.appendChild(fsCtrl);
+      panel.appendChild(fsGroup);
+      return;
+    }
 
     // Hide irrelevant price fields based on room type
     if (pageNum === 2 && (P2_HIDE[roomType] || []).indexOf(f.key) !== -1) return;
@@ -252,6 +299,12 @@ function buildFields(pageNum) {
 
     var lbl = document.createElement('label');
     lbl.textContent = f.label + (f.size ? ' (' + f.size + ')' : '');
+    if (f.hint) {
+      var hintBadge = document.createElement('span');
+      hintBadge.className = 'field-hint-badge';
+      hintBadge.textContent = f.hint;
+      lbl.appendChild(hintBadge);
+    }
     group.appendChild(lbl);
 
     if (f.type === 'photo') {
@@ -343,7 +396,7 @@ function buildFields(pageNum) {
       input.rows = 1;
       input.className   = 'field-input';
       input.id          = 'field-' + pageNum + '-' + f.key;
-      input.value       = data[f.key] !== undefined ? data[f.key] : (f.def || '');
+      input.value       = data[f.key] !== undefined ? data[f.key] : (typeof f.def === 'function' ? f.def(meta) : (f.def || ''));
       input.placeholder = f.label;
 
       setTimeout(function() { autoResize(input); }, 0);
@@ -356,7 +409,32 @@ function buildFields(pageNum) {
         scheduleSave();
       });
 
-      group.appendChild(input);
+      if (f.locked) {
+        input.readOnly = true;
+        input.classList.add('field-input--locked');
+        var lockWrap = document.createElement('div');
+        lockWrap.className = 'field-lock-wrap';
+        var lockBtn = document.createElement('button');
+        lockBtn.className = 'btn-field-lock';
+        lockBtn.title = 'Разблокировать';
+        var lockImg = document.createElement('img');
+        lockImg.src = '../img/svg-icons/lock.svg';
+        lockImg.alt = 'lock';
+        lockBtn.appendChild(lockImg);
+        lockBtn.addEventListener('click', function() {
+          var isLocked = input.readOnly;
+          input.readOnly = !isLocked;
+          input.classList.toggle('field-input--locked', !isLocked);
+          lockImg.src = isLocked ? '../img/svg-icons/lock-open.svg' : '../img/svg-icons/lock.svg';
+          lockBtn.title = isLocked ? 'Заблокировать' : 'Разблокировать';
+          if (isLocked) input.focus();
+        });
+        lockWrap.appendChild(input);
+        lockWrap.appendChild(lockBtn);
+        group.appendChild(lockWrap);
+      } else {
+        group.appendChild(input);
+      }
     }
 
     panel.appendChild(group);

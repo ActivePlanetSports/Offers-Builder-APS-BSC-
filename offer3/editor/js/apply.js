@@ -40,8 +40,12 @@ function applyPage1(doc, data, meta) {
     label.innerHTML = text + (flagHtml ? ' ' + flagHtml : '');
   }
 
-  // Headline .h-main — only apply if at least one part has saved data
+  // Headline font size
   const hMain = doc.querySelector('.h-main');
+  if (hMain && data['h-size'] != null) hMain.style.fontSize = data['h-size'] + 'px';
+
+  // Headline .h-main — only apply if at least one part has saved data
+
   const headlineKeys = ['h-pre', 'h-blue', 'h-mid', 'h-orange', 'h-tail'];
   if (hMain && headlineKeys.some(function(k) { return data[k] != null; })) {
     const pre    = data['h-pre']    != null ? escHtml(data['h-pre'])    : '';

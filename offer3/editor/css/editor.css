@@ -139,6 +139,48 @@
   margin-top: 4px;
 }
 
+.fields-divider {
+  border-top: 1px solid var(--border);
+  margin: 10px 0 14px;
+}
+
+.fontsize-group {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fontsize-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fontsize-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 36px;
+  text-align: center;
+}
+
+.fontsize-btn {
+  width: 24px;
+  height: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s;
+}
+
+.fontsize-btn:hover { background: var(--surface2); }
+
 .field-group {
   display: flex;
   flex-direction: column;
@@ -152,6 +194,19 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-hint-badge {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c2d00;
+  background: #e07820;
+  padding: 2px 6px;
 }
 
 .field-input {
@@ -187,6 +242,45 @@ textarea.field-input {
   resize: none;
   overflow: hidden;
 }
+
+.field-input--locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field-lock-wrap {
+  position: relative;
+}
+
+.field-lock-wrap .field-input {
+  padding-right: 28px;
+  width: 100%;
+}
+
+.btn-field-lock {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.btn-field-lock:hover { color: var(--text); }
+
+.btn-field-lock img {
+  width: 12px;
+  height: 12px;
+  filter: invert(1) opacity(0.4);
+}
+
+.btn-field-lock:hover img { filter: invert(1) opacity(0.8); }
 
 /* ── Room type switcher ── */
 
