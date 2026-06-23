@@ -114,7 +114,11 @@ async function init() {
       if (offerRecord.seasons)  meta.seasons = typeof offerRecord.seasons === 'string' ? JSON.parse(offerRecord.seasons) : offerRecord.seasons;
       if (offerRecord.roomType) roomType     = offerRecord.roomType;
       if (offerRecord.data) {
-        try { fieldData = JSON.parse(offerRecord.data); } catch (e) {}
+        try {
+          fieldData = typeof offerRecord.data === 'string'
+            ? JSON.parse(offerRecord.data)
+            : offerRecord.data;
+        } catch (e) {}
       }
       if (offerRecord.confirmed) {
         try { confirmedFields = typeof offerRecord.confirmed === 'string' ? JSON.parse(offerRecord.confirmed) : offerRecord.confirmed; } catch (e) {}
@@ -132,6 +136,8 @@ async function init() {
   selectPage(1);
   scaleSlide();
   buildRightPanel();
+  // Always sync country-name from meta.country on load
+  autoFillCountry(meta.country);
 }
 
 // ── Page nav ──

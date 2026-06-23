@@ -119,7 +119,7 @@ function buildRightPanel() {
       });
       autoTitle();
       autoFillCountry(meta.country);
-      loadSlide(currentPage);
+      if (currentPage === 1) scheduleApply(1);
     });
   });
 

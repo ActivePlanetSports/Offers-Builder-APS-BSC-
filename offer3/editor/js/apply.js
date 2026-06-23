@@ -5,6 +5,7 @@ const COUNTRY_FLAGS_APPLY = {
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+  turkey: 'tr',
 };
 
 // ── Page 1: class-based apply ──
@@ -99,7 +100,16 @@ function applyPageN(doc, pageNum, data) {
   const attr = 'data-p' + pageNum;
   doc.querySelectorAll('[' + attr + ']').forEach(function(el) {
     const key = el.getAttribute(attr);
-    if (data[key] != null) el.textContent = data[key];
+    if (data[key] != null) {
+      el.textContent = data[key];
+      var bulletItem = el.closest ? el.closest('.bullet-item') : null;
+      if (bulletItem) bulletItem.style.display = data[key].trim() === '' ? 'none' : '';
+      // Hide .transfer-block when its route field is empty
+      if (el.classList && el.classList.contains('transfer-route')) {
+        var tb = el.closest ? el.closest('.transfer-block') : null;
+        if (tb) tb.style.display = data[key].trim() === '' ? 'none' : '';
+      }
+    }
   });
 }
 

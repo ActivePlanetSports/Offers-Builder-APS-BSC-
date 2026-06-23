@@ -224,9 +224,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (e) { /* продолжаем без данных */ }
   }
 
+  if (state.offer) document.title = state.offer;
+
   buildMeta(state);
   buildSlides(slides, fieldData, meta);
 
   document.getElementById('btn-print').addEventListener('click', () => window.print());
-  document.getElementById('btn-back').addEventListener('click', () => window.history.back());
+  const editorUrl = state.offer
+    ? 'editor/editor.html?offer=' + encodeURIComponent(state.offer)
+    : 'editor/editor.html';
+  document.getElementById('btn-back').href = editorUrl;
 });
