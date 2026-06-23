@@ -244,6 +244,34 @@ textarea.field-input {
   display: none;
   margin-bottom: 6px;
   border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: opacity 0.15s;
+}
+.upload-thumb:hover { opacity: 0.75; }
+
+.upload-thumb-meta {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.thumb-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: zoom-out;
+}
+.thumb-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border: 1px solid var(--border);
 }
 
 .btn-upload {

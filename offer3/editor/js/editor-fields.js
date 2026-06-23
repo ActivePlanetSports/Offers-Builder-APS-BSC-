@@ -110,7 +110,7 @@ function buildFields(pageNum) {
       fsInput.value = curSize;
       var fsPx = document.createElement('span');
       fsPx.className = 'fontsize-px';
-      fsPx.textContent = 'px';
+      fsPx.textContent = f.unit || 'px';
       var fsMinus = document.createElement('button');
       fsMinus.className = 'fontsize-btn';
       fsMinus.textContent = '−';
@@ -125,14 +125,31 @@ function buildFields(pageNum) {
         scheduleApply(pageNum);
         scheduleSave();
       }
-      fsMinus.addEventListener('click', function() {
-        var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
-        setFontSize(cur - 1);
-      });
-      fsPlus.addEventListener('click', function() {
-        var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
-        setFontSize(cur + 1);
-      });
+      function addHoldBtn(btn, delta) {
+        var holdTimer = null;
+        var holdInterval = null;
+        function step() {
+          var cur = (fieldData[pageNum] && fieldData[pageNum][f.key] != null) ? fieldData[pageNum][f.key] : f.def;
+          setFontSize(cur + delta);
+        }
+        function stop() {
+          clearTimeout(holdTimer);
+          clearInterval(holdInterval);
+          holdTimer = null;
+          holdInterval = null;
+        }
+        btn.addEventListener('mousedown', function(e) {
+          if (e.button !== 0) return;
+          step();
+          holdTimer = setTimeout(function() {
+            holdInterval = setInterval(step, 60);
+          }, 400);
+        });
+        btn.addEventListener('mouseup', stop);
+        btn.addEventListener('mouseleave', stop);
+      }
+      addHoldBtn(fsMinus, -1);
+      addHoldBtn(fsPlus,  +1);
       fsInput.addEventListener('change', function() {
         var val = parseInt(fsInput.value, 10);
         if (!isNaN(val)) setFontSize(val);
@@ -182,6 +199,16 @@ function buildFields(pageNum) {
       thumb.className = 'upload-thumb';
       if (data[f.key]) { thumb.src = data[f.key]; thumb.style.display = 'block'; }
       else              { thumb.style.display = 'none'; }
+      thumb.addEventListener('click', function() {
+        if (!thumb.src) return;
+        var lb = document.createElement('div');
+        lb.className = 'thumb-lightbox';
+        var img = document.createElement('img');
+        img.src = thumb.src;
+        lb.appendChild(img);
+        lb.addEventListener('click', function() { document.body.removeChild(lb); });
+        document.body.appendChild(lb);
+      });
 
       var uploadBtn = document.createElement('button');
       uploadBtn.className = 'btn-upload';
@@ -195,7 +222,29 @@ function buildFields(pageNum) {
       var status = document.createElement('div');
       status.className = 'upload-status';
 
-      uploadBtn.addEventListener('click', function() { fileInput.click(); });
+      if (f.locked) {
+        uploadBtn.disabled = true;
+        var photoLockWrap = document.createElement('div');
+        photoLockWrap.className = 'field-lock-wrap';
+        var photoLockBtn = document.createElement('button');
+        photoLockBtn.className = 'btn-field-lock';
+        photoLockBtn.title = 'Разблокировать';
+        var photoLockImg = document.createElement('img');
+        photoLockImg.src = '../img/svg-icons/lock.svg';
+        photoLockImg.alt = 'lock';
+        photoLockBtn.appendChild(photoLockImg);
+        photoLockBtn.addEventListener('click', function() {
+          var isLocked = uploadBtn.disabled;
+          uploadBtn.disabled = !isLocked;
+          photoLockImg.src = isLocked ? '../img/svg-icons/lock-open.svg' : '../img/svg-icons/lock.svg';
+          photoLockBtn.title = isLocked ? 'Заблокировать' : 'Разблокировать';
+        });
+        photoLockWrap.appendChild(uploadBtn);
+        photoLockWrap.appendChild(photoLockBtn);
+        group.appendChild(photoLockWrap);
+      }
+
+      uploadBtn.addEventListener('click', function() { if (!uploadBtn.disabled) fileInput.click(); });
 
       fileInput.addEventListener('change', async function() {
         var file = fileInput.files[0];
@@ -213,6 +262,7 @@ function buildFields(pageNum) {
           fieldData[pageNum][f.key] = url;
           thumb.src           = url;
           thumb.style.display = 'block';
+          updateThumbMeta(url, file.name);
           status.textContent  = 'Uploaded ✓';
           status.className    = 'upload-status upload-ok';
           applyToIframe(document.getElementById('slide-frame'), pageNum, fieldData[pageNum], meta, FIELDS[pageNum]);
@@ -221,11 +271,27 @@ function buildFields(pageNum) {
           status.textContent = 'Error: ' + e.message;
           status.className   = 'upload-status upload-err';
         }
-        uploadBtn.disabled = false;
+        if (!f.locked) uploadBtn.disabled = false;
       });
 
+      var thumbMeta = document.createElement('div');
+      thumbMeta.className = 'upload-thumb-meta';
+
+      function updateThumbMeta(url, fileName) {
+        if (!url) { thumbMeta.textContent = ''; return; }
+        var tmpImg = new Image();
+        tmpImg.onload = function() {
+          var ext = fileName ? fileName.split('.').pop().toUpperCase() : 'IMG';
+          thumbMeta.textContent = fileName + '  ·  ' + tmpImg.naturalWidth + ' × ' + tmpImg.naturalHeight + ' px  ·  ' + ext;
+        };
+        tmpImg.src = url;
+      }
+
+      if (data[f.key]) updateThumbMeta(data[f.key], data[f.key].split('/').pop());
+
       group.appendChild(thumb);
-      group.appendChild(uploadBtn);
+      group.appendChild(thumbMeta);
+      if (!f.locked) group.appendChild(uploadBtn);
       group.appendChild(fileInput);
       group.appendChild(status);
 

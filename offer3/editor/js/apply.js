@@ -108,13 +108,19 @@ function applyPageN(doc, pageNum, data) {
 function applyPhotos(doc, fields, data) {
   (fields || []).forEach(function(f) {
     if (f.type !== 'photo') return;
-    var url = data[f.key];
-    if (!url) return;
     var el = doc.querySelector(f.target);
     if (!el) return;
-    el.style.backgroundImage = 'url(' + url + ')';
-    el.style.backgroundSize  = 'cover';
-    el.style.backgroundPosition = 'center';
+    var url = data[f.key];
+    if (url) {
+      el.style.backgroundImage = 'url(' + url + ')';
+      el.style.backgroundSize  = 'cover';
+    }
+    var yOffset = data[f.key + '-y'];
+    if (yOffset != null) {
+      el.style.backgroundPosition = 'center ' + yOffset + '%';
+    } else if (url) {
+      el.style.backgroundPosition = 'center';
+    }
   });
 }
 
