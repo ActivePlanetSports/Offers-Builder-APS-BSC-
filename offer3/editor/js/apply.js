@@ -143,10 +143,14 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
     if (pageNum === 4) {
       const photoMain = doc.querySelector('#p04-photo-main');
       if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+      const photoRow4 = doc.querySelector('#p04-photo-row');
+      if (photoRow4) photoRow4.classList.toggle('hidden', !!data['photos-row-hidden']);
     }
     if (pageNum === 6) {
       const photoMain = doc.querySelector('#p06-photo-main');
       if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+      const photoRow6 = doc.querySelector('#p06-photo-row');
+      if (photoRow6) photoRow6.classList.toggle('hidden', !!data['photos-row-hidden']);
     }
     if (pageNum === 12) {
       const photoMain = doc.querySelector('#p12-photo-main');

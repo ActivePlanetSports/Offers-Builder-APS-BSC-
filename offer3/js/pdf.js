@@ -10,8 +10,8 @@ const BRAND_META = {
   bestcampsports: {
     sports:        ['football'],
     managers:      ['oleg', 'diana', 'violetta'],
-    has13:         ['oleg'],
-    readyManagers: ['oleg'],
+    has13:         ['oleg', 'diana', 'violetta'],
+    readyManagers: ['oleg', 'diana', 'violetta'],
   },
 };
 
