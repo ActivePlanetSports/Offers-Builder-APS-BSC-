@@ -26,6 +26,7 @@ var COUNTRY_NAMES = {
   poland: 'Poland', portugal: 'Portugal', slovakia: 'Slovakia', slovenia: 'Slovenia',
   spain: 'Spain', ukraine: 'Ukraine',
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
+  turkey: 'Turkey',
 };
 
 function autoFillCountry(countryKey) {

@@ -17,6 +17,8 @@ const COUNTRY_FLAGS  = {
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
   // Africa
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+  // Asia
+  turkey: 'tr',
 };
 const BRAND_LABELS   = { aps: 'Active Planet Sports', bsc: 'Best Sport Camps' };
 const BRAND_PREVIEW  = { aps: 'activeplanetsports', bsc: 'bestcampsports' };

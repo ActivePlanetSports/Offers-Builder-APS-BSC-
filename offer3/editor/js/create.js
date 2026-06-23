@@ -5,6 +5,8 @@ const COUNTRY_FLAGS = {
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+  // Asia
+  turkey: 'tr',
 };
 
 // ── Автогенерация названия ──
