@@ -9,7 +9,7 @@ var COUNTRY  = params.get('country') || 'slovenia';
 var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
-var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', seasons: [], version: 'full', types: [], resortName: '', hotelName: '', facilityName: '', campLink: '' };
+var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', city: '', seasons: [], version: 'full', types: [], resortName: '', hotelName: '', facilityName: '', campLink: '' };
 var fieldData        = {};   // { pageNum: { key: value, ... } }
 var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed state
 var currentPage  = 1;
@@ -119,6 +119,7 @@ async function init() {
       if (offerRecord.hotelName)    meta.hotelName    = offerRecord.hotelName;
       if (offerRecord.facilityName) meta.facilityName = offerRecord.facilityName;
       if (offerRecord.campLink)     meta.campLink     = offerRecord.campLink;
+      if (offerRecord.city)         meta.city         = offerRecord.city;
       if (offerRecord.data) {
         try {
           fieldData = typeof offerRecord.data === 'string'
@@ -282,6 +283,7 @@ async function doSave(silent) {
       hotelName:    meta.hotelName,
       facilityName: meta.facilityName,
       campLink:     meta.campLink,
+      city:         meta.city,
       data:     fieldData,
       confirmed: confirmedFields,
       created:  CREATED || now,

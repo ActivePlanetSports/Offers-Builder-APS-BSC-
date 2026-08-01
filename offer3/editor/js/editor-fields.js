@@ -235,7 +235,8 @@ function buildFields(pageNum) {
         photoLockBtn.appendChild(photoLockImg);
         photoLockBtn.addEventListener('click', function() {
           var isLocked = uploadBtn.disabled;
-          uploadBtn.disabled = !isLocked;
+          uploadBtn.disabled  = !isLocked;
+          libraryBtn.disabled = !isLocked;
           photoLockImg.src = isLocked ? '../img/svg-icons/lock-open.svg' : '../img/svg-icons/lock.svg';
           photoLockBtn.title = isLocked ? 'Заблокировать' : 'Разблокировать';
         });
@@ -246,6 +247,15 @@ function buildFields(pageNum) {
 
       uploadBtn.addEventListener('click', function() { if (!uploadBtn.disabled) fileInput.click(); });
 
+      var libraryBtn = document.createElement('button');
+      libraryBtn.className = 'btn-upload btn-upload--library';
+      libraryBtn.textContent = '📁 Из медиатеки';
+      libraryBtn.addEventListener('click', function() {
+        if (libraryBtn.disabled) return;
+        openMediaLibraryPicker(f, pageNum, thumb, status, updateThumbMeta);
+      });
+      if (f.locked) libraryBtn.disabled = true;
+
       fileInput.addEventListener('change', async function() {
         var file = fileInput.files[0];
         if (!file) return;
@@ -254,7 +264,7 @@ function buildFields(pageNum) {
         status.className   = 'upload-status';
         try {
           var ext      = file.name.split('.').pop();
-          var filename = OFFER_ID + '/p' + pageNum + '-' + f.key + '.' + ext;
+          var filename = (typeof buildMediaKey === 'function' && buildMediaKey(f, ext)) || (OFFER_ID + '/p' + pageNum + '-' + f.key + '.' + ext);
           var result   = await apiUpload(filename, file);
           var url      = result.url || result.src || '';
           if (!url) throw new Error('No URL returned');
@@ -292,6 +302,7 @@ function buildFields(pageNum) {
       group.appendChild(thumb);
       group.appendChild(thumbMeta);
       if (!f.locked) group.appendChild(uploadBtn);
+      group.appendChild(libraryBtn);
       group.appendChild(fileInput);
       group.appendChild(status);
 
@@ -415,3 +426,42 @@ function scheduleSave() {
   clearTimeout(pendingSave);
   pendingSave = setTimeout(function() { doSave(true); }, 1500);
 }
+
+// ── Выбор фото из медиатеки (picker-режим) ──
+
+var _mediaPickerTarget = null; // { field, pageNum, thumb, status, updateThumbMeta }
+
+function openMediaLibraryPicker(field, pageNum, thumb, status, updateThumbMeta) {
+  var typeFolder = (typeof mediaTypeFolder === 'function') ? mediaTypeFolder() : null;
+  var facility   = (typeof mediaFacilityName === 'function') ? mediaFacilityName() : null;
+  var category   = field.category || 'General';
+
+  var qs = '?picker=1&category=' + encodeURIComponent(category);
+  if (typeFolder) qs += '&type=' + encodeURIComponent(typeFolder);
+  if (meta.country) qs += '&country=' + encodeURIComponent(meta.country);
+  if (meta.city)    qs += '&city=' + encodeURIComponent(meta.city);
+  if (facility)     qs += '&facility=' + encodeURIComponent(facility);
+
+  _mediaPickerTarget = { field: field, pageNum: pageNum, thumb: thumb, status: status, updateThumbMeta: updateThumbMeta };
+  window.open('../media-library.html' + qs, 'mediaLibraryPicker', 'width=1000,height=800');
+}
+
+window.addEventListener('message', function(e) {
+  if (!e.data || e.data.source !== 'media-library' || !e.data.url) return;
+  if (!_mediaPickerTarget) return;
+
+  var t   = _mediaPickerTarget;
+  var url = e.data.url;
+
+  if (!fieldData[t.pageNum]) fieldData[t.pageNum] = {};
+  fieldData[t.pageNum][t.field.key] = url;
+  t.thumb.src           = url;
+  t.thumb.style.display = 'block';
+  t.updateThumbMeta(url, url.split('/').pop());
+  t.status.textContent  = 'Выбрано из медиатеки ✓';
+  t.status.className    = 'upload-status upload-ok';
+  applyToIframe(document.getElementById('slide-frame'), t.pageNum, fieldData[t.pageNum], meta, FIELDS[t.pageNum]);
+  scheduleSave();
+
+  _mediaPickerTarget = null;
+});

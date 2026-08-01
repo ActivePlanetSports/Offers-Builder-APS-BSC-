@@ -6,6 +6,19 @@ function buildFacilityFields() {
   buildTypeChips();
   buildNameInputs();
   buildCampLink();
+  buildCityInput();
+}
+
+// ── Город (нужен для медиатеки: Тип/Страна/Город/Объект/Категория) ──
+
+function buildCityInput() {
+  var input = document.getElementById('input-city');
+  if (!input) return;
+  input.value = meta.city || '';
+  input.addEventListener('input', function() {
+    meta.city = input.value;
+    scheduleSave();
+  });
 }
 
 // ── Мульти-select чипсы Type ──

@@ -1,46 +1,115 @@
 // versions.js — история версий (заполнять булетами, коротко и лаконично, на русском языке)
 
+// Нумерация версий: 1-я цифра — глобальные изменения, 2-я — крупные функции, 3-я — мелкие доработки и правки
+
 const VERSIONS = [
   {
-    version: '1.5.1',
+    version: '1.7.2',
+    items: ['На главной — счётчик офферов в кнопке «Каталог офферов», подпись обновлена'],
+  },
+  {
+    version: '1.7.1',
     items: [
-      'Версия оффера Full13/Short4 — переключатель в редакторе, фильтрация страниц, PDF, нумерация футера',
-      'Тип базы Resort/Hotel/Sports Facility — мульти-выбор, поля названий, ссылка на кемп с иконкой перехода',
+      'Кнопка «Из медиатеки» у каждого фото-поля — выбор уже загруженного фото вместо повторной загрузки',
+      'В медиатеке City подсказывает уже существующие города по выбранной стране (для переиспользования)',
+    ],
+  },
+  {
+    version: '1.7.0',
+    items: [
+      'Медиатека — общее хранилище фото по схеме Тип/Страна/Город/Объект/Категория, просмотр и загрузка',
+      'Поле City в редакторе оффера — хранится в мете, влияет на путь загрузки фото',
+      'Загрузка фото в редакторе теперь строит путь автоматически по Тип/Страна/Город/Объект/Категория',
+    ],
+  },
+  {
+    version: '1.6.3',
+    items: ['Заготовка страницы «Доступный период» — концепт сезонности спорта по странам'],
+  },
+  {
+    version: '1.6.2',
+    items: [
+      'Каталог: счётчики у Country и Season, логотипы брендов в чипсах',
+      'Демо-превью: колонка Country, кнопка «Создать оффер», спорт и страна — выпадающими списками',
+    ],
+  },
+  {
+    version: '1.6.1',
+    items: [
       'Новая страница «Базы и офферы» — список баз и привязанных офферов',
       'Новая страница «Базы по типам» — группировка по Resort/Hotel/Sports Facility',
       'Новая страница «Все изображения» — превью, размер, формат, подпись, ссылка на оффер',
-      'Демо-превью: колонка Country, кнопка «Создать оффер», спорт и страна — выпадающими списками',
-      'Каталог: счётчики у Country и Season, логотипы брендов в чипсах',
-      'Заготовка страницы «Доступный период» — концепт сезонности спорта по странам',
     ],
   },
   {
-    version: '1.4',
-    items: [
-      'Добавлена страница версий',
-    ],
+    version: '1.6.0',
+    items: ['Тип базы Resort/Hotel/Sports Facility — мульти-выбор, поля названий, ссылка на кемп с иконкой перехода'],
+  },
+  {
+    version: '1.5.0',
+    items: ['Версия оффера Full13/Short4 — переключатель в редакторе, фильтрация страниц, PDF, нумерация футера'],
+  },
+  {
+    version: '1.4.0',
+    items: ['Добавлена страница версий'],
   },
 ];
+
+// ── Группировка версий по major.minor (1-я и 2-я цифры) ──
+
+function groupVersions() {
+  const groups = [];
+  VERSIONS.forEach(v => {
+    const parts = v.version.split('.').map(Number);
+    const groupKey = parts[0] + '.' + parts[1];
+    let group = groups[groups.length - 1];
+    if (!group || group.key !== groupKey) {
+      group = { key: groupKey, major: parts[0], minor: parts[1], entries: [] };
+      groups.push(group);
+    }
+    group.entries.push(v);
+  });
+  return groups;
+}
 
 function renderVersions() {
   const wrap = document.getElementById('versions-list');
   wrap.innerHTML = '';
-  VERSIONS.forEach(v => {
-    const block = document.createElement('section');
-    block.className = 'version-block';
-    const title = document.createElement('div');
-    title.className = 'version-title';
-    title.textContent = 'v' + v.version;
-    block.appendChild(title);
-    const ul = document.createElement('ul');
-    ul.className = 'version-items';
-    v.items.forEach(text => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      ul.appendChild(li);
+  const groups = groupVersions();
+
+  groups.forEach((group, i) => {
+    const details = document.createElement('details');
+    details.className = 'version-group';
+    details.open = (i === 0); // последняя (текущая) группа раскрыта по умолчанию
+
+    const summary = document.createElement('summary');
+    summary.className = 'version-group-summary';
+    summary.textContent = 'v' + group.key + '.x' + (i === 0 ? ' — текущая' : '');
+    details.appendChild(summary);
+
+    const list = document.createElement('div');
+    list.className = 'version-group-list';
+
+    group.entries.forEach(v => {
+      const card = document.createElement('div');
+      card.className = 'version-card';
+      const title = document.createElement('div');
+      title.className = 'version-title';
+      title.textContent = 'v' + v.version;
+      card.appendChild(title);
+      const ul = document.createElement('ul');
+      ul.className = 'version-items';
+      v.items.forEach(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      list.appendChild(card);
     });
-    block.appendChild(ul);
-    wrap.appendChild(block);
+
+    details.appendChild(list);
+    wrap.appendChild(details);
   });
 }
 

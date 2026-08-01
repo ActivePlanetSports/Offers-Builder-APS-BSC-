@@ -9,4 +9,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (href) window.location.href = href;
     });
   });
+
+  loadCatalogCount();
 });
+
+// ── Число офферов в каталоге ──
+
+async function loadCatalogCount() {
+  const countEl = document.getElementById('catalog-count');
+  if (!countEl) return;
+  try {
+    const offers = await apiList();
+    countEl.textContent = '(' + offers.length + ')';
+  } catch (e) {
+    countEl.textContent = '';
+  }
+}

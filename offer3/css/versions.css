@@ -44,17 +44,73 @@ body {
 
 /* ── Content ── */
 
-.versions-main { max-width: 720px; width: 100%; margin: 0 auto; padding: 32px; }
+.versions-rule {
+  max-width: 720px;
+  width: 100%;
+  margin: 20px auto 0;
+  padding: 0 32px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
 
-.version-block { margin-bottom: 28px; }
+.versions-main { max-width: 720px; width: 100%; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Группа версий (одна major.minor-ветка), сворачиваемая ── */
+
+.version-group {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.version-group-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.version-group-summary::-webkit-details-marker { display: none; }
+
+.version-group-summary::before {
+  content: '▸';
+  color: var(--muted);
+  font-size: 11px;
+  transition: transform 0.15s;
+}
+
+.version-group[open] .version-group-summary::before {
+  transform: rotate(90deg);
+}
+
+.version-group-summary:hover { background: rgba(255,255,255,0.03); }
+
+.version-group-list {
+  padding: 4px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Карточка одной версии (3-я цифра) ── */
+
+.version-card {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 14px;
+}
 
 .version-title {
-  font-size: 18px;
-  font-weight: 900;
-  color: #fff;
-  padding-bottom: 8px;
-  margin-bottom: 12px;
-  border-bottom: 2px solid var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
 }
 
 .version-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -64,6 +120,7 @@ body {
   line-height: 1.5;
   padding-left: 16px;
   position: relative;
+  color: var(--text);
 }
 
 .version-items li::before {

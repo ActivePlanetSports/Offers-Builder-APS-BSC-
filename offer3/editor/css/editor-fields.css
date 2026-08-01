@@ -295,6 +295,8 @@ textarea.field-input {
 
 .btn-upload:disabled { opacity: 0.5; cursor: not-allowed; }
 
+.btn-upload--library { margin-top: 4px; }
+
 .upload-status {
   font-size: 10px;
   color: var(--muted);

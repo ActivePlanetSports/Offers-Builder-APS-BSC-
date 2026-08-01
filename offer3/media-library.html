@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Медиатека · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/media-library.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="Active Planet Sports" class="header-logo"></a>
+    <span class="header-title">Медиатека</span>
+    <div class="header-actions"></div>
+  </header>
+
+  <main class="ml-main">
+
+    <div class="ml-note" id="ml-note">Заполни Тип / Страна / Город / Объект и выбери категорию — покажет уже загруженные фото по этому пути, либо загрузи новое прямо сюда.</div>
+
+    <div class="ml-form">
+      <div class="ml-field">
+        <div class="ml-field-label">Type</div>
+        <div class="ml-chips" id="ml-type-chips">
+          <button class="ml-chip on" data-type="Sport Resorts">Sport Resorts</button>
+          <button class="ml-chip" data-type="Accommodation">Accommodation</button>
+          <button class="ml-chip" data-type="Sport Facility with Accommodation">Sport Facility with Accommodation</button>
+          <button class="ml-chip" data-type="Sport Facility">Sport Facility</button>
+        </div>
+      </div>
+
+      <div class="ml-field-row">
+        <div class="ml-field">
+          <div class="ml-field-label">Country</div>
+          <input class="ml-input" id="ml-country" list="ml-country-list" placeholder="e.g. Slovenia">
+          <datalist id="ml-country-list"></datalist>
+        </div>
+        <div class="ml-field">
+          <div class="ml-field-label">City</div>
+          <input class="ml-input" id="ml-city" list="ml-city-list" placeholder="e.g. Zreče">
+          <datalist id="ml-city-list"></datalist>
+        </div>
+        <div class="ml-field">
+          <div class="ml-field-label">Facility</div>
+          <input class="ml-input" id="ml-facility" placeholder="e.g. Rogla Sports Centre">
+        </div>
+      </div>
+
+      <div class="ml-field">
+        <div class="ml-field-label">Category</div>
+        <div class="ml-chips" id="ml-category-chips">
+          <button class="ml-chip on" data-category="General">General</button>
+          <button class="ml-chip" data-category="Room">Room</button>
+          <button class="ml-chip" data-category="Hotel">Hotel</button>
+          <button class="ml-chip" data-category="Sports Facility">Sports Facility</button>
+          <button class="ml-chip" data-category="Pool">Pool</button>
+          <button class="ml-chip" data-category="Gym">Gym</button>
+          <button class="ml-chip" data-category="Fitness">Fitness</button>
+        </div>
+      </div>
+
+      <div class="ml-actions">
+        <button class="ml-btn" id="ml-browse-btn">Показать фото</button>
+        <label class="ml-btn ml-btn--upload">
+          + Загрузить фото сюда
+          <input type="file" id="ml-upload-input" accept="image/*" hidden>
+        </label>
+        <span class="ml-upload-status" id="ml-upload-status"></span>
+      </div>
+    </div>
+
+    <div class="ml-path" id="ml-path"></div>
+
+    <div class="ml-grid" id="ml-grid"></div>
+
+  </main>
+
+  <footer class="footer">2026 · <a href="versions.html" class="version-link">v1.7.2</a></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/media-library.js"></script>
+</body>
+</html>
