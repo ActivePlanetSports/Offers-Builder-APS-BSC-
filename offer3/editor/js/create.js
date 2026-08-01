@@ -128,6 +128,22 @@ document.getElementById('btn-create').addEventListener('click', createOffer);
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 function enc(s) { return encodeURIComponent(s); }
 
+// ── Предзаполнение из query-параметров (например, из демо-превью) ──
+
+function prefillFromQuery() {
+  const p = new URLSearchParams(location.search);
+  const map = { brand: 'm-brand', sport: 'm-sport', country: 'm-country', manager: 'm-manager', lang: 'm-lang' };
+  Object.keys(map).forEach(param => {
+    const val = p.get(param);
+    if (!val) return;
+    const sel = document.getElementById(map[param]);
+    if (sel && [...sel.options].some(o => o.value === val)) sel.value = val;
+  });
+  updateFlagPreview();
+  autoName();
+}
+
 // ── Запуск ──
 
 autoName();
+prefillFromQuery();

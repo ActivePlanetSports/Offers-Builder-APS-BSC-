@@ -5,8 +5,12 @@ const state = {
   sport:   'football',
   manager: 'oleg',
   prices:  'standard',
+  version: 'full',
+  country: 'slovenia',
   slide:   0,
 };
+
+const VERSION_LABELS = { full: 'Full13', short: 'Short4' }; // SHORT_PAGE_IDS приходит из editor/js/fields.js
 
 // Слайды по бренду (BSC не имеет swimming/athletics/basketball и некоторых менеджеров)
 const BRAND_META = {
@@ -71,10 +75,10 @@ const BSC_SLIDE_COUNTS = {
   '13': 3, // oleg, diana, violetta — diana/violetta заглушки
 };
 
-function slideLabel(num, name) {
+function slideLabel(displayNum, srcNum, name) {
   const counts = state.brand === 'bestcampsports' ? BSC_SLIDE_COUNTS : SLIDE_COUNTS;
-  const n = counts[num] || 1;
-  return `${num} · ${name}` + (n > 1 ? ` (${n})` : '');
+  const n = counts[srcNum] || 1;
+  return `${displayNum} · ${name}` + (n > 1 ? ` (${n})` : '');
 }
 
 function getSlides() {
@@ -95,21 +99,28 @@ function getSlides() {
   // Спорт для слайдов 10/11 — если выбранного спорта нет у бренда, берём первый
   const sport1011 = meta.sports.includes(s) ? s : meta.sports[0];
 
-  return [
-    { label: slideLabel('01', 'Cover'),     src: `${b}/01-${s}.html` },
-    { label: slideLabel('02', 'Prices'),    src: `${b}/${pf}` },
-    { label: slideLabel('03', 'Services'),  src: `${b}/03.html` },
-    { label: slideLabel('04', 'Facility'),  src: `${b}/04.html` },
-    { label: slideLabel('05', 'Fields'),    src: `${b}/05.html` },
-    { label: slideLabel('06', 'Hotel'),     src: `${b}/06.html` },
-    { label: slideLabel('07', 'Gallery'),   src: `${b}/07.html` },
-    { label: slideLabel('08', 'Wellness'),  src: `${b}/08.html` },
-    { label: slideLabel('09', 'Manager'),   src: slide09 },
-    { label: slideLabel('10', 'Schedule'),  src: `${b}/10-${sport1011}.html` },
-    { label: slideLabel('11', 'Nutrition'), src: `${b}/11-${sport1011}.html` },
-    { label: slideLabel('12', 'About Us'),  src: `${b}/12.html` },
-    ...(show13 ? [{ label: slideLabel('13', 'Contact'), src: slide13 }] : []),
+  const all = [
+    { pageNum: 1,  srcNum: '01', name: 'Cover',     src: `${b}/01-${s}.html` },
+    { pageNum: 2,  srcNum: '02', name: 'Prices',    src: `${b}/${pf}` },
+    { pageNum: 3,  srcNum: '03', name: 'Services',  src: `${b}/03.html` },
+    { pageNum: 4,  srcNum: '04', name: 'Facility',  src: `${b}/04.html` },
+    { pageNum: 5,  srcNum: '05', name: 'Fields',    src: `${b}/05.html` },
+    { pageNum: 6,  srcNum: '06', name: 'Hotel',     src: `${b}/06.html` },
+    { pageNum: 7,  srcNum: '07', name: 'Gallery',   src: `${b}/07.html` },
+    { pageNum: 8,  srcNum: '08', name: 'Wellness',  src: `${b}/08.html` },
+    { pageNum: 9,  srcNum: '09', name: 'Manager',   src: slide09 },
+    { pageNum: 10, srcNum: '10', name: 'Schedule',  src: `${b}/10-${sport1011}.html` },
+    { pageNum: 11, srcNum: '11', name: 'Nutrition', src: `${b}/11-${sport1011}.html` },
+    { pageNum: 12, srcNum: '12', name: 'About Us',  src: `${b}/12.html` },
+    ...(show13 ? [{ pageNum: 13, srcNum: '13', name: 'Contact', src: slide13 }] : []),
   ];
+
+  const filtered = state.version === 'short' ? all.filter(sl => SHORT_PAGE_IDS.includes(sl.pageNum)) : all;
+
+  return filtered.map((sl, i) => {
+    const displayNum = String(i + 1).padStart(2, '0');
+    return { ...sl, label: slideLabel(displayNum, sl.srcNum, sl.name) };
+  });
 }
 
 // ── Рендер табов слайдов ──
@@ -150,6 +161,7 @@ const IFRAME_RESET = 'body{padding:0!important;margin:0!important;display:block!
 
 function loadSlide() {
   const slides = getSlides();
+  const slide  = slides[state.slide];
   const frame  = document.getElementById('slide-frame');
   frame.onload = () => {
     try {
@@ -158,9 +170,11 @@ function loadSlide() {
       const s = doc.createElement('style');
       s.textContent = IFRAME_RESET;
       doc.head.appendChild(s);
+      if (slide && typeof applyPageNumber === 'function') applyPageNumber(doc, slide.pageNum, { version: state.version });
+      if (slide && slide.pageNum === 1 && typeof applyPage1 === 'function') applyDemoCountry(doc);
     } catch (e) {}
   };
-  frame.src = slides[state.slide]?.src || '';
+  frame.src = slide?.src || '';
 }
 
 // ── Рендер фильтров ──
@@ -168,10 +182,29 @@ function loadSlide() {
 function renderFilters() {
   const meta = BRAND_META[state.brand];
 
+  renderChips('filter-version', Object.keys(VERSION_LABELS), VERSION_LABELS, 'version');
   renderChips('filter-brand',   Object.keys(BRAND_LABELS),   BRAND_LABELS,   'brand');
-  renderChips('filter-sport',   meta.sports,                  SPORT_LABELS,   'sport');
+  renderSelect('select-sport',  meta.sports,                  SPORT_LABELS,   'sport');
   renderChips('filter-manager', meta.managers,                MANAGER_LABELS, 'manager');
   renderChips('filter-prices',  Object.keys(PRICES_LABELS),  PRICES_LABELS,  'prices');
+}
+
+function renderSelect(selectId, values, labels, key) {
+  const select = document.getElementById(selectId);
+  select.innerHTML = '';
+  values.forEach(val => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = labels[val] || val;
+    select.appendChild(opt);
+  });
+  select.value = state[key];
+  select.onchange = () => {
+    state[key] = select.value;
+    renderFilters();
+    renderSlideNav();
+    loadSlide();
+  };
 }
 
 function renderChips(containerId, values, labels, key) {
@@ -278,6 +311,7 @@ document.querySelectorAll('[data-href]').forEach(btn => {
       sport:   state.sport,
       manager: state.manager,
       prices:  pricesMap[state.prices] || 'standard',
+      version: state.version,
     });
     window.open('pdf.html?' + p.toString(), '_blank');
   });

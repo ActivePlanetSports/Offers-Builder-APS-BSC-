@@ -51,6 +51,12 @@ function updateCounts() {
   set(countEl('n-lang-all'), offers.length);
   set(countEl('n-lang-en'),  count(o => o.lang === 'EN'));
   set(countEl('n-lang-de'),  count(o => o.lang === 'DE'));
+
+  set(countEl('n-season-all'),    offers.length);
+  set(countEl('n-season-spring'), count(o => offerSeasons(o).includes('spring')));
+  set(countEl('n-season-summer'), count(o => offerSeasons(o).includes('summer')));
+  set(countEl('n-season-autumn'), count(o => offerSeasons(o).includes('autumn')));
+  set(countEl('n-season-winter'), count(o => offerSeasons(o).includes('winter')));
 }
 
 function flagImg(country) {
@@ -93,10 +99,14 @@ async function loadOffers() {
 
 // ── Фильтрация ──
 
+function offerSeasons(o) {
+  try { return Array.isArray(o.seasons) ? o.seasons : JSON.parse(o.seasons || '[]'); } catch (e) { return []; }
+}
+
 function matchesFilters(o) {
   return (!filters.brand   || o.brand   === filters.brand)
       && (!filters.sport   || o.sport   === filters.sport)
-      && (!filters.season  || (function(s){ return Array.isArray(s) ? s : JSON.parse(s||'[]'); })(o.seasons).includes(filters.season))
+      && (!filters.season  || offerSeasons(o).includes(filters.season))
       && (!filters.country || o.country === filters.country)
       && (!filters.city    || offerCity(o) === filters.city)
       && (!filters.base    || offerBase(o) === filters.base)
@@ -120,14 +130,15 @@ function buildCountryFilter() {
   const wrap = document.getElementById('chips-country');
   wrap.innerHTML = '';
 
-  const allBtn = makeChip('country', '', 'All');
+  const allBtn = makeChip('country', '', 'All <span class="chip-count">(' + offers.length + ')</span>');
   allBtn.classList.add('on');
   wrap.appendChild(allBtn);
 
   countries.forEach(c => {
     const label = (COUNTRY_LABELS[c] || cap(c));
     const flag  = flagImg(c);
-    wrap.appendChild(makeChip('country', c, flag + label));
+    const count = offers.filter(o => o.country === c).length;
+    wrap.appendChild(makeChip('country', c, flag + label + ' <span class="chip-count">(' + count + ')</span>'));
   });
 }
 

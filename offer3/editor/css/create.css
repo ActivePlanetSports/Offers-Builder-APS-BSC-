@@ -225,3 +225,6 @@ body {
   letter-spacing: 0.08em;
   text-align: center;
 }
+
+.version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.version-link:hover { color: var(--text); text-decoration: underline; }

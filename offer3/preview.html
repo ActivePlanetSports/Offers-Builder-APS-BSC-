@@ -17,6 +17,10 @@
         <img src="img/svg-icons/pdf.svg" alt="">
         PDF
       </button>
+      <button class="btn-header" id="btn-create-offer">
+        <img src="img/svg-icons/create.svg" alt="">
+        Создать оффер
+      </button>
     </div>
   </header>
 
@@ -37,12 +41,20 @@
     <aside class="filters">
       <div class="filters-label">Настройки демо</div>
       <div class="filter-group">
+        <span class="filter-label">Версия</span>
+        <div id="filter-version"></div>
+      </div>
+      <div class="filter-group">
         <span class="filter-label">Бренд / Digital Product</span>
         <div id="filter-brand"></div>
       </div>
       <div class="filter-group">
         <span class="filter-label">Спорт</span>
-        <div id="filter-sport"></div>
+        <select class="filter-select" id="select-sport"></select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Country</span>
+        <select class="filter-select" id="select-country"></select>
       </div>
       <div class="filter-group">
         <span class="filter-label">Менеджер</span>
@@ -56,8 +68,11 @@
 
   </main>
 
-  <footer class="footer">2026 · v1.3</footer>
+  <footer class="footer">2026 · <a href="versions.html" class="version-link">v1.5.1</a></footer>
 
+  <script src="editor/js/fields.js"></script>
+  <script src="editor/js/apply.js"></script>
   <script src="js/preview.js"></script>
+  <script src="js/preview-country.js"></script>
 </body>
 </html>

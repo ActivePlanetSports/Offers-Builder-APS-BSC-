@@ -27,7 +27,7 @@ const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimmi
 const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta' };
 const PRICES_LABELS  = { standard: '2 цены', triple: '3 цены', '4prices': '4 цены', '5prices': '5 цен' };
 
-const PLACEHOLDER = 'common/placeholder.html';
+const PLACEHOLDER = 'common/placeholder.html'; // SHORT_PAGE_IDS приходит из editor/js/fields.js
 
 function getParams() {
   const p = new URLSearchParams(window.location.search);
@@ -37,6 +37,7 @@ function getParams() {
     sport:   p.get('sport')   || 'football',
     manager: p.get('manager') || 'oleg',
     prices:  p.get('prices')  || 'standard',
+    version: p.get('version') || 'full',
   };
 }
 
@@ -50,21 +51,23 @@ function getSlides(state) {
   const show13    = meta.has13.includes(m) || !ready;
   const sport1011 = meta.sports.includes(s) ? s : meta.sports[0];
 
-  return [
-    `${b}/01-${s}.html`,
-    `${b}/${pf}`,
-    `${b}/03.html`,
-    `${b}/04.html`,
-    `${b}/05.html`,
-    `${b}/06.html`,
-    `${b}/07.html`,
-    `${b}/08.html`,
-    slide09,
-    `${b}/10-${sport1011}.html`,
-    `${b}/11-${sport1011}.html`,
-    `${b}/12.html`,
-    ...(show13 ? [slide13] : []),
+  const all = [
+    { pageNum: 1,  src: `${b}/01-${s}.html` },
+    { pageNum: 2,  src: `${b}/${pf}` },
+    { pageNum: 3,  src: `${b}/03.html` },
+    { pageNum: 4,  src: `${b}/04.html` },
+    { pageNum: 5,  src: `${b}/05.html` },
+    { pageNum: 6,  src: `${b}/06.html` },
+    { pageNum: 7,  src: `${b}/07.html` },
+    { pageNum: 8,  src: `${b}/08.html` },
+    { pageNum: 9,  src: slide09 },
+    { pageNum: 10, src: `${b}/10-${sport1011}.html` },
+    { pageNum: 11, src: `${b}/11-${sport1011}.html` },
+    { pageNum: 12, src: `${b}/12.html` },
+    ...(show13 ? [{ pageNum: 13, src: slide13 }] : []),
   ];
+
+  return state.version === 'short' ? all.filter(sl => SHORT_PAGE_IDS.includes(sl.pageNum)) : all;
 }
 
 function buildMeta(state) {
@@ -74,6 +77,7 @@ function buildMeta(state) {
     ['Спорт',     SPORT_LABELS[state.sport]   || state.sport],
     ['Менеджер',  MANAGER_LABELS[state.manager] || state.manager],
     ['Цены',      PRICES_LABELS[state.prices]  || state.prices],
+    ['Версия',    state.version === 'short' ? 'Short4' : 'Full13'],
   ];
 
   rows.forEach(([label, value]) => {
@@ -98,8 +102,7 @@ const IFRAME_RESET = [
 
 function buildSlides(slides, fieldData, meta) {
   const container = document.getElementById('slides');
-  slides.forEach((src, i) => {
-    const pageNum = i + 1;
+  slides.forEach(({ pageNum, src }) => {
     const wrap = document.createElement('div');
     wrap.className = 'page-wrap';
     const iframe = document.createElement('iframe');
@@ -195,7 +198,6 @@ async function mergePhotoCover(iframe) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   const state  = getParams();
-  const slides = getSlides(state);
 
   let fieldData = {};
   let meta = {
@@ -204,6 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     manager: state.manager,
     brand:   state.brand,
     lang:    '',
+    version: state.version,
   };
 
   if (state.offer) {
@@ -220,11 +223,15 @@ document.addEventListener('DOMContentLoaded', async () => {
           brand:   record.brand   || state.brand,
           lang:    record.lang    || '',
         };
+        if (record.version) state.version = record.version;
+        meta.version = state.version;
       }
     } catch (e) { /* продолжаем без данных */ }
   }
 
   if (state.offer) document.title = state.offer;
+
+  const slides = getSlides(state);
 
   buildMeta(state);
   buildSlides(slides, fieldData, meta);

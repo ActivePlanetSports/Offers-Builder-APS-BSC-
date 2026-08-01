@@ -134,6 +134,19 @@ function applyPhotos(doc, fields, data) {
   });
 }
 
+// ── Footer page number: пересчитать под короткую версию (1/4, 2/4, 3/4, 4/4) ──
+
+function applyPageNumber(doc, pageNum, meta) {
+  const numEl = doc.querySelector('.ftr-num') || doc.querySelector('.pg-num'); // .pg-num — номер на странице 1 (Cover)
+  if (!numEl) return;
+  const idx = SHORT_PAGE_IDS.indexOf(pageNum);
+  if (meta && meta.version === 'short' && idx !== -1) {
+    numEl.textContent = (idx + 1) + ' / ' + SHORT_PAGE_IDS.length; // короткая версия: 1/4 .. 4/4
+  } else if (pageNum > 1) {
+    numEl.textContent = pageNum + ' / 13'; // полная версия: восстановить исходную нумерацию
+  }
+}
+
 // ── Main entry ──
 
 function applyToIframe(iframe, pageNum, data, meta, fields) {
@@ -146,6 +159,7 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
       applyPageN(doc, pageNum, data);
     }
     applyPhotos(doc, fields, data);
+    applyPageNumber(doc, pageNum, meta);
     if (pageNum === 2) {
       const notes = doc.querySelector('.price-notes');
       if (notes) notes.classList.toggle('hidden', !!data['notes-hidden']);

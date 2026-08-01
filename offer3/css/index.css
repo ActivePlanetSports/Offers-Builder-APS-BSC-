@@ -117,6 +117,12 @@ body {
   font-weight: 700;
 }
 
+.btn-label-status {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
 .btn-desc {
   font-size: 11px;
   color: var(--muted);
@@ -132,3 +138,6 @@ body {
   color: var(--muted);
   letter-spacing: 0.08em;
 }
+
+.version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.version-link:hover { color: rgba(255, 255, 255, 0.9); text-decoration: underline; }

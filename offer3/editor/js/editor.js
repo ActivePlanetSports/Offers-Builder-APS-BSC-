@@ -9,7 +9,7 @@ var COUNTRY  = params.get('country') || 'slovenia';
 var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
-var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', seasons: [] };
+var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', seasons: [], version: 'full', types: [], resortName: '', hotelName: '', facilityName: '', campLink: '' };
 var fieldData        = {};   // { pageNum: { key: value, ... } }
 var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed state
 var currentPage  = 1;
@@ -113,6 +113,12 @@ async function init() {
       if (offerRecord.base)     meta.base    = offerRecord.base;
       if (offerRecord.seasons)  meta.seasons = typeof offerRecord.seasons === 'string' ? JSON.parse(offerRecord.seasons) : offerRecord.seasons;
       if (offerRecord.roomType) roomType     = offerRecord.roomType;
+      if (offerRecord.version) meta.version  = offerRecord.version;
+      if (offerRecord.types)        meta.types        = typeof offerRecord.types === 'string' ? JSON.parse(offerRecord.types) : offerRecord.types;
+      if (offerRecord.resortName)   meta.resortName   = offerRecord.resortName;
+      if (offerRecord.hotelName)    meta.hotelName    = offerRecord.hotelName;
+      if (offerRecord.facilityName) meta.facilityName = offerRecord.facilityName;
+      if (offerRecord.campLink)     meta.campLink     = offerRecord.campLink;
       if (offerRecord.data) {
         try {
           fieldData = typeof offerRecord.data === 'string'
@@ -136,22 +142,28 @@ async function init() {
   selectPage(1);
   scaleSlide();
   buildRightPanel();
+  buildVersionChips();
+  buildFacilityFields();
   // Always sync country-name from meta.country on load
   autoFillCountry(meta.country);
 }
 
 // ── Page nav ──
 
+function visiblePages() {
+  return meta.version === 'short' ? PAGES.filter(function(p) { return SHORT_PAGE_IDS.indexOf(p.id) !== -1; }) : PAGES;
+}
+
 function buildPageNav() {
   var nav = document.getElementById('page-nav');
   nav.innerHTML = '';
-  PAGES.forEach(function(p) {
+  visiblePages().forEach(function(p, i) {
     var btn = document.createElement('button');
     btn.className   = 'nav-page' + ((p.readOnly || !FIELDS[p.id] || FIELDS[p.id].length === 0) ? ' nav-page--empty' : '');
     btn.id          = 'nav-p' + p.id;
     var numEl = document.createElement('span');
     numEl.className   = 'nav-num';
-    numEl.textContent = p.id;
+    numEl.textContent = meta.version === 'short' ? (i + 1) : p.id; // в короткой версии — позиция в списке (1..4), а не реальный номер страницы
     var lblEl = document.createElement('span');
     lblEl.className   = 'nav-lbl';
     lblEl.textContent = p.label + (p.count > 1 ? ' (' + p.count + ')' : '');
@@ -264,6 +276,12 @@ async function doSave(silent) {
       base:     meta.base,
       seasons:  meta.seasons,
       roomType: roomType,
+      version:  meta.version,
+      types:        meta.types,
+      resortName:   meta.resortName,
+      hotelName:    meta.hotelName,
+      facilityName: meta.facilityName,
+      campLink:     meta.campLink,
       data:     fieldData,
       confirmed: confirmedFields,
       created:  CREATED || now,
@@ -301,7 +319,8 @@ document.getElementById('btn-pdf').addEventListener('click', function() {
     + '&brand='   + encodeURIComponent(brandFolder)
     + '&sport='   + encodeURIComponent(meta.sport)
     + '&manager=' + encodeURIComponent(meta.manager)
-    + '&prices='  + encodeURIComponent(prices);
+    + '&prices='  + encodeURIComponent(prices)
+    + '&version=' + encodeURIComponent(meta.version);
   window.open(url, '_blank');
 });
 

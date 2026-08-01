@@ -1,0 +1,32 @@
+/* editor-facility.css — тип базы (Resort/Hotel/Facility) + ссылка на кемп */
+
+/* Зазор между инпутом Base name и разделителем секции Type (иначе линия липнет к инпуту) */
+#label-type { margin-top: 10px; }
+
+/* Разделитель у чипсов Type — с отступами по бокам, а не во всю ширину панели */
+#chips-type { border-bottom: none; margin: 0 16px 4px; padding: 12px 0; }
+
+#label-resort-name, #label-hotel-name, #label-facility-name { margin-top: 4px; }
+
+.meta-link-wrap { position: relative; margin: 0 16px 12px; }
+
+.meta-link-wrap .meta-link-input { margin: 0; width: 100%; padding-right: 34px; }
+
+.meta-link-icon {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.meta-link-icon:hover { background: rgba(255, 255, 255, 0.18); }

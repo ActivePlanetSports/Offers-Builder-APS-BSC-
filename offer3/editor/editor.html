@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/editor-base.css?v=5">
   <link rel="stylesheet" href="css/editor.css?v=5">
   <link rel="stylesheet" href="css/editor-fields.css?v=5">
+  <link rel="stylesheet" href="css/editor-facility.css?v=1">
 </head>
 <body>
 
@@ -82,7 +83,13 @@
     <div class="right-panel">
       <div class="right-scroll">
 
-        <div class="panel-section-label panel-section-label--mt">Sport</div>
+        <div class="panel-section-label panel-section-label--mt">Version</div>
+        <div class="meta-chips" id="chips-version">
+          <button class="meta-chip" data-version="full">Full13</button>
+          <button class="meta-chip" data-version="short">Short4</button>
+        </div>
+
+        <div class="panel-section-label">Sport</div>
         <div class="meta-chips" id="chips-sport">
           <button class="meta-chip" data-sport="football">⚽ Football Soccer</button>
           <button class="meta-chip" data-sport="swimming">🏊 Swimming</button>
@@ -153,8 +160,30 @@
 
         </div>
 
-        <div class="panel-section-label">Base name</div>
+        <div class="panel-section-label">Base name (camp name)</div>
         <input class="meta-text-input" id="input-base" placeholder="e.g. Rogla Sports Centre">
+
+        <div class="panel-section-label" id="label-type">Type</div>
+        <div class="meta-chips" id="chips-type">
+          <button class="meta-chip" data-type="resort">Resort</button>
+          <button class="meta-chip" data-type="hotel">Hotel</button>
+          <button class="meta-chip" data-type="facility">Sports Facility</button>
+        </div>
+
+        <div class="panel-section-label hidden" id="label-resort-name">Resort name</div>
+        <input class="meta-text-input hidden" id="input-resort-name" placeholder="e.g. Rogla Resort">
+
+        <div class="panel-section-label hidden" id="label-hotel-name">Hotel name</div>
+        <input class="meta-text-input hidden" id="input-hotel-name" placeholder="e.g. Hotel Planja">
+
+        <div class="panel-section-label hidden" id="label-facility-name">Sports facility name</div>
+        <input class="meta-text-input hidden" id="input-facility-name" placeholder="e.g. Rogla Athletic Centre">
+
+        <div class="panel-section-label">Camp link</div>
+        <div class="meta-link-wrap">
+          <input class="meta-text-input meta-link-input" id="input-camp-link" placeholder="https://...">
+          <a class="meta-link-icon hidden" id="camp-link-icon" target="_blank" rel="noopener" title="Открыть ссылку">↗</a>
+        </div>
 
         <div class="panel-section-label">Seasons</div>
         <div id="chips-seasons" class="meta-chips">
@@ -190,6 +219,8 @@
   <script src="js/fields.js?v=5"></script>
   <script src="js/apply.js?v=5"></script>
   <script src="js/editor-panel.js?v=5"></script>
+  <script src="js/editor-version.js?v=1"></script>
+  <script src="js/editor-facility.js?v=1"></script>
   <script src="js/editor-fields.js?v=5"></script>
   <script src="js/editor.js?v=5"></script>
 </body>

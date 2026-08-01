@@ -54,6 +54,7 @@ body {
 
 .header-actions {
   display: flex;
+  gap: 8px;
   justify-content: flex-end;
 }
 
@@ -284,3 +285,34 @@ body {
   color: #fff;
   font-weight: 700;
 }
+
+/* ── Select-дропдауны (Спорт, Country) ── */
+
+.filter-select {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 0;
+  width: 100%;
+  color-scheme: dark;
+}
+
+.filter-select:hover { border-color: var(--text); }
+
+/* ── Footer ── */
+
+.footer {
+  padding: 12px 32px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.version-link:hover { color: var(--text); text-decoration: underline; }

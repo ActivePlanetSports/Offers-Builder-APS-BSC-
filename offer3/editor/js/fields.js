@@ -1,5 +1,7 @@
 // fields.js — page list + field definitions for all 13 pages
 
+const SHORT_PAGE_IDS = [1, 2, 3, 13]; // страницы короткой версии (Short4), общий источник для editor и pdf
+
 const PAGES = [
   { id: 1,  label: 'Cover',        count: 4, file: p => '01-' + p.sport + '.html' },
   { id: 2,  label: 'Prices',       count: 4, file: () => '02.html' },
