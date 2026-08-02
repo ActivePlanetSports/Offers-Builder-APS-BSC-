@@ -1,7 +1,10 @@
-// editor-templates.js — переиспользуемые шаблоны отеля (стр. 6,7,8). Спортобъект (стр. 4,5) — следующим шагом.
+// editor-templates.js — переиспользуемые шаблоны отеля (стр. 6,7,8) и спортобъекта (стр. 4,5)
 
-var ACCOM_PAGES  = [6, 7, 8];
-var accomFound   = null; // { facility, version, created } — последний найденный шаблон по текущему ключу
+var ACCOM_PAGES    = [6, 7, 8];
+var FACILITY_PAGES = [4, 5];
+
+var accomFound    = null; // { facility, version, created } — последний найденный шаблон отеля
+var facilityFound = null; // то же для спортобъекта
 
 function templateFacilityKey() {
   return {
@@ -12,37 +15,39 @@ function templateFacilityKey() {
   };
 }
 
-function buildAccomTemplateBox() {
-  var findBtn = document.getElementById('btn-accom-find');
-  var loadBtn = document.getElementById('btn-accom-load');
-  var saveBtn = document.getElementById('btn-accom-save');
+// ── Общая логика поиска/загрузки/сохранения шаблона секции ──
+
+function buildTemplateBox(cfg) {
+  var findBtn = document.getElementById(cfg.findId);
+  var loadBtn = document.getElementById(cfg.loadId);
+  var saveBtn = document.getElementById(cfg.saveId);
   if (!findBtn || !loadBtn || !saveBtn) return;
 
-  findBtn.addEventListener('click', findAccomTemplate);
-  loadBtn.addEventListener('click', loadAccomTemplate);
-  saveBtn.addEventListener('click', saveAccomTemplate);
+  findBtn.addEventListener('click', function() { findTemplate(cfg); });
+  loadBtn.addEventListener('click', function() { loadTemplate(cfg); });
+  saveBtn.addEventListener('click', function() { saveTemplate(cfg); });
 
-  renderAccomStatus();
+  renderTemplateStatus(cfg);
 }
 
-function renderAccomStatus() {
-  var status  = document.getElementById('status-accom-template');
-  var loadBtn = document.getElementById('btn-accom-load');
+function renderTemplateStatus(cfg) {
+  var status  = document.getElementById(cfg.statusId);
+  var loadBtn = document.getElementById(cfg.loadId);
   if (!status) return;
 
-  if (meta.accomTemplateId) {
-    status.textContent = 'Подключён шаблон v' + meta.accomTemplateVersion;
+  if (meta[cfg.idKey]) {
+    status.textContent = 'Подключён шаблон v' + meta[cfg.versionKey];
   } else {
     status.textContent = 'Шаблон не подключён';
   }
-  if (loadBtn) loadBtn.disabled = !accomFound;
+  if (loadBtn) loadBtn.disabled = !cfg.found();
 }
 
-async function findAccomTemplate() {
-  var status = document.getElementById('status-accom-template');
-  var loadBtn = document.getElementById('btn-accom-load');
-  var key = templateFacilityKey();
-  accomFound = null;
+async function findTemplate(cfg) {
+  var status  = document.getElementById(cfg.statusId);
+  var loadBtn = document.getElementById(cfg.loadId);
+  var key     = templateFacilityKey();
+  cfg.setFound(null);
   if (loadBtn) loadBtn.disabled = true;
 
   if (!key.type || !key.country || !key.city || !key.facility) {
@@ -52,10 +57,10 @@ async function findAccomTemplate() {
 
   status.textContent = 'Ищу...';
   try {
-    var res = await apiTemplatesList('accommodation', key.type, key.country, key.city);
+    var res   = await apiTemplatesList(cfg.section, key.type, key.country, key.city);
     var match = (res.templates || []).find(function(t) { return t.facility === key.facility; });
     if (match) {
-      accomFound = match;
+      cfg.setFound(match);
       status.textContent = 'Найден шаблон «' + key.facility + '» v' + match.version;
       if (loadBtn) loadBtn.disabled = false;
     } else {
@@ -66,36 +71,37 @@ async function findAccomTemplate() {
   }
 }
 
-async function loadAccomTemplate() {
-  var status = document.getElementById('status-accom-template');
-  var key = templateFacilityKey();
-  if (!accomFound) return;
+async function loadTemplate(cfg) {
+  var status = document.getElementById(cfg.statusId);
+  var key    = templateFacilityKey();
+  var found  = cfg.found();
+  if (!found) return;
 
   status.textContent = 'Загружаю...';
   try {
-    var row = await apiTemplatesGet('accommodation', key.type, key.country, key.city, key.facility, accomFound.version);
+    var row = await apiTemplatesGet(cfg.section, key.type, key.country, key.city, key.facility, found.version);
     if (!row) { status.textContent = 'Шаблон не найден'; return; }
     var data = typeof row.data === 'string' ? JSON.parse(row.data) : (row.data || {});
-    ACCOM_PAGES.forEach(function(p) { fieldData[p] = data[p] || {}; });
+    cfg.pages.forEach(function(p) { fieldData[p] = data[p] || {}; });
 
-    meta.accomTemplateId      = row.id;
-    meta.accomTemplateVersion = row.version;
+    meta[cfg.idKey]      = row.id;
+    meta[cfg.versionKey] = row.version;
 
-    if (ACCOM_PAGES.indexOf(currentPage) !== -1) {
+    if (cfg.pages.indexOf(currentPage) !== -1) {
       buildFields(currentPage);
       applyToIframe(document.getElementById('slide-frame'), currentPage, fieldData[currentPage] || {}, meta, FIELDS[currentPage]);
     }
 
-    renderAccomStatus();
+    renderTemplateStatus(cfg);
     scheduleSave();
   } catch (e) {
     status.textContent = 'Ошибка загрузки: ' + e.message;
   }
 }
 
-async function saveAccomTemplate() {
-  var status = document.getElementById('status-accom-template');
-  var key = templateFacilityKey();
+async function saveTemplate(cfg) {
+  var status = document.getElementById(cfg.statusId);
+  var key    = templateFacilityKey();
 
   if (!key.type || !key.country || !key.city || !key.facility) {
     status.textContent = 'Заполни Type / Country / City / название объекта, чтобы сохранить шаблон';
@@ -105,10 +111,10 @@ async function saveAccomTemplate() {
   status.textContent = 'Сохраняю...';
   try {
     var data = {};
-    ACCOM_PAGES.forEach(function(p) { data[p] = fieldData[p] || {}; });
+    cfg.pages.forEach(function(p) { data[p] = fieldData[p] || {}; });
 
     var result = await apiTemplatesSave({
-      section:  'accommodation',
+      section:  cfg.section,
       type:     key.type,
       country:  key.country,
       city:     key.city,
@@ -116,13 +122,47 @@ async function saveAccomTemplate() {
       data:     data,
     });
 
-    meta.accomTemplateId      = result.id;
-    meta.accomTemplateVersion = result.version;
-    accomFound = { facility: key.facility, version: result.version };
+    meta[cfg.idKey]      = result.id;
+    meta[cfg.versionKey] = result.version;
+    cfg.setFound({ facility: key.facility, version: result.version });
 
-    renderAccomStatus();
+    renderTemplateStatus(cfg);
     scheduleSave();
   } catch (e) {
     status.textContent = 'Ошибка сохранения: ' + e.message;
   }
 }
+
+// ── Отель (стр. 6-7-8) ──
+
+var accomCfg = {
+  section:    'accommodation',
+  pages:      ACCOM_PAGES,
+  idKey:      'accomTemplateId',
+  versionKey: 'accomTemplateVersion',
+  statusId:   'status-accom-template',
+  findId:     'btn-accom-find',
+  loadId:     'btn-accom-load',
+  saveId:     'btn-accom-save',
+  found:      function()  { return accomFound; },
+  setFound:   function(v) { accomFound = v; },
+};
+
+function buildAccomTemplateBox() { buildTemplateBox(accomCfg); }
+
+// ── Спортобъект (стр. 4-5) ──
+
+var facilityCfg = {
+  section:    'sportfacility',
+  pages:      FACILITY_PAGES,
+  idKey:      'sportFacTemplateId',
+  versionKey: 'sportFacTemplateVersion',
+  statusId:   'status-facility-template',
+  findId:     'btn-facility-find',
+  loadId:     'btn-facility-load',
+  saveId:     'btn-facility-save',
+  found:      function()  { return facilityFound; },
+  setFound:   function(v) { facilityFound = v; },
+};
+
+function buildFacilityTemplateBox() { buildTemplateBox(facilityCfg); }
