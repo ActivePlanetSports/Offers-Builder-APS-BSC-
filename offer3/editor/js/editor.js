@@ -9,7 +9,7 @@ var COUNTRY  = params.get('country') || 'slovenia';
 var LANG     = params.get('lang')    || 'EN';
 var CREATED  = params.get('created') || '';
 
-var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', city: '', seasons: [], version: 'full', types: [], resortName: '', hotelName: '', facilityName: '', campLink: '' };
+var meta = { sport: 'football', manager: MANAGER, country: COUNTRY, lang: LANG, brand: 'aps', base: '', city: '', seasons: [], version: 'full', types: [], resortName: '', hotelName: '', facilityName: '', campLink: '', accomTemplateId: '', accomTemplateVersion: null };
 var fieldData        = {};   // { pageNum: { key: value, ... } }
 var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed state
 var currentPage  = 1;
@@ -120,6 +120,8 @@ async function init() {
       if (offerRecord.facilityName) meta.facilityName = offerRecord.facilityName;
       if (offerRecord.campLink)     meta.campLink     = offerRecord.campLink;
       if (offerRecord.city)         meta.city         = offerRecord.city;
+      if (offerRecord.accomTemplateId)      meta.accomTemplateId      = offerRecord.accomTemplateId;
+      if (offerRecord.accomTemplateVersion) meta.accomTemplateVersion = offerRecord.accomTemplateVersion;
       if (offerRecord.data) {
         try {
           fieldData = typeof offerRecord.data === 'string'
@@ -145,6 +147,7 @@ async function init() {
   buildRightPanel();
   buildVersionChips();
   buildFacilityFields();
+  buildAccomTemplateBox();
   // Always sync country-name from meta.country on load
   autoFillCountry(meta.country);
 }
@@ -284,6 +287,8 @@ async function doSave(silent) {
       facilityName: meta.facilityName,
       campLink:     meta.campLink,
       city:         meta.city,
+      accomTemplateId:      meta.accomTemplateId,
+      accomTemplateVersion: meta.accomTemplateVersion,
       data:     fieldData,
       confirmed: confirmedFields,
       created:  CREATED || now,

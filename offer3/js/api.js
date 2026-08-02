@@ -29,3 +29,34 @@ async function apiUpload(filename, file) {
   });
   return res.json();
 }
+
+// ── Шаблоны отель/объект (переиспользуемый контент по секциям страниц) ──
+
+async function apiTemplatesList(section, type, country, city) {
+  const qs = '?section=' + encodeURIComponent(section)
+    + '&type=' + encodeURIComponent(type || '')
+    + '&country=' + encodeURIComponent(country || '')
+    + '&city=' + encodeURIComponent(city || '');
+  const res = await fetch(API + '/api/templates-list' + qs);
+  return res.json();
+}
+
+async function apiTemplatesGet(section, type, country, city, facility, version) {
+  const qs = '?section=' + encodeURIComponent(section)
+    + '&type=' + encodeURIComponent(type || '')
+    + '&country=' + encodeURIComponent(country || '')
+    + '&city=' + encodeURIComponent(city || '')
+    + '&facility=' + encodeURIComponent(facility || '')
+    + (version ? '&version=' + encodeURIComponent(version) : '');
+  const res = await fetch(API + '/api/templates-get' + qs);
+  return res.json();
+}
+
+async function apiTemplatesSave(payload) {
+  const res = await fetch(API + '/api/templates-save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return res.json();
+}

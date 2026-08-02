@@ -30,3 +30,35 @@
 }
 
 .meta-link-icon:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ── Шаблон отеля (переиспользование контента стр. 6-7-8) ── */
+
+.template-box { margin: 0 16px 16px; }
+
+.template-status {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.template-actions { display: flex; flex-direction: column; gap: 6px; }
+
+.btn-template {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-template:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+.btn-template:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-template--save { border-style: solid; }
