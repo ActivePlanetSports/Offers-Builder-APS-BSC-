@@ -17,7 +17,15 @@ const SPORT_PREFIX = {
   basketball: 'Basketball Camps in',
 };
 
-function applyPage1(doc, data, meta) {
+// ── Дефолт поля по ключу (из fields.js), если fieldData ещё не тронуто ──
+
+function getFieldDef(fields, key, meta) {
+  const f = (fields || []).find(function(x) { return x.key === key; });
+  if (!f) return '';
+  return typeof f.def === 'function' ? (f.def(meta) || '') : (f.def || '');
+}
+
+function applyPage1(doc, data, meta, fields) {
   // Offer label + flag
   const label = doc.querySelector('.offer-label');
   if (label) {
@@ -49,11 +57,11 @@ function applyPage1(doc, data, meta) {
 
   const headlineKeys = ['h-pre', 'h-blue', 'h-mid', 'h-orange', 'h-tail'];
   if (hMain && headlineKeys.some(function(k) { return data[k] != null; })) {
-    const pre    = data['h-pre']    != null ? escHtml(data['h-pre'])    : '';
-    const blue   = data['h-blue']   != null ? escHtml(data['h-blue'])   : '';
-    const mid    = data['h-mid']    != null ? escHtml(data['h-mid'])    : '';
-    const orange = data['h-orange'] != null ? escHtml(data['h-orange']) : '';
-    const tail   = data['h-tail']   != null ? escHtml(data['h-tail'])   : '';
+    const pre    = escHtml(data['h-pre']    != null ? data['h-pre']    : getFieldDef(fields, 'h-pre',    meta));
+    const blue   = escHtml(data['h-blue']   != null ? data['h-blue']   : getFieldDef(fields, 'h-blue',   meta));
+    const mid    = escHtml(data['h-mid']    != null ? data['h-mid']    : getFieldDef(fields, 'h-mid',    meta));
+    const orange = escHtml(data['h-orange'] != null ? data['h-orange'] : getFieldDef(fields, 'h-orange', meta));
+    const tail   = escHtml(data['h-tail']   != null ? data['h-tail']   : getFieldDef(fields, 'h-tail',   meta));
     hMain.innerHTML =
       pre +
       (blue   ? '<span class="h-accent-blue">'   + blue   + '</span>' : '') +
@@ -139,9 +147,11 @@ function applyPhotos(doc, fields, data) {
 function applyPageNumber(doc, pageNum, meta) {
   const numEl = doc.querySelector('.ftr-num') || doc.querySelector('.pg-num'); // .pg-num — номер на странице 1 (Cover)
   if (!numEl) return;
-  const idx = SHORT_PAGE_IDS.indexOf(pageNum);
-  if (meta && meta.version === 'short' && idx !== -1) {
-    numEl.textContent = (idx + 1) + ' / ' + SHORT_PAGE_IDS.length; // короткая версия: 1/4 .. 4/4
+  const version = meta && meta.version;
+  const ids = (version && version !== 'full' && typeof versionPageIds === 'function') ? versionPageIds(version) : null;
+  const idx = ids ? ids.indexOf(pageNum) : -1;
+  if (ids && idx !== -1) {
+    numEl.textContent = (idx + 1) + ' / ' + ids.length; // короткая версия: 1/N .. N/N
   } else if (pageNum > 1) {
     numEl.textContent = pageNum + ' / 13'; // полная версия: восстановить исходную нумерацию
   }
@@ -154,7 +164,7 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
     const doc = iframe.contentDocument;
     if (!doc || !doc.body) return;
     if (pageNum === 1) {
-      applyPage1(doc, data, meta);
+      applyPage1(doc, data, meta, fields);
     } else {
       applyPageN(doc, pageNum, data);
     }

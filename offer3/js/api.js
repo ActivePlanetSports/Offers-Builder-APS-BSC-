@@ -2,6 +2,18 @@
 
 const API = 'https://offers-api.design-b52.workers.dev';
 
+// ── Защита от "задвоенного" JSON (когда data случайно сохранена как JSON-строка внутри JSON-строки) ──
+
+function safeParseJSON(raw) {
+  var val = raw;
+  var guard = 0;
+  while (typeof val === 'string' && guard < 3) {
+    try { val = JSON.parse(val); } catch (e) { break; }
+    guard++;
+  }
+  return (val && typeof val === 'object') ? val : {};
+}
+
 async function apiList() {
   const res = await fetch(API + '/api/list');
   return res.json();

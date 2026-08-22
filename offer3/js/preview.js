@@ -10,7 +10,9 @@ const state = {
   slide:   0,
 };
 
-const VERSION_LABELS = { full: 'Full13', short: 'Short4' }; // SHORT_PAGE_IDS приходит из editor/js/fields.js
+const VERSION_LABELS = (typeof OFFER_VERSIONS !== 'undefined')
+  ? Object.keys(OFFER_VERSIONS).reduce(function(acc, k) { acc[k] = OFFER_VERSIONS[k].label; return acc; }, {})
+  : { full: 'Full13', short: 'Short4' }; // OFFER_VERSIONS приходит из editor/js/fields.js
 
 // Слайды по бренду (BSC не имеет swimming/athletics/basketball и некоторых менеджеров)
 const BRAND_META = {
@@ -115,7 +117,8 @@ function getSlides() {
     ...(show13 ? [{ pageNum: 13, srcNum: '13', name: 'Contact', src: slide13 }] : []),
   ];
 
-  const filtered = state.version === 'short' ? all.filter(sl => SHORT_PAGE_IDS.includes(sl.pageNum)) : all;
+  const verIds  = (typeof versionPageIds === 'function') ? versionPageIds(state.version) : null;
+  const filtered = verIds ? all.filter(sl => verIds.includes(sl.pageNum)) : all;
 
   return filtered.map((sl, i) => {
     const displayNum = String(i + 1).padStart(2, '0');

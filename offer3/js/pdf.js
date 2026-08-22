@@ -67,7 +67,8 @@ function getSlides(state) {
     ...(show13 ? [{ pageNum: 13, src: slide13 }] : []),
   ];
 
-  return state.version === 'short' ? all.filter(sl => SHORT_PAGE_IDS.includes(sl.pageNum)) : all;
+  const ids = (typeof versionPageIds === 'function') ? versionPageIds(state.version) : null;
+  return ids ? all.filter(sl => ids.includes(sl.pageNum)) : all;
 }
 
 function buildMeta(state) {
@@ -77,7 +78,7 @@ function buildMeta(state) {
     ['Спорт',     SPORT_LABELS[state.sport]   || state.sport],
     ['Менеджер',  MANAGER_LABELS[state.manager] || state.manager],
     ['Цены',      PRICES_LABELS[state.prices]  || state.prices],
-    ['Версия',    state.version === 'short' ? 'Short4' : 'Full13'],
+    ['Версия',    (typeof OFFER_VERSIONS !== 'undefined' && OFFER_VERSIONS[state.version]) ? OFFER_VERSIONS[state.version].label : 'Full13'],
   ];
 
   rows.forEach(([label, value]) => {
@@ -213,7 +214,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const record = await apiGet(state.offer);
       if (record && record.data) {
-        fieldData = JSON.parse(record.data);
+        fieldData = safeParseJSON(record.data);
       }
       if (record) {
         meta = {

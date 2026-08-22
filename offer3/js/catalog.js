@@ -70,12 +70,10 @@ const filters = { brand: '', sport: '', season: '', country: '', city: '', base:
 
 // ── Извлечь JSON data оффера ──
 function parsedOfferData(o) {
-  try {
-    const d = JSON.parse(o.data || '{}');
-    if (d['1']) return d;
-    if (d.data) return JSON.parse(d.data);
-    return {};
-  } catch (e) { return {}; }
+  const d = safeParseJSON(o.data);
+  if (d['1']) return d;
+  if (d.data) return safeParseJSON(d.data);
+  return {};
 }
 
 function offerCity(o) {

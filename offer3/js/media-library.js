@@ -51,7 +51,7 @@ function initCountryDatalist() {
 function mlOfferCity(o) {
   if (o.city) return o.city;
   try {
-    const d = typeof o.data === 'string' ? JSON.parse(o.data) : (o.data || {});
+    const d = safeParseJSON(o.data);
     return (d['1'] || {}).city || '';
   } catch (e) { return ''; }
 }

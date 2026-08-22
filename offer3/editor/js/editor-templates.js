@@ -81,7 +81,7 @@ async function loadTemplate(cfg) {
   try {
     var row = await apiTemplatesGet(cfg.section, key.type, key.country, key.city, key.facility, found.version);
     if (!row) { status.textContent = 'Шаблон не найден'; return; }
-    var data = typeof row.data === 'string' ? JSON.parse(row.data) : (row.data || {});
+    var data = safeParseJSON(row.data);
     cfg.pages.forEach(function(p) { fieldData[p] = data[p] || {}; });
 
     meta[cfg.idKey]      = row.id;

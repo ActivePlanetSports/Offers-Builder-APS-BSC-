@@ -2,6 +2,18 @@
 
 const SHORT_PAGE_IDS = [1, 2, 3, 13]; // страницы короткой версии (Short4), общий источник для editor и pdf
 
+// ── Версии оффера: какие страницы показывать (null = все 13) ──
+const OFFER_VERSIONS = {
+  full:    { label: 'Full13',  pageIds: null },
+  short:   { label: 'Short4',  pageIds: SHORT_PAGE_IDS },
+  short11: { label: 'Short11', pageIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13] }, // без стр. 10 и 11 (Sport Info)
+};
+
+function versionPageIds(version) {
+  var v = OFFER_VERSIONS[version];
+  return (v && v.pageIds) ? v.pageIds : null; // null = все страницы
+}
+
 const PAGES = [
   { id: 1,  label: 'Cover',        count: 4, file: p => '01-' + p.sport + '.html' },
   { id: 2,  label: 'Prices',       count: 4, file: () => '02.html' },

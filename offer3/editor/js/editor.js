@@ -125,14 +125,10 @@ async function init() {
       if (offerRecord.sportFacTemplateId)      meta.sportFacTemplateId      = offerRecord.sportFacTemplateId;
       if (offerRecord.sportFacTemplateVersion) meta.sportFacTemplateVersion = offerRecord.sportFacTemplateVersion;
       if (offerRecord.data) {
-        try {
-          fieldData = typeof offerRecord.data === 'string'
-            ? JSON.parse(offerRecord.data)
-            : offerRecord.data;
-        } catch (e) {}
+        fieldData = safeParseJSON(offerRecord.data);
       }
       if (offerRecord.confirmed) {
-        try { confirmedFields = typeof offerRecord.confirmed === 'string' ? JSON.parse(offerRecord.confirmed) : offerRecord.confirmed; } catch (e) {}
+        confirmedFields = safeParseJSON(offerRecord.confirmed);
       }
       // Восстановить сохранённое имя файла
       if (offerRecord.name && titleEl) {
@@ -158,7 +154,8 @@ async function init() {
 // ── Page nav ──
 
 function visiblePages() {
-  return meta.version === 'short' ? PAGES.filter(function(p) { return SHORT_PAGE_IDS.indexOf(p.id) !== -1; }) : PAGES;
+  var ids = versionPageIds(meta.version);
+  return ids ? PAGES.filter(function(p) { return ids.indexOf(p.id) !== -1; }) : PAGES;
 }
 
 function buildPageNav() {
@@ -170,7 +167,7 @@ function buildPageNav() {
     btn.id          = 'nav-p' + p.id;
     var numEl = document.createElement('span');
     numEl.className   = 'nav-num';
-    numEl.textContent = meta.version === 'short' ? (i + 1) : p.id; // в короткой версии — позиция в списке (1..4), а не реальный номер страницы
+    numEl.textContent = meta.version !== 'full' ? (i + 1) : p.id; // в укороченной версии — позиция в списке, а не реальный номер страницы
     var lblEl = document.createElement('span');
     lblEl.className   = 'nav-lbl';
     lblEl.textContent = p.label + (p.count > 1 ? ' (' + p.count + ')' : '');
