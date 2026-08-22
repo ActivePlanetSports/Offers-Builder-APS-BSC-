@@ -133,11 +133,9 @@ function applyPhotos(doc, fields, data) {
       el.style.backgroundImage = 'url(' + url + ')';
       el.style.backgroundSize  = 'cover';
     }
-    var yOffset = data[f.key + '-y'];
-    if (yOffset != null) {
-      el.style.backgroundPosition = 'center ' + yOffset + '%';
-    } else if (url) {
-      el.style.backgroundPosition = 'center';
+    var yOffset = data[f.key + '-y'] != null ? data[f.key + '-y'] : getFieldDef(fields, f.key + '-y', null);
+    if (url) {
+      el.style.backgroundPosition = 'center ' + (yOffset != null && yOffset !== '' ? yOffset : 50) + '%';
     }
   });
 }
@@ -176,19 +174,22 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
     }
     if (pageNum === 4) {
       const photoMain = doc.querySelector('#p04-photo-main');
-      if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+      const hVal4 = data['photo-main-h'] != null ? data['photo-main-h'] : getFieldDef(fields, 'photo-main-h', meta);
+      if (photoMain && hVal4 != null) photoMain.style.height = hVal4 + 'px';
       const photoRow4 = doc.querySelector('#p04-photo-row');
       if (photoRow4) photoRow4.classList.toggle('hidden', !!data['photos-row-hidden']);
     }
     if (pageNum === 6) {
       const photoMain = doc.querySelector('#p06-photo-main');
-      if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+      const hVal6 = data['photo-main-h'] != null ? data['photo-main-h'] : getFieldDef(fields, 'photo-main-h', meta);
+      if (photoMain && hVal6 != null) photoMain.style.height = hVal6 + 'px';
       const photoRow6 = doc.querySelector('#p06-photo-row');
       if (photoRow6) photoRow6.classList.toggle('hidden', !!data['photos-row-hidden']);
     }
     if (pageNum === 12) {
       const photoMain = doc.querySelector('#p12-photo-main');
-      if (photoMain && data['photo-main-h'] != null) photoMain.style.height = data['photo-main-h'] + 'px';
+      const hVal12 = data['photo-main-h'] != null ? data['photo-main-h'] : getFieldDef(fields, 'photo-main-h', meta);
+      if (photoMain && hVal12 != null) photoMain.style.height = hVal12 + 'px';
     }
   } catch (e) {
     // cross-origin or not yet loaded — silently skip
