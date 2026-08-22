@@ -1,7 +1,24 @@
-// images.js — все загруженные картинки офферов: превью, оффер, подпись, размер, формат
+// images.js — все загруженные картинки офферов: превью, оффер, подпись, размер, формат, имя файла
+
+const R2_BASE = 'https://pub-7817a8b908464dac92fff779e004895c.r2.dev/';
 
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 function enc(s) { return encodeURIComponent(s || ''); }
+
+// ── Список файлов из R2 (через Worker — без проблем с CORS) — имя файла + вес ──
+async function loadPhotoMeta() {
+  const map = {};
+  try {
+    const res  = await fetch(API + '/api/photos-list?prefix=');
+    const data = await res.json();
+    (data.files || []).forEach(f => { map[f.key] = f.size; });
+  } catch (e) {}
+  return map;
+}
+
+function urlToKey(url) {
+  return (url || '').startsWith(R2_BASE) ? url.slice(R2_BASE.length) : null;
+}
 
 function editUrl(o) {
   return 'editor/editor.html'
@@ -41,7 +58,7 @@ function collectImages(offers) {
   return items;
 }
 
-function renderCard(item) {
+function renderCard(item, photoMeta) {
   const card = document.createElement('div');
   card.className = 'image-card';
 
@@ -63,18 +80,24 @@ function renderCard(item) {
 
   card.appendChild(thumb);
 
+  const key      = urlToKey(item.url);
+  const fileName = key ? key.split('/').pop() : (item.url || '').split('/').pop();
+  const size     = key ? photoMeta[key] : undefined;
+  const sizeKb   = size != null ? Math.round(size / 1024) + ' KB' : '';
+
   const body = document.createElement('div');
   body.className = 'image-body';
   body.innerHTML =
     (item.caption ? '<div class="image-caption">' + item.caption + '</div>' : '<div class="image-caption image-caption--empty">Без подписи</div>') +
     '<div class="image-page">' + item.pageLabel + '</div>' +
+    '<div class="image-file" title="' + fileName + '">' + fileName + (sizeKb ? ' · ' + sizeKb : '') + '</div>' +
     '<a class="image-offer-link" href="' + editUrl(item.offer) + '">' + (item.offer.name || item.offer.id) + '</a>';
   card.appendChild(body);
 
   return card;
 }
 
-function render(offers) {
+function render(offers, photoMeta) {
   const main    = document.getElementById('images-main');
   const counter = document.getElementById('count-total');
   const items   = collectImages(offers);
@@ -93,14 +116,15 @@ function render(offers) {
 
   const grid = document.createElement('div');
   grid.className = 'images-grid';
-  items.forEach(item => grid.appendChild(renderCard(item)));
+  items.forEach(item => grid.appendChild(renderCard(item, photoMeta)));
   main.appendChild(grid);
 }
 
 async function init() {
   let offers = [];
   try { offers = await apiList(); } catch (e) { offers = []; }
-  render(offers);
+  const photoMeta = await loadPhotoMeta();
+  render(offers, photoMeta);
 }
 
 init();

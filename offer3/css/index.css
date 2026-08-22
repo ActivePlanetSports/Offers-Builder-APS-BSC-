@@ -48,11 +48,11 @@ body {
 }
 
 .menu {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   width: 100%;
-  max-width: 320px;
+  max-width: 680px;
 }
 
 .menu-btn {
@@ -75,17 +75,6 @@ body {
   background: rgba(26, 74, 138, 0.15);
 }
 
-.menu-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.menu-btn.primary:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-}
-
 .btn-icon {
   width: 36px;
   height: 36px;
@@ -95,10 +84,6 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.menu-btn.primary .btn-icon {
-  background: rgba(255, 255, 255, 0.2);
 }
 
 .btn-icon img {
@@ -126,10 +111,6 @@ body {
 .btn-desc {
   font-size: 11px;
   color: var(--muted);
-}
-
-.menu-btn.primary .btn-desc {
-  color: rgba(255, 255, 255, 0.7);
 }
 
 .footer {
