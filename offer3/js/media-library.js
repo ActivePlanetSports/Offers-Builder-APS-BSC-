@@ -2,8 +2,13 @@
 
 const ML_COUNTRIES = [
   'Cyprus', 'Denmark', 'Estonia', 'Finland', 'Germany', 'Hungary', 'Ireland', 'Italy',
-  'Poland', 'Portugal', 'Slovakia', 'Slovenia', 'Spain', 'Ukraine', 'Albania', 'Turkey',
-  'Egypt', 'Ethiopia', 'Mauritius', 'South Africa',
+  'Poland', 'Portugal', 'Slovakia', 'Slovenia', 'Spain', 'Ukraine', 'Albania',
+  'Austria', 'Belgium', 'Croatia', 'France', 'Greece', 'Malta', 'Montenegro',
+  'Netherlands', 'Romania', 'San Marino', 'Serbia', 'Switzerland', 'Czech Republic', 'Bulgaria',
+  'Turkey', 'Singapore', 'Thailand',
+  'Qatar', 'UAE', 'Armenia', 'Azerbaijan',
+  'Egypt', 'Ethiopia', 'Mauritius', 'South Africa', 'Morocco', 'Tunisia',
+  'USA',
 ];
 
 const mlState = { type: 'Sport Resorts', category: 'General' };

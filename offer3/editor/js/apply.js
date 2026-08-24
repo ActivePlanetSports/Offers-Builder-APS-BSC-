@@ -4,8 +4,15 @@ const COUNTRY_FLAGS_APPLY = {
   cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua', albania: 'al',
+  austria: 'at', belgium: 'be', croatia: 'hr', france: 'fr',
+  greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
+  romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
+  czechrepublic: 'cz', bulgaria: 'bg',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
-  turkey: 'tr',
+  morocco: 'ma', tunisia: 'tn',
+  turkey: 'tr', singapore: 'sg', thailand: 'th',
+  qatar: 'qa', uae: 'ae', armenia: 'am', azerbaijan: 'az',
+  usa: 'us',
 };
 
 // ── Page 1: class-based apply ──

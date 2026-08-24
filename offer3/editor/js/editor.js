@@ -25,8 +25,15 @@ var COUNTRY_NAMES = {
   germany: 'Germany', hungary: 'Hungary', ireland: 'Ireland', italy: 'Italy',
   poland: 'Poland', portugal: 'Portugal', slovakia: 'Slovakia', slovenia: 'Slovenia',
   spain: 'Spain', ukraine: 'Ukraine', albania: 'Albania',
+  austria: 'Austria', belgium: 'Belgium', croatia: 'Croatia', france: 'France',
+  greece: 'Greece', malta: 'Malta', montenegro: 'Montenegro', netherlands: 'Netherlands',
+  romania: 'Romania', sanmarino: 'San Marino', serbia: 'Serbia', switzerland: 'Switzerland',
+  czechrepublic: 'Czech Republic', bulgaria: 'Bulgaria',
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
-  turkey: 'Turkey',
+  morocco: 'Morocco', tunisia: 'Tunisia',
+  turkey: 'Turkey', singapore: 'Singapore', thailand: 'Thailand',
+  qatar: 'Qatar', uae: 'UAE', armenia: 'Armenia', azerbaijan: 'Azerbaijan',
+  usa: 'USA',
 };
 
 function autoFillCountry(countryKey) {

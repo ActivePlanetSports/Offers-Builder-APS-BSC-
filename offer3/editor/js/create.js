@@ -4,9 +4,17 @@ const COUNTRY_FLAGS = {
   cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua', albania: 'al',
-  egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+  austria: 'at', belgium: 'be', croatia: 'hr', france: 'fr',
+  greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
+  romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
+  czechrepublic: 'cz', bulgaria: 'bg',
+  egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za', morocco: 'ma', tunisia: 'tn',
   // Asia
-  turkey: 'tr',
+  turkey: 'tr', singapore: 'sg', thailand: 'th',
+  // Middle East
+  qatar: 'qa', uae: 'ae', armenia: 'am', azerbaijan: 'az',
+  // Americas
+  usa: 'us',
 };
 
 // ── Автогенерация названия ──

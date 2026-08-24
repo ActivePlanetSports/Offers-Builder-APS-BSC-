@@ -4,6 +4,14 @@
 
 const VERSIONS = [
   {
+    version: '1.9.9',
+    items: ['Добавлены Bulgaria и Tunisia (флаги SVG+PNG) — доступны в редакторе, при создании оффера, в каталоге и в демо-превью'],
+  },
+  {
+    version: '1.9.8',
+    items: ['Добавлено 21 новых стран (флаги, оптимизированные SVG+PNG): Austria, Belgium, Croatia, France, Greece, Malta, Montenegro, Netherlands, Romania, San Marino, Serbia, Switzerland, Czech Republic, Singapore, Thailand, Qatar, UAE, Armenia, Azerbaijan, Morocco, USA — доступны в редакторе, при создании оффера, в каталоге и в демо-превью'],
+  },
+  {
     version: '1.9.7',
     items: ['Исправлен баг: Албания не подтягивалась в демо-превью на главной (страну добавили не во все файлы) — теперь доступна в выборе страны демо'],
   },

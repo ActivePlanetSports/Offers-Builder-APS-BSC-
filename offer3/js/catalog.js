@@ -7,18 +7,37 @@ const COUNTRY_LABELS = {
   germany: 'Germany', hungary: 'Hungary', ireland: 'Ireland', italy: 'Italy',
   poland: 'Poland', portugal: 'Portugal', slovakia: 'Slovakia', slovenia: 'Slovenia',
   spain: 'Spain', ukraine: 'Ukraine', albania: 'Albania',
+  austria: 'Austria', belgium: 'Belgium', croatia: 'Croatia', france: 'France',
+  greece: 'Greece', malta: 'Malta', montenegro: 'Montenegro', netherlands: 'Netherlands',
+  romania: 'Romania', sanmarino: 'San Marino', serbia: 'Serbia', switzerland: 'Switzerland',
+  czechrepublic: 'Czech Republic', bulgaria: 'Bulgaria',
   // Africa
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
+  morocco: 'Morocco', tunisia: 'Tunisia',
+  // Asia
+  turkey: 'Turkey', singapore: 'Singapore', thailand: 'Thailand',
+  // Middle East
+  qatar: 'Qatar', uae: 'UAE', armenia: 'Armenia', azerbaijan: 'Azerbaijan',
+  // Americas
+  usa: 'USA',
 };
 const COUNTRY_FLAGS  = {
   // Europe
   cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
   slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua', albania: 'al',
+  austria: 'at', belgium: 'be', croatia: 'hr', france: 'fr',
+  greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
+  romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
+  czechrepublic: 'cz', bulgaria: 'bg',
   // Africa
-  egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
+  egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za', morocco: 'ma', tunisia: 'tn',
   // Asia
-  turkey: 'tr',
+  turkey: 'tr', singapore: 'sg', thailand: 'th',
+  // Middle East
+  qatar: 'qa', uae: 'ae', armenia: 'am', azerbaijan: 'az',
+  // Americas
+  usa: 'us',
 };
 const BRAND_LABELS   = { aps: 'Active Planet Sports', bsc: 'Best Sport Camps' };
 const BRAND_PREVIEW  = { aps: 'activeplanetsports', bsc: 'bestcampsports' };
