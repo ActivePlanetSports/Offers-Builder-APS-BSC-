@@ -364,9 +364,10 @@ function render() {
         s.textContent = 'body{padding:0!important;margin:0!important;display:block!important;min-height:unset!important;}';
         doc.head.appendChild(s);
         // Применить кастомные тексты страницы 1
-        const page1 = parsedOfferData(o)['1'] || {};
-        const meta  = { sport: o.sport, country: o.country };
-        if (typeof applyPage1 === 'function') applyPage1(doc, page1, meta);
+        const page1  = parsedOfferData(o)['1'] || {};
+        const meta   = { sport: o.sport, country: o.country };
+        const fields = (typeof FIELDS !== 'undefined' && FIELDS[1]) || null; // дефолты заголовка (иначе пустые части, если не сохранены явно)
+        if (typeof applyPage1 === 'function') applyPage1(doc, page1, meta, fields);
       } catch (e) {}
     });
 
