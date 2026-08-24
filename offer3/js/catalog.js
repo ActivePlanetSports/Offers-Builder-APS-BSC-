@@ -6,7 +6,7 @@ const COUNTRY_LABELS = {
   cyprus: 'Cyprus', denmark: 'Denmark', estonia: 'Estonia', finland: 'Finland',
   germany: 'Germany', hungary: 'Hungary', ireland: 'Ireland', italy: 'Italy',
   poland: 'Poland', portugal: 'Portugal', slovakia: 'Slovakia', slovenia: 'Slovenia',
-  spain: 'Spain', ukraine: 'Ukraine',
+  spain: 'Spain', ukraine: 'Ukraine', albania: 'Albania',
   // Africa
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
 };
@@ -14,7 +14,7 @@ const COUNTRY_FLAGS  = {
   // Europe
   cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
-  slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
+  slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua', albania: 'al',
   // Africa
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
   // Asia

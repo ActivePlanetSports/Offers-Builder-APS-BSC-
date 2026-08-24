@@ -2,7 +2,7 @@
 
 const ML_COUNTRIES = [
   'Cyprus', 'Denmark', 'Estonia', 'Finland', 'Germany', 'Hungary', 'Ireland', 'Italy',
-  'Poland', 'Portugal', 'Slovakia', 'Slovenia', 'Spain', 'Ukraine', 'Turkey',
+  'Poland', 'Portugal', 'Slovakia', 'Slovenia', 'Spain', 'Ukraine', 'Albania', 'Turkey',
   'Egypt', 'Ethiopia', 'Mauritius', 'South Africa',
 ];
 

@@ -3,7 +3,7 @@
 const COUNTRY_FLAGS_APPLY = {
   cyprus: 'cy', denmark: 'dk', estonia: 'ee', finland: 'fi', germany: 'de',
   hungary: 'hu', ireland: 'ie', italy: 'it', poland: 'pl', portugal: 'pt',
-  slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua',
+  slovakia: 'sk', slovenia: 'si', spain: 'es', ukraine: 'ua', albania: 'al',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
   turkey: 'tr',
 };

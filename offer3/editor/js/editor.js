@@ -24,7 +24,7 @@ var COUNTRY_NAMES = {
   cyprus: 'Cyprus', denmark: 'Denmark', estonia: 'Estonia', finland: 'Finland',
   germany: 'Germany', hungary: 'Hungary', ireland: 'Ireland', italy: 'Italy',
   poland: 'Poland', portugal: 'Portugal', slovakia: 'Slovakia', slovenia: 'Slovenia',
-  spain: 'Spain', ukraine: 'Ukraine',
+  spain: 'Spain', ukraine: 'Ukraine', albania: 'Albania',
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
   turkey: 'Turkey',
 };
