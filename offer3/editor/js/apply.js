@@ -8,6 +8,7 @@ const COUNTRY_FLAGS_APPLY = {
   greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
   romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
   czechrepublic: 'cz', bulgaria: 'bg',
+  majorca: 'majorca', tenerife: 'tenerife',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za',
   morocco: 'ma', tunisia: 'tn',
   turkey: 'tr', singapore: 'sg', thailand: 'th',

@@ -11,6 +11,7 @@ const COUNTRY_META_DEMO = {
     ['greece', 'Greece'], ['malta', 'Malta'], ['montenegro', 'Montenegro'], ['netherlands', 'Netherlands'],
     ['romania', 'Romania'], ['sanmarino', 'San Marino'], ['serbia', 'Serbia'], ['switzerland', 'Switzerland'],
     ['czechrepublic', 'Czech Republic'], ['bulgaria', 'Bulgaria'],
+    ['majorca', 'Majorca'], ['tenerife', 'Tenerife'],
   ],
   Asia:   [['turkey', 'Turkey'], ['singapore', 'Singapore'], ['thailand', 'Thailand']],
   MiddleEast: [['qatar', 'Qatar'], ['uae', 'UAE'], ['armenia', 'Armenia'], ['azerbaijan', 'Azerbaijan']],

@@ -5,6 +5,7 @@ const ML_COUNTRIES = [
   'Poland', 'Portugal', 'Slovakia', 'Slovenia', 'Spain', 'Ukraine', 'Albania',
   'Austria', 'Belgium', 'Croatia', 'France', 'Greece', 'Malta', 'Montenegro',
   'Netherlands', 'Romania', 'San Marino', 'Serbia', 'Switzerland', 'Czech Republic', 'Bulgaria',
+  'Majorca', 'Tenerife',
   'Turkey', 'Singapore', 'Thailand',
   'Qatar', 'UAE', 'Armenia', 'Azerbaijan',
   'Egypt', 'Ethiopia', 'Mauritius', 'South Africa', 'Morocco', 'Tunisia',

@@ -7,7 +7,7 @@ const COUNTRY_FLAGS = {
   austria: 'at', belgium: 'be', croatia: 'hr', france: 'fr',
   greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
   romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
-  czechrepublic: 'cz', bulgaria: 'bg',
+  czechrepublic: 'cz', bulgaria: 'bg', majorca: 'majorca', tenerife: 'tenerife',
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za', morocco: 'ma', tunisia: 'tn',
   // Asia
   turkey: 'tr', singapore: 'sg', thailand: 'th',

@@ -11,6 +11,7 @@ const COUNTRY_LABELS = {
   greece: 'Greece', malta: 'Malta', montenegro: 'Montenegro', netherlands: 'Netherlands',
   romania: 'Romania', sanmarino: 'San Marino', serbia: 'Serbia', switzerland: 'Switzerland',
   czechrepublic: 'Czech Republic', bulgaria: 'Bulgaria',
+  majorca: 'Majorca', tenerife: 'Tenerife',
   // Africa
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
   morocco: 'Morocco', tunisia: 'Tunisia',
@@ -30,6 +31,7 @@ const COUNTRY_FLAGS  = {
   greece: 'gr', malta: 'mt', montenegro: 'me', netherlands: 'nl',
   romania: 'ro', sanmarino: 'sm', serbia: 'rs', switzerland: 'ch',
   czechrepublic: 'cz', bulgaria: 'bg',
+  majorca: 'majorca', tenerife: 'tenerife',
   // Africa
   egypt: 'eg', ethiopia: 'et', mauritius: 'mu', southafrica: 'za', morocco: 'ma', tunisia: 'tn',
   // Asia

@@ -29,6 +29,7 @@ var COUNTRY_NAMES = {
   greece: 'Greece', malta: 'Malta', montenegro: 'Montenegro', netherlands: 'Netherlands',
   romania: 'Romania', sanmarino: 'San Marino', serbia: 'Serbia', switzerland: 'Switzerland',
   czechrepublic: 'Czech Republic', bulgaria: 'Bulgaria',
+  majorca: 'Majorca', tenerife: 'Tenerife',
   egypt: 'Egypt', ethiopia: 'Ethiopia', mauritius: 'Mauritius', southafrica: 'South Africa',
   morocco: 'Morocco', tunisia: 'Tunisia',
   turkey: 'Turkey', singapore: 'Singapore', thailand: 'Thailand',
