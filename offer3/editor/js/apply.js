@@ -130,7 +130,7 @@ function applyPhotos(doc, fields, data) {
     if (!el) return;
     var url = data[f.key];
     if (url) {
-      el.style.backgroundImage = 'url(' + url + ')';
+      el.style.backgroundImage = 'url("' + url + '")'; // в кавычках — иначе пробелы в пути (название базы/города) ломают CSS url()
       el.style.backgroundSize  = 'cover';
     }
     var yOffset = data[f.key + '-y'] != null ? data[f.key + '-y'] : getFieldDef(fields, f.key + '-y', null);
