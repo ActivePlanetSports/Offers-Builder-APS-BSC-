@@ -4,6 +4,14 @@
 
 const VERSIONS = [
   {
+    version: '1.9.13',
+    items: ['Стр. 3: подписи «Snack», «Friendly Game», «per person / per day» и заголовок «Additional Services» теперь редактируемые поля, а не хардкод в шаблоне'],
+  },
+  {
+    version: '1.9.12',
+    items: ['Добавлена возможность скрыть блок «Additional Services» (Snack + Friendly Game) на стр. 3 — по образцу переключателя Notes на стр. 2'],
+  },
+  {
     version: '1.9.11',
     items: ['Добавлены Majorca и Tenerife (флаги SVG+PNG) — доступны в редакторе, при создании оффера, в каталоге и в демо-превью'],
   },

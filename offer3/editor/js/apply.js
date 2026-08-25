@@ -180,6 +180,10 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
       const notes = doc.querySelector('.price-notes');
       if (notes) notes.classList.toggle('hidden', !!data['notes-hidden']);
     }
+    if (pageNum === 3) {
+      const additional = doc.querySelector('#p03-additional');
+      if (additional) additional.classList.toggle('hidden', !!data['additional-hidden']);
+    }
     if (pageNum === 4) {
       const photoMain = doc.querySelector('#p04-photo-main');
       const hVal4 = data['photo-main-h'] != null ? data['photo-main-h'] : getFieldDef(fields, 'photo-main-h', meta);
