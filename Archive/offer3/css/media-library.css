@@ -1,0 +1,188 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #1a4a8a;
+  --bg: #080e1a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ── Header ── */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-logo { height: 60px; width: auto; }
+
+.header-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Content ── */
+
+.ml-main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 32px; }
+
+.ml-note {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.ml-note--picker { color: #fff; border-color: var(--accent); background: rgba(26, 74, 138, 0.2); }
+
+/* ── Form ── */
+
+.ml-form { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 12px; }
+
+.ml-field { margin-bottom: 16px; }
+.ml-field:last-child { margin-bottom: 0; }
+
+.ml-field-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+
+.ml-field-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.ml-input {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+  color-scheme: dark;
+}
+
+.ml-input:focus { border-color: var(--accent); outline: none; }
+
+.ml-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ml-chip {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.ml-chip:hover { border-color: var(--text); color: var(--text); }
+.ml-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.ml-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+
+.ml-btn {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 18px;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ml-btn:hover { background: #143a6e; }
+.ml-btn--upload { background: transparent; border: 1.5px dashed var(--border); color: var(--text); }
+.ml-btn--upload:hover { border-color: var(--accent); }
+
+.ml-upload-status { font-size: 12px; color: var(--muted); }
+
+/* ── Current path ── */
+
+.ml-path {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: monospace;
+  margin-bottom: 16px;
+  min-height: 14px;
+}
+
+/* ── Photo grid ── */
+
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.ml-photo-card { background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; }
+
+.ml-photo-thumb { aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
+.ml-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ml-photo-name { font-size: 11px; color: var(--text); padding: 8px 10px 2px; word-break: break-all; }
+.ml-photo-info { font-size: 10px; color: var(--muted); padding: 0 10px 8px; }
+
+.ml-photo-select {
+  margin: 0 10px 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 0;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ml-photo-select:hover { background: #143a6e; }
+
+.ml-empty {
+  grid-column: 1 / -1;
+  padding: 60px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Footer ── */
+
+.footer {
+  padding: 16px 32px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.version-link:hover { color: var(--text); text-decoration: underline; }

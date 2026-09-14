@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новый оффер · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/create.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="../index.html"><img src="../img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet" class="header-logo"></a>
+    <span class="header-title">Новый оффер</span>
+    <div class="header-actions">
+      <a class="btn-header btn-header--ghost" href="../catalog.html">
+        <img src="../img/svg-icons/catalog.svg" alt="">
+        Каталог
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="form-card">
+
+      <div class="form-card-title">Параметры оффера</div>
+
+      <div class="form-field">
+        <label for="m-name">Название</label>
+        <input id="m-name" type="text" placeholder="Автогенерация...">
+      </div>
+
+      <div class="form-field">
+        <label for="m-brand">Digital Product</label>
+        <select id="m-brand">
+          <option value="aps">ActivePlanet Sports</option>
+          <option value="bsc">BestSportCamps</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="m-sport">Спорт</label>
+        <select id="m-sport">
+          <option value="football">⚽ Football</option>
+          <option value="swimming">🏊 Swimming</option>
+          <option value="athletics">🏃 Athletics</option>
+          <option value="basketball">🏀 Basketball</option>
+          <option value="__add__">+ Добавить...</option>
+        </select>
+        <input id="m-sport-new" type="text" placeholder="Вид спорта" class="field-add">
+      </div>
+
+      <div class="form-field">
+        <label for="m-lang">Язык</label>
+        <select id="m-lang">
+          <option value="EN">EN — English</option>
+          <option value="DE">DE — Deutsch</option>
+          <option value="__add__">+ Добавить...</option>
+        </select>
+        <input id="m-lang-new" type="text" placeholder="Код языка (FR, ES...)" class="field-add">
+      </div>
+
+      <div class="form-field">
+        <label for="m-country">Страна</label>
+        <div class="select-flag-wrap">
+          <img id="flag-preview" src="../img/svg-icons/flags/flag-si.svg" alt="" class="select-flag">
+          <select id="m-country">
+            <optgroup label="Europe">
+              <option value="cyprus">Cyprus</option>
+              <option value="denmark">Denmark</option>
+              <option value="estonia">Estonia</option>
+              <option value="finland">Finland</option>
+              <option value="germany">Germany</option>
+              <option value="hungary">Hungary</option>
+              <option value="ireland">Ireland</option>
+              <option value="italy">Italy</option>
+              <option value="poland">Poland</option>
+              <option value="portugal">Portugal</option>
+              <option value="slovakia">Slovakia</option>
+              <option value="slovenia" selected>Slovenia</option>
+              <option value="spain">Spain</option>
+              <option value="ukraine">Ukraine</option>
+              <option value="albania">Albania</option>
+              <option value="austria">Austria</option>
+              <option value="belgium">Belgium</option>
+              <option value="croatia">Croatia</option>
+              <option value="france">France</option>
+              <option value="greece">Greece</option>
+              <option value="malta">Malta</option>
+              <option value="montenegro">Montenegro</option>
+              <option value="netherlands">Netherlands</option>
+              <option value="romania">Romania</option>
+              <option value="sanmarino">San Marino</option>
+              <option value="serbia">Serbia</option>
+              <option value="switzerland">Switzerland</option>
+              <option value="czechrepublic">Czech Republic</option>
+              <option value="bulgaria">Bulgaria</option>
+              <option value="majorca">Majorca</option>
+              <option value="tenerife">Tenerife</option>
+            </optgroup>
+            <optgroup label="Asia">
+              <option value="turkey">Turkey</option>
+              <option value="singapore">Singapore</option>
+              <option value="thailand">Thailand</option>
+            </optgroup>
+            <optgroup label="Middle East">
+              <option value="qatar">Qatar</option>
+              <option value="uae">UAE</option>
+              <option value="armenia">Armenia</option>
+              <option value="azerbaijan">Azerbaijan</option>
+            </optgroup>
+            <optgroup label="Africa">
+              <option value="egypt">Egypt</option>
+              <option value="ethiopia">Ethiopia</option>
+              <option value="mauritius">Mauritius</option>
+              <option value="southafrica">South Africa</option>
+              <option value="morocco">Morocco</option>
+              <option value="tunisia">Tunisia</option>
+            </optgroup>
+            <optgroup label="Americas">
+              <option value="usa">USA</option>
+            </optgroup>
+            <optgroup label="Oceania"></optgroup>
+            <option value="__add__">+ Добавить...</option>
+          </select>
+        </div>
+        <input id="m-country-new" type="text" placeholder="Страна" class="field-add">
+      </div>
+
+      <div class="form-field">
+        <label for="m-manager">Менеджер</label>
+        <select id="m-manager">
+          <option value="oleg">Oleg</option>
+          <option value="diana">Diana</option>
+          <option value="violetta">Violetta</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="m-version">Версия</label>
+        <select id="m-version">
+          <option value="full">Full13 — 13 страниц</option>
+          <option value="short">Short4 — короткая (4 стр.)</option>
+          <option value="short11">Short11 — без Sport Info (11 стр.)</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-create" id="btn-create">Создать →</button>
+      </div>
+
+      <div id="error-msg" class="error-msg"></div>
+
+    </div>
+  </main>
+
+  <footer class="footer">2026 · <a href="../versions.html" class="version-link">v1.9.11</a></footer>
+
+  <script src="../js/api.js?v=2"></script>
+  <script src="js/create.js?v=5"></script>
+</body>
+</html>

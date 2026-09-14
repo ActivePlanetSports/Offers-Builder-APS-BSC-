@@ -1,0 +1,64 @@
+/* editor-facility.css — тип базы (Resort/Hotel/Facility) + ссылка на кемп */
+
+/* Зазор между инпутом Base name и разделителем секции Type (иначе линия липнет к инпуту) */
+#label-type { margin-top: 10px; }
+
+/* Разделитель у чипсов Type — с отступами по бокам, а не во всю ширину панели */
+#chips-type { border-bottom: none; margin: 0 16px 4px; padding: 12px 0; }
+
+#label-resort-name, #label-hotel-name, #label-facility-name { margin-top: 4px; }
+
+.meta-link-wrap { position: relative; margin: 0 16px 12px; }
+
+.meta-link-wrap .meta-link-input { margin: 0; width: 100%; padding-right: 34px; }
+
+.meta-link-icon {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.meta-link-icon:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ── Шаблон отеля (переиспользование контента стр. 6-7-8) ── */
+
+.template-box { margin: 0 16px 16px; }
+
+.template-status {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.template-actions { display: flex; flex-direction: column; gap: 6px; }
+
+.btn-template {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-template:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+.btn-template:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-template--save { border-style: solid; }

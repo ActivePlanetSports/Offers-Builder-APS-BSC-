@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог офферов v2 · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/catalog2.css">
+  <link rel="stylesheet" href="css/catalog2-panel.css">
+  <link rel="stylesheet" href="css/catalog2-stats.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="Active Planet Sports" class="header-logo"></a>
+    <span class="header-title">Каталог офферов v2 <span id="count-total" class="header-count"></span></span>
+    <div class="header-actions">
+      <a class="btn-header btn-header--ghost" href="bases.html">
+        <img src="img/svg-icons/folder.svg" alt="">
+        Базы
+      </a>
+      <a class="btn-header btn-header--ghost" href="types.html">
+        <img src="img/svg-icons/folder.svg" alt="">
+        По типам
+      </a>
+      <a class="btn-header btn-header--ghost" href="images.html">
+        <img src="img/svg-icons/folder.svg" alt="">
+        Изображения
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <div class="catalog-main">
+
+      <div class="tabs-bar">
+        <button class="tab-btn on" data-tab="catalog">Каталог офферов</button>
+        <button class="tab-btn" data-tab="stats">Информация и Статистика</button>
+      </div>
+
+      <div class="tab-panel" id="tab-catalog">
+      <div class="catalog-columns">
+
+      <aside class="filters-sidebar">
+        <div class="filter-row">
+          <span class="filter-label">Digital Product</span>
+          <div class="chips" id="chips-brand">
+            <button class="chip on" data-filter="brand" data-value="">All <span class="chip-count" id="n-brand-all"></span></button>
+            <button class="chip" data-filter="brand" data-value="aps"><img class="brand-logo" src="img/logos/aps-logo-for-dark-bg.svg" alt="">Active Planet Sports <span class="chip-count" id="n-brand-aps"></span></button>
+            <button class="chip" data-filter="brand" data-value="bsc"><img class="brand-logo" src="img/logos/bsc-logo-for-dark-bg.svg" alt="">Best Sport Camps <span class="chip-count" id="n-brand-bsc"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Sport</span>
+          <div class="chips" id="chips-sport">
+            <button class="chip on" data-filter="sport" data-value="">All <span class="chip-count" id="n-sport-all"></span></button>
+            <button class="chip" data-filter="sport" data-value="football">⚽ Football <span class="chip-count" id="n-sport-football"></span></button>
+            <button class="chip" data-filter="sport" data-value="swimming">🏊 Swimming <span class="chip-count" id="n-sport-swimming"></span></button>
+            <button class="chip" data-filter="sport" data-value="athletics">🏃 Athletics <span class="chip-count" id="n-sport-athletics"></span></button>
+            <button class="chip" data-filter="sport" data-value="basketball">🏀 Basketball <span class="chip-count" id="n-sport-basketball"></span></button>
+            <button class="chip" data-filter="sport" data-value="tennis">🎾 Tennis <span class="chip-count" id="n-sport-tennis"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Season</span>
+          <div class="chips" id="chips-season">
+            <button class="chip on" data-filter="season" data-value="">All <span class="chip-count" id="n-season-all"></span></button>
+            <button class="chip" data-filter="season" data-value="spring">🌱 Spring <span class="chip-count" id="n-season-spring"></span></button>
+            <button class="chip" data-filter="season" data-value="summer">☀️ Summer <span class="chip-count" id="n-season-summer"></span></button>
+            <button class="chip" data-filter="season" data-value="autumn">🍂 Autumn <span class="chip-count" id="n-season-autumn"></span></button>
+            <button class="chip" data-filter="season" data-value="winter">❄️ Winter <span class="chip-count" id="n-season-winter"></span></button>
+          </div>
+        </div>
+        <div class="filter-row" id="filter-row-country">
+          <span class="filter-label">Country</span>
+          <div class="chips" id="chips-country"></div>
+        </div>
+        <div class="filter-row hidden" id="filter-row-city">
+          <span class="filter-label">City</span>
+          <div class="chips" id="chips-city"></div>
+        </div>
+        <div class="filter-row hidden" id="filter-row-base">
+          <span class="filter-label">Base</span>
+          <div class="chips" id="chips-base"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Manager</span>
+          <div class="chips" id="chips-manager">
+            <button class="chip on" data-filter="manager" data-value="">All <span class="chip-count" id="n-manager-all"></span></button>
+            <button class="chip" data-filter="manager" data-value="oleg">Oleg <span class="chip-count" id="n-manager-oleg"></span></button>
+            <button class="chip" data-filter="manager" data-value="diana">Diana <span class="chip-count" id="n-manager-diana"></span></button>
+            <button class="chip" data-filter="manager" data-value="violetta">Violetta <span class="chip-count" id="n-manager-violetta"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Language</span>
+          <div class="chips" id="chips-lang">
+            <button class="chip on" data-filter="lang" data-value="">All <span class="chip-count" id="n-lang-all"></span></button>
+            <button class="chip" data-filter="lang" data-value="EN">EN <span class="chip-count" id="n-lang-en"></span></button>
+            <button class="chip" data-filter="lang" data-value="DE">DE <span class="chip-count" id="n-lang-de"></span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Test offers</span>
+          <div class="chips">
+            <button class="chip on" id="chip-exclude-test">🧪 Exclude test <span class="chip-count" id="n-test-total"></span></button>
+          </div>
+          <div class="filter-note">By default excluded from the catalog</div>
+        </div>
+      </aside>
+
+      <div class="catalog-content">
+
+        <div class="sort-bar">
+          <span class="filter-label">Sort by</span>
+          <div class="sort-tabs" id="sort-tabs">
+            <button class="sort-tab on" data-sort="modified-desc">Last updated ↓</button>
+            <button class="sort-tab" data-sort="modified-asc">Last updated ↑</button>
+            <button class="sort-tab" data-sort="created-desc">Created ↓</button>
+            <button class="sort-tab" data-sort="created-asc">Created ↑</button>
+          </div>
+        </div>
+
+        <div class="cards" id="cards">
+          <div class="empty">
+            <img src="img/svg-icons/folder.svg" alt="" class="empty-icon">
+            <div class="empty-title">Loading...</div>
+          </div>
+        </div>
+
+      </div>
+
+      </div>
+      </div>
+
+      <div class="tab-panel hidden" id="tab-stats">
+        <div class="stats-body">
+          <div class="stats-body-left">
+            <div class="stats-header">
+              <button class="stats-nav-btn" id="stats-prev">← Previous month</button>
+              <div class="stats-nav-hint">Showing previous and current month</div>
+              <button class="stats-nav-btn" id="stats-next">Next month →</button>
+            </div>
+            <div class="stats-mode-bar" id="stats-mode-bar">
+              <button class="stats-mode-btn on" data-mode="all">All</button>
+              <button class="stats-mode-btn" data-mode="created">Created only</button>
+              <button class="stats-mode-btn" data-mode="updated">Updated only</button>
+            </div>
+            <div class="stats-summary-row">
+              <div class="stats-summary" id="stats-summary"></div>
+              <div class="stats-period-bar" id="stats-period-bar">
+                <button class="stats-period-btn" data-period="today">Today</button>
+                <button class="stats-period-btn" data-period="week">Last work week</button>
+                <button class="stats-period-btn" data-period="month">This month</button>
+                <button class="stats-period-btn" data-period="lastMonth">Last month</button>
+                <button class="stats-period-btn on" data-period="all">All time</button>
+              </div>
+            </div>
+            <div class="calendar-block">
+              <div class="calendar-month-title" id="stats-month-label-prev"></div>
+              <div class="chart" id="stats-chart-prev"></div>
+            </div>
+            <div class="calendar-block">
+              <div class="calendar-month-title" id="stats-month-label-curr"></div>
+              <div class="chart" id="stats-chart-curr"></div>
+            </div>
+            <div class="stats-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--work"></span>Active day</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--created"></span>Created</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--updated"></span>Updated</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--sameday"></span>Created &amp; updated</span>
+            </div>
+          </div>
+          <div class="day-detail hidden" id="stats-day-detail">
+            <div class="day-detail-title" id="stats-day-title"></div>
+            <div class="day-detail-columns">
+              <div class="day-detail-col">
+                <div class="day-detail-col-head day-detail-col-head--created" id="stats-col-created-head"></div>
+                <div class="day-detail-cards" id="stats-col-created"></div>
+              </div>
+              <div class="day-detail-col">
+                <div class="day-detail-col-head day-detail-col-head--updated" id="stats-col-updated-head"></div>
+                <div class="day-detail-cards" id="stats-col-updated"></div>
+              </div>
+              <div class="day-detail-col">
+                <div class="day-detail-col-head day-detail-col-head--sameday" id="stats-col-sameday-head"></div>
+                <div class="day-detail-cards" id="stats-col-sameday"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="footer">2026</footer>
+
+  <script src="js/api.js?v=2"></script>
+  <script src="editor/js/fields.js?v=2"></script>
+  <script src="editor/js/apply.js?v=12"></script>
+  <script src="js/catalog2.js?v=1"></script>
+  <script src="js/catalog2-stats.js?v=1"></script>
+</body>
+</html>

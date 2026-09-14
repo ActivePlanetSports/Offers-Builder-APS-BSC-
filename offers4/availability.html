@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доступный период · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/availability.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="Active Planet Sports" class="header-logo"></a>
+    <span class="header-title">Доступный период <span class="status-badge">В разработке / Обсуждаем</span></span>
+    <div class="header-actions"></div>
+  </header>
+
+  <main class="availability-main">
+
+    <section class="concept">
+      <div class="concept-title">Суть концепта</div>
+      <p>У каждого вида спорта есть своя сезонность. У кемпа — свой доступный период: разные климатические зоны диктуют разные особенности доступности спортивного туризма (где-то сезон круглый год, где-то только несколько месяцев).</p>
+      <p>В итоге у каждого вида спорта и каждой страны — своя уникальная модель доступности. Эти паттерны мы собираем постепенно, шаг за шагом, начиная с примеров ниже (пока только football размечен как пример структуры, остальные — заготовки).</p>
+    </section>
+
+    <nav class="sport-tabs" id="sport-tabs">
+      <button class="sport-tab on" data-sport="football">⚽ Football</button>
+      <button class="sport-tab" data-sport="swimming">🏊 Swimming</button>
+      <button class="sport-tab" data-sport="athletics">🏃 Athletics</button>
+      <button class="sport-tab" data-sport="ski">⛷ Ski</button>
+    </nav>
+
+    <div class="months-header" id="months-header"></div>
+
+    <section class="sport-panel" data-panel="football">
+
+      <div class="country-block">
+        <div class="country-name">Slovenia</div>
+
+        <div class="city-row">
+          <div class="city-info">
+            <div class="city-name">Zreče</div>
+            <div class="facility-name">Rogla Sports Centre + Hotel Planja</div>
+            <div class="facility-type">Sports facility + Hotel</div>
+          </div>
+          <div class="months-grid"></div>
+        </div>
+      </div>
+
+      <div class="country-block">
+        <div class="country-name">Cyprus</div>
+
+        <div class="city-row">
+          <div class="city-info">
+            <div class="city-name">Larnaca</div>
+            <div class="facility-name">Larnaca Football Academy Resort</div>
+            <div class="facility-type">Resort (All Inclusive)</div>
+          </div>
+          <div class="months-grid"></div>
+        </div>
+      </div>
+
+      <div class="country-block">
+        <div class="country-name">Turkey</div>
+
+        <div class="city-row">
+          <div class="city-info">
+            <div class="city-name">Kemer</div>
+            <div class="facility-name">Kemer Sports Facility</div>
+            <div class="facility-type">Sports facility with accommodation</div>
+          </div>
+          <div class="months-grid"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="sport-panel hidden" data-panel="swimming">
+      <div class="placeholder">Заготовка — паттерны по странам ещё не собраны.</div>
+    </section>
+
+    <section class="sport-panel hidden" data-panel="athletics">
+      <div class="placeholder">Заготовка — паттерны по странам ещё не собраны.</div>
+    </section>
+
+    <section class="sport-panel hidden" data-panel="ski">
+      <div class="placeholder">Заготовка — паттерны по странам ещё не собраны.</div>
+    </section>
+
+  </main>
+
+  <footer class="footer">2026 · <a href="versions.html" class="version-link">v1.9.11</a></footer>
+
+  <script src="js/availability.js"></script>
+</body>
+</html>

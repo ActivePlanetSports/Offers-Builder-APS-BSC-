@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор оффера · ActivePlanet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/editor-base.css?v=5">
+  <link rel="stylesheet" href="css/editor.css?v=5">
+  <link rel="stylesheet" href="css/editor-fields.css?v=6">
+  <link rel="stylesheet" href="css/editor-facility.css?v=2">
+</head>
+<body>
+
+  <header class="header">
+    <a href="../index.html" class="header-brand">
+      <img src="../img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet" class="header-logo">
+    </a>
+    <div class="header-offer">
+      <span class="header-offer-label">Name / PDF filename</span>
+      <div class="header-offer-input-wrap">
+        <span class="header-offer-prefix" id="offer-prefix">aps-</span>
+        <input class="header-offer-input" id="offer-title" type="text" placeholder="offer-name">
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Digital Product</span>
+      <div class="header-chips" id="chips-brand">
+        <button class="header-chip" data-brand="aps">Active Planet Sports</button>
+        <button class="header-chip" data-brand="bsc">Best Sport Camps</button>
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Manager</span>
+      <div class="header-chips" id="chips-manager">
+        <button class="header-chip" data-manager="oleg">Oleg</button>
+        <button class="header-chip" data-manager="diana">Diana</button>
+        <button class="header-chip" data-manager="violetta">Violetta</button>
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-meta-group">
+      <span class="header-meta-label">Language</span>
+      <div class="header-chips" id="chips-lang">
+        <button class="header-chip" data-lang="EN">EN</button>
+        <button class="header-chip" data-lang="DE">DE</button>
+        <button class="header-chip header-chip--add" id="btn-add-lang">+ Add</button>
+      </div>
+      <input class="meta-add-input hidden" id="input-lang" placeholder="FR, ES...">
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-dates">
+      <div class="header-date-item">
+        <span class="header-date-label">Created</span>
+        <span class="header-date-val" id="meta-created">—</span>
+      </div>
+      <div class="header-date-item">
+        <span class="header-date-label">Modified</span>
+        <span class="header-date-val" id="meta-modified">—</span>
+      </div>
+    </div>
+    <div class="header-actions-zone">
+      <a class="btn-header btn-header--ghost" href="../catalog.html">
+        <img src="../img/svg-icons/catalog.svg" alt="">
+        Каталог
+      </a>
+      <button class="btn-header btn-header--ghost" id="btn-pdf">
+        <img src="../img/svg-icons/pdf.svg" alt="">
+        PDF
+      </button>
+      <button class="btn-header" id="btn-save">
+        <img src="../img/svg-icons/create.svg" alt="">
+        Сохранить
+      </button>
+    </div>
+  </header>
+
+  <div class="save-error-banner hidden" id="save-error-banner">
+    <span class="save-error-text" id="save-error-text"></span>
+    <button class="save-error-close" id="save-error-close">✕</button>
+  </div>
+
+  <div class="draft-restore-banner hidden" id="draft-restore-banner">
+    <span class="draft-restore-text" id="draft-restore-text"></span>
+    <div class="draft-restore-actions">
+      <button class="draft-restore-btn" id="draft-restore-btn">Восстановить</button>
+      <button class="draft-discard-btn" id="draft-discard-btn">Удалить черновик</button>
+    </div>
+  </div>
+
+  <div class="editor-body">
+
+    <!-- Left panel: offer meta -->
+    <div class="right-panel">
+      <div class="right-scroll">
+
+        <div class="panel-section-label">Version</div>
+        <div class="meta-chips" id="chips-version">
+          <button class="meta-chip" data-version="full">Full13</button>
+          <button class="meta-chip" data-version="short">Short4</button>
+          <button class="meta-chip" data-version="short11">Short11</button>
+        </div>
+
+        <div class="panel-section-label">Sport</div>
+        <div class="meta-chips" id="chips-sport">
+          <button class="meta-chip" data-sport="football">⚽ Football Soccer</button>
+          <button class="meta-chip" data-sport="swimming">🏊 Swimming</button>
+          <button class="meta-chip" data-sport="athletics">🏃 Athletics</button>
+          <button class="meta-chip" data-sport="basketball">🏀 Basketball</button>
+          <button class="meta-chip" data-sport="tennis">🎾 Tennis</button>
+          <button class="meta-chip meta-chip--add" id="btn-add-sport">+ Add</button>
+        </div>
+        <input class="meta-add-input hidden" id="input-sport" placeholder="Sport name">
+
+        <div class="panel-section-label">Country</div>
+        <div id="chips-country">
+
+          <div class="continent-label" data-continent-label="europe">Europe</div>
+          <div class="meta-chips" data-continent="europe">
+            <button class="meta-chip" data-country="cyprus"><img class="flag-icon" src="../img/svg-icons/flags/flag-cy.svg" alt="">Cyprus</button>
+            <button class="meta-chip" data-country="denmark"><img class="flag-icon" src="../img/svg-icons/flags/flag-dk.svg" alt="">Denmark</button>
+            <button class="meta-chip" data-country="estonia"><img class="flag-icon" src="../img/svg-icons/flags/flag-ee.svg" alt="">Estonia</button>
+            <button class="meta-chip" data-country="finland"><img class="flag-icon" src="../img/svg-icons/flags/flag-fi.svg" alt="">Finland</button>
+            <button class="meta-chip" data-country="germany"><img class="flag-icon" src="../img/svg-icons/flags/flag-de.svg" alt="">Germany</button>
+            <button class="meta-chip" data-country="hungary"><img class="flag-icon" src="../img/svg-icons/flags/flag-hu.svg" alt="">Hungary</button>
+            <button class="meta-chip" data-country="ireland"><img class="flag-icon" src="../img/svg-icons/flags/flag-ie.svg" alt="">Ireland</button>
+            <button class="meta-chip" data-country="italy"><img class="flag-icon" src="../img/svg-icons/flags/flag-it.svg" alt="">Italy</button>
+            <button class="meta-chip" data-country="poland"><img class="flag-icon" src="../img/svg-icons/flags/flag-pl.svg" alt="">Poland</button>
+            <button class="meta-chip" data-country="portugal"><img class="flag-icon" src="../img/svg-icons/flags/flag-pt.svg" alt="">Portugal</button>
+            <button class="meta-chip" data-country="slovakia"><img class="flag-icon" src="../img/svg-icons/flags/flag-sk.svg" alt="">Slovakia</button>
+            <button class="meta-chip" data-country="slovenia"><img class="flag-icon" src="../img/svg-icons/flags/flag-si.svg" alt="">Slovenia</button>
+            <button class="meta-chip" data-country="spain"><img class="flag-icon" src="../img/svg-icons/flags/flag-es.svg" alt="">Spain</button>
+            <button class="meta-chip" data-country="ukraine"><img class="flag-icon" src="../img/svg-icons/flags/flag-ua.svg" alt="">Ukraine</button>
+            <button class="meta-chip" data-country="albania"><img class="flag-icon" src="../img/svg-icons/flags/flag-al.svg" alt="">Albania</button>
+            <button class="meta-chip" data-country="austria"><img class="flag-icon" src="../img/svg-icons/flags/flag-at.svg" alt="">Austria</button>
+            <button class="meta-chip" data-country="belgium"><img class="flag-icon" src="../img/svg-icons/flags/flag-be.svg" alt="">Belgium</button>
+            <button class="meta-chip" data-country="croatia"><img class="flag-icon" src="../img/svg-icons/flags/flag-hr.svg" alt="">Croatia</button>
+            <button class="meta-chip" data-country="france"><img class="flag-icon" src="../img/svg-icons/flags/flag-fr.svg" alt="">France</button>
+            <button class="meta-chip" data-country="greece"><img class="flag-icon" src="../img/svg-icons/flags/flag-gr.svg" alt="">Greece</button>
+            <button class="meta-chip" data-country="malta"><img class="flag-icon" src="../img/svg-icons/flags/flag-mt.svg" alt="">Malta</button>
+            <button class="meta-chip" data-country="montenegro"><img class="flag-icon" src="../img/svg-icons/flags/flag-me.svg" alt="">Montenegro</button>
+            <button class="meta-chip" data-country="netherlands"><img class="flag-icon" src="../img/svg-icons/flags/flag-nl.svg" alt="">Netherlands</button>
+            <button class="meta-chip" data-country="romania"><img class="flag-icon" src="../img/svg-icons/flags/flag-ro.svg" alt="">Romania</button>
+            <button class="meta-chip" data-country="sanmarino"><img class="flag-icon" src="../img/svg-icons/flags/flag-sm.svg" alt="">San Marino</button>
+            <button class="meta-chip" data-country="serbia"><img class="flag-icon" src="../img/svg-icons/flags/flag-rs.svg" alt="">Serbia</button>
+            <button class="meta-chip" data-country="switzerland"><img class="flag-icon" src="../img/svg-icons/flags/flag-ch.svg" alt="">Switzerland</button>
+            <button class="meta-chip" data-country="czechrepublic"><img class="flag-icon" src="../img/svg-icons/flags/flag-cz.svg" alt="">Czech Republic</button>
+            <button class="meta-chip" data-country="bulgaria"><img class="flag-icon" src="../img/svg-icons/flags/flag-bg.svg" alt="">Bulgaria</button>
+            <button class="meta-chip" data-country="majorca"><img class="flag-icon" src="../img/svg-icons/flags/flag-majorca.svg" alt="">Majorca</button>
+            <button class="meta-chip" data-country="tenerife"><img class="flag-icon" src="../img/svg-icons/flags/flag-tenerife.svg" alt="">Tenerife</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="europe">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="europe" placeholder="Country name">
+
+          <div class="continent-label" data-continent-label="asia">Asia</div>
+          <div class="meta-chips" data-continent="asia">
+            <button class="meta-chip" data-country="turkey"><img class="flag-icon" src="../img/svg-icons/flags/flag-tr.svg" alt="">Turkey</button>
+            <button class="meta-chip" data-country="singapore"><img class="flag-icon" src="../img/svg-icons/flags/flag-sg.svg" alt="">Singapore</button>
+            <button class="meta-chip" data-country="thailand"><img class="flag-icon" src="../img/svg-icons/flags/flag-th.svg" alt="">Thailand</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="asia">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="asia" placeholder="Country name">
+
+          <div class="continent-label" data-continent-label="middleeast">Middle East</div>
+          <div class="meta-chips" data-continent="middleeast">
+            <button class="meta-chip" data-country="qatar"><img class="flag-icon" src="../img/svg-icons/flags/flag-qa.svg" alt="">Qatar</button>
+            <button class="meta-chip" data-country="uae"><img class="flag-icon" src="../img/svg-icons/flags/flag-ae.svg" alt="">UAE</button>
+            <button class="meta-chip" data-country="armenia"><img class="flag-icon" src="../img/svg-icons/flags/flag-am.svg" alt="">Armenia</button>
+            <button class="meta-chip" data-country="azerbaijan"><img class="flag-icon" src="../img/svg-icons/flags/flag-az.svg" alt="">Azerbaijan</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="middleeast">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="middleeast" placeholder="Country name">
+
+          <div class="continent-label" data-continent-label="africa">Africa</div>
+          <div class="meta-chips" data-continent="africa">
+            <button class="meta-chip" data-country="egypt"><img class="flag-icon" src="../img/svg-icons/flags/flag-eg.svg" alt="">Egypt</button>
+            <button class="meta-chip" data-country="ethiopia"><img class="flag-icon" src="../img/svg-icons/flags/flag-et.svg" alt="">Ethiopia</button>
+            <button class="meta-chip" data-country="mauritius"><img class="flag-icon" src="../img/svg-icons/flags/flag-mu.svg" alt="">Mauritius</button>
+            <button class="meta-chip" data-country="southafrica"><img class="flag-icon" src="../img/svg-icons/flags/flag-za.svg" alt="">South Africa</button>
+            <button class="meta-chip" data-country="morocco"><img class="flag-icon" src="../img/svg-icons/flags/flag-ma.svg" alt="">Morocco</button>
+            <button class="meta-chip" data-country="tunisia"><img class="flag-icon" src="../img/svg-icons/flags/flag-tn.svg" alt="">Tunisia</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="africa">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="africa" placeholder="Country name">
+
+          <div class="continent-label" data-continent-label="americas">Americas</div>
+          <div class="meta-chips" data-continent="americas">
+            <button class="meta-chip" data-country="usa"><img class="flag-icon" src="../img/svg-icons/flags/flag-us.svg" alt="">USA</button>
+            <button class="meta-chip meta-chip--add" data-add-continent="americas">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="americas" placeholder="Country name">
+
+          <div class="continent-label" data-continent-label="oceania">Oceania</div>
+          <div class="meta-chips" data-continent="oceania">
+            <button class="meta-chip meta-chip--add" data-add-continent="oceania">+ Add</button>
+          </div>
+          <input class="meta-add-input hidden" data-continent-input="oceania" placeholder="Country name">
+
+        </div>
+
+        <div class="panel-section-label">Base name (camp name)</div>
+        <input class="meta-text-input" id="input-base" placeholder="e.g. Rogla Sports Centre">
+
+        <div class="panel-section-label">City</div>
+        <input class="meta-text-input" id="input-city" placeholder="e.g. Zreče">
+
+        <div class="panel-section-label" id="label-type">Type</div>
+        <div class="meta-chips" id="chips-type">
+          <button class="meta-chip" data-type="resort">Resort</button>
+          <button class="meta-chip" data-type="hotel">Hotel</button>
+          <button class="meta-chip" data-type="facility">Sports Facility</button>
+        </div>
+
+        <div class="panel-section-label hidden" id="label-resort-name">Resort name</div>
+        <input class="meta-text-input hidden" id="input-resort-name" placeholder="e.g. Rogla Resort">
+
+        <div class="panel-section-label hidden" id="label-hotel-name">Hotel name</div>
+        <input class="meta-text-input hidden" id="input-hotel-name" placeholder="e.g. Hotel Planja">
+
+        <div class="panel-section-label hidden" id="label-facility-name">Sports facility name</div>
+        <input class="meta-text-input hidden" id="input-facility-name" placeholder="e.g. Rogla Athletic Centre">
+
+        <div class="panel-section-label">Camp link</div>
+        <div class="meta-link-wrap">
+          <input class="meta-text-input meta-link-input" id="input-camp-link" placeholder="https://...">
+          <a class="meta-link-icon hidden" id="camp-link-icon" target="_blank" rel="noopener" title="Открыть ссылку">↗</a>
+        </div>
+
+        <div class="panel-section-label">Old format link (Google Slides)</div>
+        <div class="meta-link-wrap">
+          <input class="meta-text-input meta-link-input" id="input-legacy-link" placeholder="https://docs.google.com/presentation/...">
+          <a class="meta-link-icon hidden" id="legacy-link-icon" target="_blank" rel="noopener" title="Открыть ссылку">↗</a>
+        </div>
+
+        <div class="panel-section-label">Шаблон объекта (стр. 4-5)</div>
+        <div class="template-box" id="template-box-facility">
+          <div class="template-status" id="status-facility-template">Шаблон не подключён</div>
+          <div class="template-actions">
+            <button class="btn-template" id="btn-facility-find">Найти шаблон</button>
+            <button class="btn-template" id="btn-facility-load" disabled>Загрузить</button>
+            <button class="btn-template btn-template--save" id="btn-facility-save">Сохранить как новую версию</button>
+          </div>
+        </div>
+
+        <div class="panel-section-label">Шаблон отеля (стр. 6-7-8)</div>
+        <div class="template-box" id="template-box-accom">
+          <div class="template-status" id="status-accom-template">Шаблон не подключён</div>
+          <div class="template-actions">
+            <button class="btn-template" id="btn-accom-find">Найти шаблон</button>
+            <button class="btn-template" id="btn-accom-load" disabled>Загрузить</button>
+            <button class="btn-template btn-template--save" id="btn-accom-save">Сохранить как новую версию</button>
+          </div>
+        </div>
+
+        <div class="panel-section-label">Seasons</div>
+        <div id="chips-seasons" class="meta-chips">
+          <button class="meta-chip season-chip" data-season="spring">🌱 Spring</button>
+          <button class="meta-chip season-chip" data-season="summer">☀️ Summer</button>
+          <button class="meta-chip season-chip" data-season="autumn">🍂 Autumn</button>
+          <button class="meta-chip season-chip" data-season="winter">❄️ Winter</button>
+        </div>
+
+        <div class="panel-section-label panel-section-label--mt">Offer status</div>
+        <div class="meta-chips" id="chips-test">
+          <button class="meta-chip meta-chip--test" id="btn-test-offer">🧪 Test offer</button>
+        </div>
+        <div class="meta-hint" id="test-offer-hint">
+          <div class="meta-hint-en">
+            Flagging an offer as a test excludes it from Catalog statistics,
+            so feel free to experiment or try new ideas without affecting your numbers.
+          </div>
+          <div class="meta-hint-ru">
+            Пометка оффера как тестового исключает его из статистики Каталога —
+            можно спокойно экспериментировать и пробовать новое, не влияя на общие цифры.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slide-col">
+      <button class="btn-zoom" id="btn-zoom" title="Toggle zoom">⤢ 100%</button>
+      <div class="slide-wrap" id="slide-wrap">
+        <div class="slide-scale" id="slide-scale">
+          <iframe id="slide-frame" scrolling="no" title="Слайд"></iframe>
+        </div>
+      </div>
+      <nav id="page-nav" class="page-nav-bar"></nav>
+    </div>
+
+    <!-- Right panel: fields -->
+    <div class="left-panel">
+      <div class="fields-panel" id="fields-panel">
+        <div class="no-fields">Загрузка...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/api.js?v=2"></script>
+  <script src="js/fields.js?v=6"></script>
+  <script src="js/apply.js?v=12"></script>
+  <script src="js/editor-panel.js?v=5"></script>
+  <script src="js/editor-version.js?v=1"></script>
+  <script src="js/editor-facility.js?v=2"></script>
+  <script src="js/editor-media-path.js?v=1"></script>
+  <script src="js/editor-templates.js?v=2"></script>
+  <script src="js/editor-fields.js?v=6"></script>
+  <script src="js/editor.js?v=12"></script>
+  <script src="js/editor-draft.js?v=1"></script>
+</body>
+</html>
