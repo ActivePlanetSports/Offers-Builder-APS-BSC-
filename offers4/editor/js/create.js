@@ -97,7 +97,7 @@ async function createOffer() {
   const lang    = document.getElementById('m-lang').value;
   const brand   = document.getElementById('m-brand').value;
   const version = document.getElementById('m-version').value;
-  const name    = document.getElementById('m-name').value.trim() || autoNameValue();
+  let   name    = document.getElementById('m-name').value.trim() || autoNameValue();
 
   const now = new Date().toLocaleString('ru-RU', {
     day: '2-digit', month: '2-digit', year: 'numeric',
@@ -109,9 +109,14 @@ async function createOffer() {
   errEl.textContent = '';
 
   try {
+    // Защита: если оффер с таким ID уже есть — не перезаписываем, а добавляем номер
+    const existing = new Set((await apiList()).map(o => o.id));
+    var id = name;
+    for (var n = 2; existing.has(id); n++) id = name + '-' + n;
+    name = id;
     const result = await apiSave({
       id: name, name, sport, country, manager, lang, brand, version,
-      created: now, modified: now,
+      created: now, modified: now, createOnly: true,
     });
     if (!result.ok) throw new Error('Save failed');
   } catch (e) {
