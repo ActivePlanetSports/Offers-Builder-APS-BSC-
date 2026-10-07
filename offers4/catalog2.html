@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/catalog2.css">
   <link rel="stylesheet" href="css/catalog2-panel.css">
   <link rel="stylesheet" href="css/catalog2-stats.css">
+  <link rel="stylesheet" href="css/catalog2-summary.css?v=4">
 </head>
 <body>
 
@@ -44,6 +45,37 @@
       </div>
 
       <div class="tab-panel" id="tab-catalog">
+
+      <section class="catalog-summary" id="catalog-summary">
+        <div class="summary-cell">
+          <div class="summary-value" id="summary-total-value">–</div>
+          <div class="summary-label">Total offers</div>
+          <div class="summary-caption" id="summary-total-caption"></div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-value" id="summary-manager-value">–</div>
+          <div class="summary-label">Offers × managers</div>
+          <div class="summary-caption" id="summary-manager-caption"></div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-value" id="summary-both-value">–</div>
+          <div class="summary-label">Offers × managers × brands</div>
+          <div class="summary-caption" id="summary-both-caption"></div>
+        </div>
+        <a class="summary-cell summary-cell--link" href="templates-facility.html">
+          <div class="summary-value" id="summary-facility-value">–</div>
+          <div class="summary-label">Sports facility templates</div>
+          <div class="summary-caption">Pages 4-5 · open section →</div>
+        </a>
+        <a class="summary-cell summary-cell--link" href="templates-hotel.html">
+          <div class="summary-value" id="summary-accom-value">–</div>
+          <div class="summary-label">Accommodation templates</div>
+          <div class="summary-caption">Pages 6-7-8 · open section →</div>
+        </a>
+      </section>
+
+      <hr class="catalog-divider">
+
       <div class="catalog-columns">
 
       <aside class="filters-sidebar">
@@ -110,6 +142,7 @@
           <span class="filter-label">Test offers</span>
           <div class="chips">
             <button class="chip on" id="chip-exclude-test">🧪 Exclude test <span class="chip-count" id="n-test-total"></span></button>
+            <button class="chip" id="chip-only-test">🧪 Only test <span class="chip-count" id="n-test-only"></span></button>
           </div>
           <div class="filter-note">By default excluded from the catalog</div>
         </div>
@@ -208,7 +241,9 @@
   <script src="js/api.js?v=3"></script>
   <script src="editor/js/fields.js?v=10"></script>
   <script src="editor/js/apply.js?v=14"></script>
-  <script src="js/catalog2.js?v=3"></script>
+  <script src="js/templates-groups.js"></script>
+  <script src="js/catalog2-summary.js?v=4"></script>
+  <script src="js/catalog2.js?v=5"></script>
   <script src="js/catalog2-stats.js?v=1"></script>
   <script src="js/zip-writer.js?v=1"></script>
   <script src="js/offer-backup-json.js?v=1"></script>

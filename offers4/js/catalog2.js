@@ -50,7 +50,7 @@ function enc(s) { return encodeURIComponent(s || ''); }
 function updateCounts() {
   const countEl = (id) => document.getElementById(id);
   // "All" и категорийные счётчики считаются без тестовых офферов, если фильтр включён
-  const base  = filters.excludeTest ? offers.filter(o => !o.isTest) : offers;
+  const base  = catalogBase();
   const count = (fn) => base.filter(fn).length;
 
   const set = (el, n) => { if (el) el.textContent = n ? '(' + n + ')' : ''; };
@@ -84,6 +84,7 @@ function updateCounts() {
 
   // Счётчик тестовых считается от полного списка, независимо от фильтра
   set(countEl('n-test-total'), offers.filter(o => !!o.isTest).length);
+  set(countEl('n-test-only'), offers.filter(o => !!o.isTest).length);
 }
 
 function flagImg(country) {
@@ -94,7 +95,7 @@ function flagImg(country) {
 
 let offers  = [];
 let sortMode = 'modified-desc';
-const filters = { brand: '', sport: '', season: '', country: '', city: '', base: '', manager: '', lang: '', excludeTest: true };
+const filters = { brand: '', sport: '', season: '', country: '', city: '', base: '', manager: '', lang: '', excludeTest: true, onlyTest: false };
 
 // ── Парсинг даты формата ru-RU 'dd.mm.yyyy, hh:mm' в timestamp (для сортировки) ──
 
@@ -159,6 +160,13 @@ function offerSeasons(o) {
   try { return Array.isArray(o.seasons) ? o.seasons : JSON.parse(o.seasons || '[]'); } catch (e) { return []; }
 }
 
+// Офферы для счётчиков: без тестовых, только тестовые или все (по кнопкам Exclude test / Only test)
+function catalogBase() {
+  if (filters.excludeTest) return offers.filter(o => !o.isTest);
+  if (filters.onlyTest)    return offers.filter(o => o.isTest);
+  return offers;
+}
+
 function matchesFilters(o) {
   return (!filters.brand   || o.brand   === filters.brand)
       && (!filters.sport   || o.sport   === filters.sport)
@@ -168,7 +176,8 @@ function matchesFilters(o) {
       && (!filters.base    || offerBase(o) === filters.base)
       && (!filters.manager || o.manager === filters.manager)
       && (!filters.lang    || o.lang    === filters.lang)
-      && (!filters.excludeTest || !o.isTest);
+      && (!filters.excludeTest || !o.isTest)
+      && (!filters.onlyTest || o.isTest);
 }
 
 // ── Извлечь название базы из оффера ──
@@ -184,7 +193,7 @@ function offerBase(o) {
 
 function buildCountryFilter() {
   // Счётчики без тестовых офферов, если фильтр включён
-  const base      = filters.excludeTest ? offers.filter(o => !o.isTest) : offers;
+  const base      = catalogBase();
   const countries = [...new Set(base.map(o => o.country).filter(Boolean))].sort();
   const wrap = document.getElementById('chips-country');
   wrap.innerHTML = '';
@@ -275,6 +284,7 @@ function makeChip(filterKey, value, html) {
 // ── Рендер карточек ──
 
 function render() {
+  if (typeof updateCatalogSummary === 'function') updateCatalogSummary();
   const visible   = sortOffers(offers.filter(matchesFilters));
   const container = document.getElementById('cards');
   const counter   = document.getElementById('count-total');
@@ -443,13 +453,30 @@ document.querySelectorAll('.sort-tab').forEach(btn => {
 // ── Фильтр "Исключить тестовые" ──
 
 const chipExcludeTest = document.getElementById('chip-exclude-test');
+const chipOnlyTest    = document.getElementById('chip-only-test');
+
+function refreshTestFilter() {
+  if (chipExcludeTest) chipExcludeTest.classList.toggle('on', filters.excludeTest);
+  if (chipOnlyTest)    chipOnlyTest.classList.toggle('on', filters.onlyTest);
+  updateCounts();
+  buildCountryFilter();
+  render();
+}
+
+// Exclude test и Only test исключают друг друга; обе выключены — показаны все офферы
 if (chipExcludeTest) {
   chipExcludeTest.addEventListener('click', () => {
     filters.excludeTest = !filters.excludeTest;
-    chipExcludeTest.classList.toggle('on', filters.excludeTest);
-    updateCounts();
-    buildCountryFilter();
-    render();
+    if (filters.excludeTest) filters.onlyTest = false;
+    refreshTestFilter();
+  });
+}
+
+if (chipOnlyTest) {
+  chipOnlyTest.addEventListener('click', () => {
+    filters.onlyTest = !filters.onlyTest;
+    if (filters.onlyTest) filters.excludeTest = false;
+    refreshTestFilter();
   });
 }
 
