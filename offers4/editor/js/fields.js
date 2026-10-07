@@ -15,7 +15,7 @@ function versionPageIds(version) {
 }
 
 const PAGES = [
-  { id: 1,  label: 'Cover',        count: 4, file: p => '01-' + p.sport + '.html' },
+  { id: 1,  label: 'Cover',        count: 5, file: p => '01-' + p.sport + '.html' },
   { id: 2,  label: 'Prices',       count: 4, file: () => '02.html' },
   { id: 3,  label: 'Services',     count: 1, file: () => '03.html' },
   { id: 4,  label: 'Facility',     count: 1, file: () => '04.html' },
@@ -23,11 +23,11 @@ const PAGES = [
   { id: 6,  label: 'Hotel',        count: 1, file: () => '06.html' },
   { id: 7,  label: 'Hotel Photos', count: 1, file: () => '07.html' },
   { id: 8,  label: 'Wellness',     count: 1, file: () => '08.html' },
-  { id: 9,  label: 'Manager',      count: 3, file: p => '09' + p.manager + '.html' },
+  { id: 9,  label: 'Manager',      count: 4, file: p => '09' + p.manager + '.html' },
   { id: 10, label: 'Sport Info',   count: 3, file: p => '10-' + p.sport + '.html' },
   { id: 11, label: 'Sport 2',      count: 3, file: p => '11-' + p.sport + '.html' },
   { id: 12, label: 'About Us',     count: 1, file: () => '12.html', readOnly: true },
-  { id: 13, label: 'Contact',      count: 3, file: p => '13' + p.manager + '.html' },
+  { id: 13, label: 'Contact',      count: 4, file: p => '13' + p.manager + '.html' },
 ];
 
 // Field types: 'text' | 'textarea' | 'photo' | 'section'

@@ -46,7 +46,7 @@ const BRAND_LABELS   = { activeplanetsports: 'ActivePlanet Sports', bestcampspor
 
 // Количество шаблонов на каждую страницу (APS)
 const SLIDE_COUNTS = {
-  '01': 4, // football, swimming, athletics, basketball
+  '01': 5, // football, swimming, athletics, basketball
   '02': 4, // standard, 4prices, 5prices, triple
   '03': 1,
   '04': 1,
@@ -62,7 +62,7 @@ const SLIDE_COUNTS = {
 };
 
 const BSC_SLIDE_COUNTS = {
-  '01': 4, // football готов, остальные заглушки
+  '01': 5, // football готов, остальные заглушки
   '02': 4,
   '03': 1,
   '04': 1,
