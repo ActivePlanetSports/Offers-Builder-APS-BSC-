@@ -380,12 +380,15 @@ function render() {
           day: '2-digit', month: '2-digit', year: 'numeric',
           hour: '2-digit', minute: '2-digit',
         });
-        const newId = o.id + '-copy';
+        // Свободный ID: -copy, -copy-2, -copy-3 (не затираем прошлые копии)
+        let newId = o.id + '-copy';
+        for (let n = 2; await apiGet(newId); n++) newId = o.id + '-copy-' + n;
         const newOffer = Object.assign({}, original, {
           id:       newId,
           name:     (original.name || o.id) + ' copy',
           created:  now,
           modified: now,
+          createOnly: true,
         });
         await apiSave(newOffer);
         await loadOffers();
