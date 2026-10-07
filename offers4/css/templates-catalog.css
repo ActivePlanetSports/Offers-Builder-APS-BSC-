@@ -1,0 +1,80 @@
+/* templates-catalog.css — каталог шаблонов: дополнения к images.css */
+
+.tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 20px;
+}
+
+.tpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.tpl-card.hidden { display: none; }
+
+.tpl-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.tpl-thumb {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.tpl-thumb-scale { transform-origin: top left; }
+.tpl-thumb-scale iframe { border: none; display: block; pointer-events: none; }
+
+.tpl-thumb-num {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tpl-info { display: flex; flex-direction: column; gap: 3px; }
+.tpl-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.tpl-sub { font-size: 12px; color: var(--muted); }
+.tpl-version { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+.tpl-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tpl-offers-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tpl-offer-link { font-size: 12px; color: var(--text); text-decoration: none; }
+.tpl-offer-link:hover { text-decoration: underline; }
+.empty-desc { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 320px; text-align: center; }
+
+.tpl-search {
+  width: 100%;
+  padding: 9px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  outline: none;
+}
+
+.tpl-search:focus { border-color: var(--text); }
+.tpl-none { padding: 40px 0; font-size: 13px; color: var(--muted); text-align: center; }

@@ -62,3 +62,5 @@
 .btn-template:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn-template--save { border-style: solid; }
+
+.template-select { width: 100%; margin: 0; font-size: 11px; }

@@ -47,33 +47,18 @@ async function apiUpload(filename, file) {
   return res.json();
 }
 
-// ── Шаблоны отель/объект (переиспользуемый контент по секциям страниц) ──
+// ── Страницы оффера (для копирования страниц 4-5 и 6-7-8 из другого оффера) ──
 
-async function apiTemplatesList(section, type, country, city) {
-  const qs = '?section=' + encodeURIComponent(section)
-    + '&type=' + encodeURIComponent(type || '')
-    + '&country=' + encodeURIComponent(country || '')
-    + '&city=' + encodeURIComponent(city || '');
-  const res = await fetch(API + '/api/templates-list' + qs);
-  return res.json();
+// Данные страниц из записи списка (data бывает завёрнут ещё раз в data)
+function offerPagesData(o) {
+  const d = safeParseJSON(o.data);
+  if (d['1']) return d;
+  if (d.data) return safeParseJSON(d.data);
+  return d;
 }
 
-async function apiTemplatesGet(section, type, country, city, facility, version) {
-  const qs = '?section=' + encodeURIComponent(section)
-    + '&type=' + encodeURIComponent(type || '')
-    + '&country=' + encodeURIComponent(country || '')
-    + '&city=' + encodeURIComponent(city || '')
-    + '&facility=' + encodeURIComponent(facility || '')
-    + (version ? '&version=' + encodeURIComponent(version) : '');
-  const res = await fetch(API + '/api/templates-get' + qs);
-  return res.json();
-}
-
-async function apiTemplatesSave(payload) {
-  const res = await fetch(API + '/api/templates-save', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  return res.json();
+// Есть ли у оффера заполненные страницы из списка
+function offerHasPages(o, pages) {
+  const d = offerPagesData(o);
+  return pages.some(p => d[p] && Object.keys(d[p]).length > 0);
 }

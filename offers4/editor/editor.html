@@ -235,24 +235,30 @@
           <a class="meta-link-icon hidden" id="legacy-link-icon" target="_blank" rel="noopener" title="Открыть ссылку">↗</a>
         </div>
 
-        <div class="panel-section-label">Шаблон объекта (стр. 4-5)</div>
+        <div class="panel-section-label">Шаблон спортивного сооружения<br>/ Sports Facility Template (стр. 4-5)</div>
         <div class="template-box" id="template-box-facility">
-          <div class="template-status" id="status-facility-template">Шаблон не подключён</div>
+          <div class="template-status" id="status-facility-template">Взять страницы из другого оффера</div>
           <div class="template-actions">
-            <button class="btn-template" id="btn-facility-find">Найти шаблон</button>
-            <button class="btn-template" id="btn-facility-load" disabled>Загрузить</button>
-            <button class="btn-template btn-template--save" id="btn-facility-save">Сохранить как новую версию</button>
+            <select class="meta-text-input template-select" id="select-facility-template"></select>
+            <button class="btn-template btn-template--save" id="btn-facility-apply" disabled>Применить</button>
           </div>
         </div>
+        <div class="meta-link-wrap">
+          <input class="meta-text-input meta-link-input" id="input-facility-templates-link" readonly>
+          <a class="meta-link-icon" id="facility-templates-icon" target="_blank" rel="noopener" title="Открыть каталог шаблонов спортивных сооружений">↗</a>
+        </div>
 
-        <div class="panel-section-label">Шаблон отеля (стр. 6-7-8)</div>
+        <div class="panel-section-label">Шаблон отеля<br>/ Hotel Template (стр. 6-7-8)</div>
         <div class="template-box" id="template-box-accom">
-          <div class="template-status" id="status-accom-template">Шаблон не подключён</div>
+          <div class="template-status" id="status-accom-template">Взять страницы из другого оффера</div>
           <div class="template-actions">
-            <button class="btn-template" id="btn-accom-find">Найти шаблон</button>
-            <button class="btn-template" id="btn-accom-load" disabled>Загрузить</button>
-            <button class="btn-template btn-template--save" id="btn-accom-save">Сохранить как новую версию</button>
+            <select class="meta-text-input template-select" id="select-accom-template"></select>
+            <button class="btn-template btn-template--save" id="btn-accom-apply" disabled>Применить</button>
           </div>
+        </div>
+        <div class="meta-link-wrap">
+          <input class="meta-text-input meta-link-input" id="input-accom-templates-link" readonly>
+          <a class="meta-link-icon" id="accom-templates-icon" target="_blank" rel="noopener" title="Открыть каталог шаблонов отелей">↗</a>
         </div>
 
         <div class="panel-section-label">Seasons</div>
@@ -300,14 +306,14 @@
 
   </div>
 
-  <script src="../js/api.js?v=2"></script>
+  <script src="../js/api.js?v=3"></script>
   <script src="js/fields.js?v=9"></script>
   <script src="js/apply.js?v=14"></script>
   <script src="js/editor-panel.js?v=5"></script>
   <script src="js/editor-version.js?v=1"></script>
   <script src="js/editor-facility.js?v=2"></script>
-  <script src="js/editor-media-path.js?v=1"></script>
-  <script src="js/editor-templates.js?v=2"></script>
+  <script src="js/editor-media-path.js?v=4"></script>
+  <script src="js/editor-templates.js?v=7"></script>
   <script src="js/editor-fields.js?v=6"></script>
   <script src="js/editor.js?v=13"></script>
   <script src="js/editor-draft.js?v=1"></script>

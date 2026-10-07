@@ -1,136 +1,94 @@
-// editor-templates.js — переиспользуемые шаблоны отеля (стр. 6,7,8) и спортобъекта (стр. 4,5)
+// editor-templates.js — копирование страниц из другого оффера: спортсооружение (стр. 4-5) и отель (стр. 6-7-8)
+// Выбираешь оффер из списка, жмёшь «Применить» — его страницы копируются в текущий оффер
 
 var ACCOM_PAGES    = [6, 7, 8];
 var FACILITY_PAGES = [4, 5];
 
-var accomFound    = null; // { facility, version, created } — последний найденный шаблон отеля
-var facilityFound = null; // то же для спортобъекта
+// ── Общая логика выбора и копирования страниц ──
 
-function templateFacilityKey() {
-  return {
-    type:     (typeof mediaTypeFolder === 'function')   ? mediaTypeFolder()   : null,
-    country:  meta.country,
-    city:     meta.city,
-    facility: (typeof mediaFacilityName === 'function') ? mediaFacilityName() : null,
-  };
+function buildCopyBox(cfg) {
+  var selectEl = document.getElementById(cfg.selectId);
+  var applyBtn = document.getElementById(cfg.applyId);
+  if (!selectEl || !applyBtn) return;
+
+  selectEl.addEventListener('change', function() { applyBtn.disabled = !selectEl.value; });
+  applyBtn.addEventListener('click', function() { applyFromOffer(cfg); });
+  refreshOfferList(cfg);
 }
 
-// ── Общая логика поиска/загрузки/сохранения шаблона секции ──
-
-function buildTemplateBox(cfg) {
-  var findBtn = document.getElementById(cfg.findId);
-  var loadBtn = document.getElementById(cfg.loadId);
-  var saveBtn = document.getElementById(cfg.saveId);
-  if (!findBtn || !loadBtn || !saveBtn) return;
-
-  findBtn.addEventListener('click', function() { findTemplate(cfg); });
-  loadBtn.addEventListener('click', function() { loadTemplate(cfg); });
-  saveBtn.addEventListener('click', function() { saveTemplate(cfg); });
-
-  renderTemplateStatus(cfg);
+// Название объекта оффера: сооружение или отель (курорт) — то, что заполнено в панели
+function objectNameOf(o, cfg) {
+  var name = cfg.section === 'sportfacility' ? o.facilityName : (o.hotelName || o.resortName);
+  return (name || '').trim();
 }
 
-function renderTemplateStatus(cfg) {
-  var status  = document.getElementById(cfg.statusId);
-  var loadBtn = document.getElementById(cfg.loadId);
-  if (!status) return;
-
-  if (meta[cfg.idKey]) {
-    status.textContent = 'Подключён шаблон v' + meta[cfg.versionKey];
-  } else {
-    status.textContent = 'Шаблон не подключён';
-  }
-  if (loadBtn) loadBtn.disabled = !cfg.found();
-}
-
-async function findTemplate(cfg) {
-  var status  = document.getElementById(cfg.statusId);
-  var loadBtn = document.getElementById(cfg.loadId);
-  var key     = templateFacilityKey();
-  cfg.setFound(null);
-  if (loadBtn) loadBtn.disabled = true;
-
-  if (!key.type || !key.country || !key.city || !key.facility) {
-    status.textContent = 'Заполни Type / Country / City / название объекта, чтобы искать шаблон';
-    return;
-  }
-
-  status.textContent = 'Ищу...';
+// Офферы, у которых заполнены нужные страницы (кроме текущего)
+async function refreshOfferList(cfg) {
+  var selectEl = document.getElementById(cfg.selectId);
+  var applyBtn = document.getElementById(cfg.applyId);
+  var status   = document.getElementById(cfg.statusId);
   try {
-    var res   = await apiTemplatesList(cfg.section, key.type, key.country, key.city);
-    var match = (res.templates || []).find(function(t) { return t.facility === key.facility; });
-    if (match) {
-      cfg.setFound(match);
-      status.textContent = 'Найден шаблон «' + key.facility + '» v' + match.version;
-      if (loadBtn) loadBtn.disabled = false;
-    } else {
-      status.textContent = 'Шаблона для этого объекта пока нет — можно сохранить новый';
-    }
+    var all = await apiList();
+    cfg.offers = all.filter(function(o) { return o.id !== OFFER_ID && offerHasPages(o, cfg.pages); });
   } catch (e) {
-    status.textContent = 'Ошибка поиска: ' + e.message;
+    cfg.offers = [];
+    if (status) status.textContent = 'Ошибка списка офферов: ' + e.message;
   }
+
+  var labels = cfg.offers.map(function(o) {
+    var obj = objectNameOf(o, cfg);
+    return { id: o.id, text: (obj ? obj + ' · ' : '') + (o.name || o.id) };
+  }).sort(function(a, b) { return a.text.localeCompare(b.text); });
+
+  selectEl.innerHTML = '';
+  var first = document.createElement('option');
+  first.value       = '';
+  first.textContent = labels.length ? 'Выбрать оффер...' : 'Нет офферов с заполненными страницами';
+  selectEl.appendChild(first);
+  labels.forEach(function(l) {
+    var opt = document.createElement('option');
+    opt.value       = l.id;
+    opt.textContent = l.text;
+    selectEl.appendChild(opt);
+  });
+  applyBtn.disabled = true;
 }
 
-async function loadTemplate(cfg) {
-  var status = document.getElementById(cfg.statusId);
-  var key    = templateFacilityKey();
-  var found  = cfg.found();
-  if (!found) return;
+// Копия страниц выбранного оффера в текущий; сам источник не меняется
+function applyFromOffer(cfg) {
+  var selectEl = document.getElementById(cfg.selectId);
+  var applyBtn = document.getElementById(cfg.applyId);
+  var status   = document.getElementById(cfg.statusId);
+  var source   = (cfg.offers || []).find(function(o) { return o.id === selectEl.value; });
+  if (!source) return;
 
-  status.textContent = 'Загружаю...';
-  try {
-    var row = await apiTemplatesGet(cfg.section, key.type, key.country, key.city, key.facility, found.version);
-    if (!row) { status.textContent = 'Шаблон не найден'; return; }
-    var data = safeParseJSON(row.data);
-    cfg.pages.forEach(function(p) { fieldData[p] = data[p] || {}; });
+  var sourceName = source.name || source.id;
+  var ok = window.confirm('Внимание! Это действие перепишет ' + cfg.pagesLabel + ' в этом оффере'
+    + ' данными из «' + sourceName + '». Вы уверены?');
+  if (!ok) return;
 
-    meta[cfg.idKey]      = row.id;
-    meta[cfg.versionKey] = row.version;
+  var data = offerPagesData(source);
+  cfg.pages.forEach(function(p) { fieldData[p] = JSON.parse(JSON.stringify(data[p] || {})); });
 
-    if (cfg.pages.indexOf(currentPage) !== -1) {
-      buildFields(currentPage);
-      applyToIframe(document.getElementById('slide-frame'), currentPage, fieldData[currentPage] || {}, meta, FIELDS[currentPage]);
-    }
-
-    renderTemplateStatus(cfg);
-    scheduleSave();
-  } catch (e) {
-    status.textContent = 'Ошибка загрузки: ' + e.message;
+  if (cfg.pages.indexOf(currentPage) !== -1) {
+    buildFields(currentPage);
+    applyToIframe(document.getElementById('slide-frame'), currentPage, fieldData[currentPage] || {}, meta, FIELDS[currentPage]);
   }
+
+  status.textContent = 'Страницы скопированы из «' + sourceName + '»';
+  selectEl.value    = '';
+  applyBtn.disabled = true;
+  scheduleSave();
 }
 
-async function saveTemplate(cfg) {
-  var status = document.getElementById(cfg.statusId);
-  var key    = templateFacilityKey();
-
-  if (!key.type || !key.country || !key.city || !key.facility) {
-    status.textContent = 'Заполни Type / Country / City / название объекта, чтобы сохранить шаблон';
-    return;
-  }
-
-  status.textContent = 'Сохраняю...';
-  try {
-    var data = {};
-    cfg.pages.forEach(function(p) { data[p] = fieldData[p] || {}; });
-
-    var result = await apiTemplatesSave({
-      section:  cfg.section,
-      type:     key.type,
-      country:  key.country,
-      city:     key.city,
-      facility: key.facility,
-      data:     data,
-    });
-
-    meta[cfg.idKey]      = result.id;
-    meta[cfg.versionKey] = result.version;
-    cfg.setFound({ facility: key.facility, version: result.version });
-
-    renderTemplateStatus(cfg);
-    scheduleSave();
-  } catch (e) {
-    status.textContent = 'Ошибка сохранения: ' + e.message;
-  }
+// Ссылка на каталог секции: полный адрес в поле и кнопка «открыть»
+function fillTemplatesLink(inputId, iconId, page) {
+  var input = document.getElementById(inputId);
+  var icon  = document.getElementById(iconId);
+  if (!input || !icon) return;
+  var href = new URL('../' + page, window.location.href).href;
+  input.value = href;
+  icon.href   = href;
 }
 
 // ── Отель (стр. 6-7-8) ──
@@ -138,31 +96,31 @@ async function saveTemplate(cfg) {
 var accomCfg = {
   section:    'accommodation',
   pages:      ACCOM_PAGES,
-  idKey:      'accomTemplateId',
-  versionKey: 'accomTemplateVersion',
+  pagesLabel: 'страницы 6, 7 и 8 (отель)',
   statusId:   'status-accom-template',
-  findId:     'btn-accom-find',
-  loadId:     'btn-accom-load',
-  saveId:     'btn-accom-save',
-  found:      function()  { return accomFound; },
-  setFound:   function(v) { accomFound = v; },
+  selectId:   'select-accom-template',
+  applyId:    'btn-accom-apply',
+  offers:     [],
 };
 
-function buildAccomTemplateBox() { buildTemplateBox(accomCfg); }
+function buildAccomTemplateBox() {
+  buildCopyBox(accomCfg);
+  fillTemplatesLink('input-accom-templates-link', 'accom-templates-icon', 'templates-hotel.html');
+}
 
-// ── Спортобъект (стр. 4-5) ──
+// ── Спортсооружение (стр. 4-5) ──
 
 var facilityCfg = {
   section:    'sportfacility',
   pages:      FACILITY_PAGES,
-  idKey:      'sportFacTemplateId',
-  versionKey: 'sportFacTemplateVersion',
+  pagesLabel: 'страницы 4 и 5 (спортивное сооружение)',
   statusId:   'status-facility-template',
-  findId:     'btn-facility-find',
-  loadId:     'btn-facility-load',
-  saveId:     'btn-facility-save',
-  found:      function()  { return facilityFound; },
-  setFound:   function(v) { facilityFound = v; },
+  selectId:   'select-facility-template',
+  applyId:    'btn-facility-apply',
+  offers:     [],
 };
 
-function buildFacilityTemplateBox() { buildTemplateBox(facilityCfg); }
+function buildFacilityTemplateBox() {
+  buildCopyBox(facilityCfg);
+  fillTemplatesLink('input-facility-templates-link', 'facility-templates-icon', 'templates-facility.html');
+}
