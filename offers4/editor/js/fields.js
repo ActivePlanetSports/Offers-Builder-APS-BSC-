@@ -80,6 +80,8 @@ const FIELDS = {
     { key: 'meal-drink', label: 'Meal Plan 2', type: 'text', hint: 'Fill in', def: '0,5l drinking water during the meal times and 1 soft drink' },
     { key: 'meal2',      label: 'Meal Plan 3', type: 'text', hint: 'Fill in', def: 'Natural water for the trainings and matches' },
     { key: 'meal3',      label: 'Meal Plan 4', type: 'text', hint: 'Fill in', def: 'Self service buffet (soft drinks)' },
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Terms & Prices' },
   ],
   3: [
     { key: 'training-main',  label: 'Training main',   type: 'text', hint: 'Fill in', def: 'Two 1.5-hour training sessions per day on a professional, full-size grass field' },
@@ -103,6 +105,8 @@ const FIELDS = {
     { key: 'transfer-note',   label: 'Transfer note',    type: 'text', hint: 'Fill in', def: 'A 2-hour shuttle bus transfer on arrival and departure days' },
     { key: 'transfer2-route', label: 'Transfer 2 route', type: 'text', hint: 'Fill in' },
     { key: 'transfer2-note',  label: 'Transfer 2 note',  type: 'text', hint: 'Fill in' },
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Training & Transfers' },
   ],
   4: [
     { type: 'fontsize', key: 'photo-main-h', label: 'Main photo height (default — 220px)', def: 220, min: 100, max: 400 },
@@ -127,6 +131,8 @@ const FIELDS = {
     { key: 'photo-1', label: 'Photo 1', type: 'photo', hint: 'Fill in', target: '#p05-photo1', size: '2480 × 1654 px', cap: { key: 'cap1', def: 'Aerial view — Football Training Complex', hint: 'Fill in' }, category: 'Sports Facility' },
     { type: 'fontsize', key: 'photo-2-y', label: 'Photo 2 vertical offset', def: 50, min: 0, max: 100, unit: '%' },
     { key: 'photo-2', label: 'Photo 2', type: 'photo', hint: 'Fill in', target: '#p05-photo2', size: '2480 × 1654 px', cap: { key: 'cap2', def: 'Professional natural grass pitch — field level view', hint: 'Fill in' }, category: 'Sports Facility' },
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Football Fields' },
   ],
   6: [
     { type: 'fontsize', key: 'photo-main-h', label: 'Main photo height (default — 220px)', def: 220, min: 100, max: 400 },
@@ -168,6 +174,8 @@ const FIELDS = {
     { key: 'photo-8', label: 'Photo 8', type: 'photo', hint: 'Fill in', target: '#p07-ph8', size: '1190 × 750 px', cap: { key: 'cap8', def: 'Hotel terrace in summer',  hint: 'Fill in' }, category: 'Hotel' },
     { type: 'fontsize', key: 'photo-9-y', label: 'Photo 9 vertical offset', def: 50, min: 0, max: 100, unit: '%' },
     { key: 'photo-9', label: 'Photo 9', type: 'photo', hint: 'Fill in', target: '#p07-ph9', size: '780 × 750 px',  cap: { key: 'cap9', def: 'Modern private bathroom',  hint: 'Fill in' }, category: 'Room' },
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Hotel' },
   ],
   8: [
     { type: 'section', label: 'Shared' },
@@ -175,10 +183,23 @@ const FIELDS = {
     { key: 'photo-1', label: 'Photo 1', type: 'photo', hint: 'Fill in', target: '#p08-ph1', size: '2480 × 1654 px', cap: { key: 'cap1', def: 'Wellness & Sauna',    hint: 'Fill in' }, category: 'Pool' },
     { type: 'fontsize', key: 'photo-2-y', label: 'Photo 2 vertical offset', def: 50, min: 0, max: 100, unit: '%' },
     { key: 'photo-2', label: 'Photo 2', type: 'photo', hint: 'Fill in', target: '#p08-ph2', size: '2480 × 1654 px', cap: { key: 'cap2', def: 'Gym & Fitness Hall', hint: 'Fill in' }, category: 'Fitness' },
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Wellness & Gym' },
   ],
-  9:  [],
-  10: [],
-  11: [],
+  9: [
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Booking' },
+  ],
+  10: [
+    { type: 'section', label: 'Header' },
+    { key: 'header-title', label: 'Header title', type: 'text', locked: true, def: 'Training Camp Package' },
+    { key: 'page-title', label: 'Header subtitle', type: 'text', locked: true, def: 'Accommodation, Catering & Team Services' },
+  ],
+  11: [
+    { type: 'section', label: 'Header' },
+    { key: 'header-title', label: 'Header title', type: 'text', locked: true, def: 'Training Facilities & Services' },
+    { key: 'page-title', label: 'Header subtitle', type: 'text', locked: true, def: 'Full Package Overview' },
+  ],
   12: [
     { type: 'section', label: 'Shared' },
     { type: 'fontsize', key: 'photo-main-h', label: 'Main photo height (default — 220px)', def: 220, min: 100, max: 400 },
@@ -191,6 +212,9 @@ const FIELDS = {
     { key: 'para4', label: 'Paragraph 4', type: 'textarea', locked: true, def: 'Our international experience, carefully selected partners, and 24/7 support allow athletes and coaches to focus entirely on performance, preparation, and results.' },
     { key: 'para5', label: 'Paragraph 5', type: 'textarea', locked: true, def: 'Whether preparing for a preseason camp, international competition, or elite performance program, Active Planet Sports delivers professional sports experiences trusted by teams from all over the world.' },
   ],
-  13: [],
+  13: [
+    { type: 'section', label: 'Header' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Contact' },
+  ],
 };
 console.log('FIELDS v4 loaded — nights hint:', FIELDS[2][1].hint);
