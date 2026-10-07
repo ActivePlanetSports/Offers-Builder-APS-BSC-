@@ -93,6 +93,7 @@ function applyPage1(doc, data, meta, fields) {
     if (valEl && data['pill' + n + '-val'] != null) valEl.textContent = data['pill' + n + '-val'];
     if (subEl && data['pill' + n + '-sub'] != null) subEl.textContent = data['pill' + n + '-sub'];
   });
+  fitPills(doc);
 
   // Contacts .c-row ×3: email, website, phone
   const rows = doc.querySelectorAll('.c-row');
@@ -213,4 +214,34 @@ function escHtml(s) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+// ── Плашки стр. 1: если текст длиннее — шрифт и отступы чуть уменьшаются (не ниже 80%) ──
+
+const PILL_MIN_SCALE = 0.8;
+const PILL_GAP       = 8;   // gap между плашками в main.css
+const PILL_EXTRA     = 42;  // горизонтальные padding (20 + 20) + border (1 + 1)
+
+function fitPills(doc) {
+  const row = doc.querySelector('.h-pills');
+  if (!row) return;
+
+  const run = function() {
+    if (!row.clientWidth) return;
+    row.style.setProperty('--pill-fit', '1');
+    const pills = row.querySelectorAll('.h-pill');
+    let need = 0;
+    pills.forEach(function(pill) {
+      const val = pill.querySelector('.h-pill-val');
+      const sub = pill.querySelector('.h-pill-sub');
+      need += Math.max(val ? val.scrollWidth : 0, sub ? sub.scrollWidth : 0) + PILL_EXTRA;
+    });
+    if (!need) return;
+    const free  = row.clientWidth - PILL_GAP * (pills.length - 1);
+    const scale = Math.max(PILL_MIN_SCALE, Math.min(1, free / need));
+    row.style.setProperty('--pill-fit', String(scale));
+  };
+
+  run();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(run);
 }
