@@ -171,12 +171,17 @@ function visiblePages() {
   return ids ? PAGES.filter(function(p) { return ids.indexOf(p.id) !== -1; }) : PAGES;
 }
 
+// Страница активна в навигации, только если есть поля не под замочком (заголовок под замочком не считается)
+function hasLiveFields(id) {
+  return (FIELDS[id] || []).some(function(f) { return f.type !== 'section' && !f.locked; });
+}
+
 function buildPageNav() {
   var nav = document.getElementById('page-nav');
   nav.innerHTML = '';
   visiblePages().forEach(function(p, i) {
     var btn = document.createElement('button');
-    btn.className   = 'nav-page' + ((p.readOnly || !FIELDS[p.id] || FIELDS[p.id].length === 0) ? ' nav-page--empty' : '');
+    btn.className   = 'nav-page' + ((p.readOnly || !hasLiveFields(p.id)) ? ' nav-page--empty' : '');
     btn.id          = 'nav-p' + p.id;
     var numEl = document.createElement('span');
     numEl.className   = 'nav-num';
