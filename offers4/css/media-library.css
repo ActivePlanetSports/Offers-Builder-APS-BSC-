@@ -44,7 +44,7 @@ body {
 
 /* ── Content ── */
 
-.ml-main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 32px; }
+.ml-main { width: 100%; padding: 32px; }
 
 .ml-note {
   font-size: 12px;
@@ -60,12 +60,24 @@ body {
 
 /* ── Form ── */
 
-.ml-form { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 12px; }
+.ml-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+
+.ml-content { min-width: 0; }
+
+.ml-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
 
 .ml-field { margin-bottom: 16px; }
 .ml-field:last-child { margin-bottom: 0; }
 
-.ml-field-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.ml-field-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
 
 .ml-field-label {
   font-size: 10px;
@@ -105,7 +117,7 @@ body {
 .ml-chip:hover { border-color: var(--text); color: var(--text); }
 .ml-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 
-.ml-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.ml-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 16px; }
 
 .ml-btn {
   font-family: 'Roboto', sans-serif;
@@ -139,7 +151,7 @@ body {
 
 .ml-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 16px;
 }
 
@@ -148,8 +160,8 @@ body {
 .ml-photo-thumb { aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
 .ml-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.ml-photo-name { font-size: 11px; color: var(--text); padding: 8px 10px 2px; word-break: break-all; }
-.ml-photo-info { font-size: 10px; color: var(--muted); padding: 0 10px 8px; }
+.ml-photo-name { font-size: 13px; color: var(--text); padding: 8px 10px 2px; word-break: break-all; }
+.ml-photo-info { font-size: 12px; color: var(--muted); padding: 0 10px 8px; }
 
 .ml-photo-select {
   margin: 0 10px 10px;
@@ -186,3 +198,89 @@ body {
 
 .version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
 .version-link:hover { color: var(--text); text-decoration: underline; }
+
+.ml-photo-tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 4px; }
+.ml-photo-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.ml-photo-meta { font-size: 12px; color: var(--text); padding: 0 10px 2px; }
+.ml-missing { color: var(--muted); }
+
+.ml-usage { padding: 4px 10px 8px; font-size: 12px; color: var(--muted); }
+.ml-usage--none { font-style: italic; }
+.ml-usage-title { margin-bottom: 3px; }
+.ml-usage-count {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+.ml-usage-link {
+  display: block;
+  color: var(--text);
+  text-decoration: underline;
+  word-break: break-all;
+}
+.ml-usage-link:hover { color: #fff; }
+
+@media (max-width: 900px) {
+  .ml-layout { grid-template-columns: 1fr; }
+  .ml-form { position: static; max-height: none; }
+}
+
+.ml-meta-label { color: var(--muted); }
+
+.ml-photo-actions { display: flex; gap: 6px; margin: 0 10px 8px; }
+
+.ml-photo-btn {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ml-photo-btn:hover { background: var(--surface); border-color: var(--text); }
+.ml-photo-btn:disabled { opacity: 0.5; cursor: default; }
+
+.ml-photo-thumb { display: block; cursor: pointer; }
+
+.ml-tip { position: relative; }
+
+.ml-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 8px 12px;
+  background: #0f1a2e;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 50;
+}
+
+.ml-tip:hover::after { opacity: 1; }

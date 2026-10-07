@@ -12,7 +12,7 @@ const ML_COUNTRIES = [
   'USA',
 ];
 
-const mlState = { type: 'Sport Resorts', category: 'General' };
+const mlState = { type: '', category: '' };
 
 let mlOffers = []; // все офферы — источник городов для повторного использования
 
@@ -27,7 +27,7 @@ function mlBuildFolder() {
   const country  = document.getElementById('ml-country').value;
   const city     = document.getElementById('ml-city').value;
   const facility = document.getElementById('ml-facility').value;
-  if (!country || !city || !facility) return null;
+  if (!country || !city || !facility || !mlState.type || !mlState.category) return null;
   return [mlState.type, mlSanitize(country), mlSanitize(city), mlSanitize(facility), mlState.category]
     .map(mlSanitize).join('/');
 }
@@ -37,8 +37,12 @@ function mlBuildFolder() {
 function initChips(containerId, dataAttr, stateKey) {
   document.querySelectorAll('#' + containerId + ' .ml-chip').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#' + containerId + ' .ml-chip').forEach(b => b.classList.toggle('on', b === btn));
-      mlState[stateKey] = btn.dataset[dataAttr];
+      const same = mlState[stateKey] === btn.dataset[dataAttr];
+      mlState[stateKey] = same ? '' : btn.dataset[dataAttr];
+      document.querySelectorAll('#' + containerId + ' .ml-chip').forEach(b => {
+        b.classList.toggle('on', !same && b === btn);
+      });
+      mlApplyFilter();
     });
   });
 }
@@ -114,66 +118,39 @@ function initPickerBanner() {
   note.classList.add('ml-note--picker');
 }
 
-// ── Просмотр фото по текущему пути ──
+// ── Все фото грузим сразу, дальше фильтруем полями выше ──
 
-async function mlBrowse() {
-  const folder = mlBuildFolder();
-  const pathEl = document.getElementById('ml-path');
-  const grid   = document.getElementById('ml-grid');
+let mlAll = [];
 
-  if (!folder) {
-    pathEl.textContent = '';
-    grid.innerHTML = '<div class="ml-empty">Заполни Country / City / Facility, чтобы посмотреть фото.</div>';
-    return;
-  }
+function mlContains(value, query) {
+  return !query || String(value).toLowerCase().indexOf(query.trim().toLowerCase()) !== -1;
+}
 
-  pathEl.textContent = folder + '/';
+function mlApplyFilter() {
+  const country  = document.getElementById('ml-country').value;
+  const city     = document.getElementById('ml-city').value;
+  const facility = document.getElementById('ml-facility').value;
+  const list = mlAll.filter(f =>
+    (!mlState.type || f.type === mlState.type) &&
+    (!mlState.category || f.category === mlState.category) &&
+    mlContains(f.country, country) && mlContains(f.city, city) && mlContains(f.facility, facility));
+  document.getElementById('ml-path').textContent = 'Показано ' + list.length + ' из ' + mlAll.length;
+  renderGrid(list);
+}
+
+async function mlLoadAll() {
+  const grid = document.getElementById('ml-grid');
   grid.innerHTML = '<div class="ml-empty">Загрузка...</div>';
-
   try {
-    const res   = await fetch(API + '/api/photos-list?prefix=' + encodeURIComponent(folder + '/'));
-    const data  = await res.json();
-    renderGrid(data.files || []);
+    const res  = await fetch(API + '/api/photos-list?prefix=');
+    const data = await res.json();
+    mlBuildUsage(mlOffers);
+    mlAll = (data.files || []).map(mlParseFile).filter(Boolean)
+      .sort((x, y) => x.key.localeCompare(y.key));
+    mlApplyFilter();
   } catch (e) {
     grid.innerHTML = '<div class="ml-empty">Ошибка загрузки списка: ' + e.message + '</div>';
   }
-}
-
-function renderGrid(files) {
-  const grid = document.getElementById('ml-grid');
-  grid.innerHTML = '';
-
-  if (files.length === 0) {
-    grid.innerHTML = '<div class="ml-empty">Фото здесь пока нет — загрузи первое кнопкой выше.</div>';
-    return;
-  }
-
-  files.forEach(file => {
-    const name   = file.key.split('/').pop();
-    const format = (name.split('.').pop() || '').toUpperCase();
-    const sizeKb = Math.round((file.size || 0) / 1024);
-
-    const card = document.createElement('div');
-    card.className = 'ml-photo-card';
-    card.innerHTML =
-      '<div class="ml-photo-thumb"><img src="' + file.url + '" alt="" loading="lazy"></div>' +
-      '<div class="ml-photo-name">' + name + '</div>' +
-      '<div class="ml-photo-info">' + format + ' · ' + sizeKb + ' KB</div>' +
-      '<button class="ml-photo-select">' + (mlPickerMode ? 'Выбрать это фото' : 'Скопировать ссылку') + '</button>';
-
-    card.querySelector('.ml-photo-select').addEventListener('click', async (e) => {
-      if (mlPickerMode) {
-        if (window.opener) window.opener.postMessage({ source: 'media-library', url: file.url }, '*');
-        window.close();
-        return;
-      }
-      await navigator.clipboard.writeText(file.url);
-      e.target.textContent = 'Скопировано ✓';
-      setTimeout(() => { e.target.textContent = 'Скопировать ссылку'; }, 1500);
-    });
-
-    grid.appendChild(card);
-  });
 }
 
 // ── Загрузка нового фото в текущую папку ──
@@ -188,7 +165,7 @@ function initUpload() {
 
     const folder = mlBuildFolder();
     if (!folder) {
-      status.textContent = 'Сначала заполни Country / City / Facility';
+      status.textContent = 'Сначала заполни Type / Country / City / Facility / Category';
       input.value = '';
       return;
     }
@@ -200,7 +177,7 @@ function initUpload() {
     try {
       await apiUpload(key, file);
       status.textContent = 'Загружено ✓';
-      mlBrowse();
+      mlLoadAll();
     } catch (e) {
       status.textContent = 'Ошибка: ' + e.message;
     }
@@ -217,7 +194,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadMlOffers();
   prefillFromParams();
   updateCityDatalist();
-  document.getElementById('ml-country').addEventListener('input', updateCityDatalist);
-  document.getElementById('ml-browse-btn').addEventListener('click', mlBrowse);
-  if (mlPickerMode && mlBuildFolder()) mlBrowse();
+  document.getElementById('ml-country').addEventListener('input', () => { updateCityDatalist(); mlApplyFilter(); });
+  document.getElementById('ml-city').addEventListener('input', mlApplyFilter);
+  document.getElementById('ml-facility').addEventListener('input', mlApplyFilter);
+  document.getElementById('ml-browse-btn').addEventListener('click', mlLoadAll);
+  mlLoadAll();
 });

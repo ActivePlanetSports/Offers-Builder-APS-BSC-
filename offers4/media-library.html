@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Медиатека · ActivePlanet</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/media-library.css">
+  <link rel="stylesheet" href="css/media-library.css?v=10">
 </head>
 <body>
 
@@ -17,13 +17,16 @@
 
   <main class="ml-main">
 
-    <div class="ml-note" id="ml-note">Заполни Тип / Страна / Город / Объект и выбери категорию — покажет уже загруженные фото по этому пути, либо загрузи новое прямо сюда.</div>
+    <div class="ml-note" id="ml-note">Все фото загружены ниже. Выбери тип, категорию или впиши страну, город, объект — список отфильтруется.
+      Чтобы загрузить новое фото, заполни все поля.</div>
+
+    <div class="ml-layout">
 
     <div class="ml-form">
       <div class="ml-field">
         <div class="ml-field-label">Type</div>
         <div class="ml-chips" id="ml-type-chips">
-          <button class="ml-chip on" data-type="Sport Resorts">Sport Resorts</button>
+          <button class="ml-chip" data-type="Sport Resorts">Sport Resorts</button>
           <button class="ml-chip" data-type="Accommodation">Accommodation</button>
           <button class="ml-chip" data-type="Sport Facility with Accommodation">Sport Facility with Accommodation</button>
           <button class="ml-chip" data-type="Sport Facility">Sport Facility</button>
@@ -50,7 +53,7 @@
       <div class="ml-field">
         <div class="ml-field-label">Category</div>
         <div class="ml-chips" id="ml-category-chips">
-          <button class="ml-chip on" data-category="General">General</button>
+          <button class="ml-chip" data-category="General">General</button>
           <button class="ml-chip" data-category="Room">Room</button>
           <button class="ml-chip" data-category="Hotel">Hotel</button>
           <button class="ml-chip" data-category="Sports Facility">Sports Facility</button>
@@ -61,7 +64,7 @@
       </div>
 
       <div class="ml-actions">
-        <button class="ml-btn" id="ml-browse-btn">Показать фото</button>
+        <button class="ml-btn" id="ml-browse-btn">Обновить список</button>
         <label class="ml-btn ml-btn--upload">
           + Загрузить фото сюда
           <input type="file" id="ml-upload-input" accept="image/*" hidden>
@@ -70,16 +73,22 @@
       </div>
     </div>
 
-    <div class="ml-path" id="ml-path"></div>
+    <div class="ml-content">
+      <div class="ml-path" id="ml-path"></div>
 
-    <div class="ml-grid" id="ml-grid"></div>
+      <div class="ml-grid" id="ml-grid"></div>
+    </div>
+
+    </div>
 
   </main>
 
-  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.13.4</a></footer>
+  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.13.10</a></footer>
 
   <script src="js/api.js?v=2"></script>
-  <script src="js/media-library.js?v=6"></script>
+  <script src="js/media-library-usage.js?v=1"></script>
+  <script src="js/media-library-grid.js?v=7"></script>
+  <script src="js/media-library.js?v=8"></script>
   <script src="js/versions.js"></script>
   <script src="js/app-version.js"></script>
 </body>

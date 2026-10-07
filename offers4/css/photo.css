@@ -1,0 +1,211 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #1a4a8a;
+  --bg: #080e1a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-logo { height: 60px; width: auto; }
+
+.header-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-actions { text-align: right; }
+
+.photo-back {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.photo-back:hover { color: var(--text); }
+
+.photo-main {
+  width: 100%;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.photo-empty {
+  grid-column: 1 / -1;
+  padding: 60px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.photo-view {
+  background: #000;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.photo-view img {
+  max-width: 100%;
+  max-height: calc(100vh - 220px);
+  display: block;
+}
+
+.photo-info {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.photo-name {
+  font-size: 15px;
+  font-weight: 700;
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+.photo-path {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: monospace;
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+.photo-info .ml-photo-tags,
+.photo-info .ml-photo-meta,
+.photo-info .ml-photo-info,
+.photo-info .ml-usage {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ml-photo-tags { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 6px; }
+
+.ml-photo-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.ml-photo-meta { font-size: 13px; color: var(--text); padding-bottom: 3px; }
+.ml-meta-label { color: var(--muted); }
+.ml-missing { color: var(--muted); }
+.ml-photo-info { font-size: 13px; color: var(--muted); padding: 6px 0; }
+
+.ml-usage { padding: 8px 0; font-size: 13px; color: var(--muted); }
+.ml-usage--none { font-style: italic; }
+.ml-usage-title { margin-bottom: 4px; }
+
+.ml-usage-count {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ml-usage-link {
+  display: block;
+  color: var(--text);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.photo-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+.photo-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.photo-btn:hover { background: var(--surface); border-color: var(--text); }
+.photo-btn:disabled { opacity: 0.5; cursor: default; }
+
+.footer {
+  padding: 16px 32px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .photo-main { grid-template-columns: 1fr; }
+}
+
+.ml-tip { position: relative; }
+
+.ml-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 8px 12px;
+  background: #0f1a2e;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 50;
+}
+
+.ml-tip:hover::after { opacity: 1; }
