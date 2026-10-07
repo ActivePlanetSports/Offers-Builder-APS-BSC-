@@ -420,3 +420,24 @@
 .draft-discard-btn:hover {
   background: rgba(255, 255, 255, 0.08);
 }
+
+.save-error-export {
+  flex-shrink: 0;
+  margin-left: auto;
+  background: #a04040;
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.save-error-export:hover {
+  background: #b85050;
+}
+
+.save-error-export:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

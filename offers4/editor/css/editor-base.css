@@ -244,3 +244,29 @@ body {
 
 .btn-header img { width: 14px; height: 14px; }
 
+
+/* Кнопка только с иконкой: подсказка тёмной темы при наведении */
+.btn-header--icon {
+  position: relative;
+  padding: 8px 10px;
+}
+
+.btn-header--icon::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  background: #0f1a2e;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 50;
+}
+
+.btn-header--icon:hover::after { opacity: 1; }

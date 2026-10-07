@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Редактор оффера · ActivePlanet</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/editor-base.css?v=5">
-  <link rel="stylesheet" href="css/editor.css?v=5">
+  <link rel="stylesheet" href="css/editor-base.css?v=7">
+  <link rel="stylesheet" href="css/editor.css?v=6">
   <link rel="stylesheet" href="css/editor-fields.css?v=6">
   <link rel="stylesheet" href="css/editor-facility.css?v=2">
 </head>
@@ -63,23 +63,23 @@
       </div>
     </div>
     <div class="header-actions-zone">
-      <a class="btn-header btn-header--ghost" href="../catalog2.html">
-        <img src="../img/svg-icons/catalog.svg" alt="">
-        Каталог
+      <a class="btn-header btn-header--ghost btn-header--icon" href="../catalog2.html" data-tip="Catalog">
+        <img src="../img/svg-icons/catalog.svg" alt="Catalog">
       </a>
       <button class="btn-header btn-header--ghost" id="btn-pdf">
         <img src="../img/svg-icons/pdf.svg" alt="">
-        PDF
+        PDF (preview)
       </button>
       <button class="btn-header" id="btn-save">
         <img src="../img/svg-icons/create.svg" alt="">
-        Сохранить
+        Save
       </button>
     </div>
   </header>
 
   <div class="save-error-banner hidden" id="save-error-banner">
     <span class="save-error-text" id="save-error-text"></span>
+    <button class="save-error-export" id="save-error-export">Export current data</button>
     <button class="save-error-close" id="save-error-close">✕</button>
   </div>
 
@@ -315,7 +315,11 @@
   <script src="js/editor-media-path.js?v=4"></script>
   <script src="js/editor-templates.js?v=8"></script>
   <script src="js/editor-fields.js?v=6"></script>
-  <script src="js/editor.js?v=13"></script>
+  <script src="js/editor.js?v=15"></script>
+  <script src="../js/zip-writer.js?v=1"></script>
+  <script src="../js/offer-backup-json.js?v=1"></script>
+  <script src="../js/backup-core.js?v=1"></script>
+  <script src="js/editor-export.js?v=1"></script>
   <script src="js/editor-draft.js?v=1"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ var fieldData        = {};   // { pageNum: { key: value, ... } }
 var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed state
 var currentPage  = 1;
 var offerRecord  = null;
+var lastSavePayload = null;
 var roomType     = 'double'; // page 2 variant
 var pendingApply = null;
 var pendingSave  = null;
@@ -277,7 +278,7 @@ window.addEventListener('resize', scaleSlide);
 
 async function doSave(silent) {
   var btn = document.getElementById('btn-save');
-  if (!silent) { btn.disabled = true; btn.textContent = 'Сохранение...'; }
+  if (!silent) { btn.disabled = true; btn.textContent = 'Saving...'; }
 
   var now = new Date().toLocaleString('ru-RU', {
     day: '2-digit', month: '2-digit', year: 'numeric',
@@ -316,20 +317,21 @@ async function doSave(silent) {
       created:  CREATED || now,
       modified: now,
     });
+    lastSavePayload = payload;
     await apiSave(payload);
     var modEl = document.getElementById('meta-modified');
     if (modEl) modEl.textContent = now;
     hideSaveErrorBanner();
     if (typeof clearDraftLocal === 'function') clearDraftLocal();
     if (!silent) {
-      btn.textContent = 'Сохранено ✓';
-      setTimeout(function() { btn.disabled = false; btn.textContent = 'Сохранить'; }, 2000);
+      btn.textContent = 'Saved ✓';
+      setTimeout(function() { btn.disabled = false; btn.textContent = 'Save'; }, 2000);
     }
   } catch (e) {
     showSaveErrorBanner(e.message);
     if (!silent) {
       btn.disabled    = false;
-      btn.textContent = 'Сохранить';
+      btn.textContent = 'Save';
     }
   }
 }
