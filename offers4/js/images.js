@@ -83,7 +83,7 @@ async function downloadOriginal(item, btn) {
   btn.disabled    = true;
   btn.textContent = '...';
   try {
-    const res = await fetch(R2_PROXY_BASE + encodeURI(item.key));
+    const res = await fetch(R2_PROXY_BASE + encodeURI(item.key), { cache: 'no-store' }); // см. pdf-download.js
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const blobUrl = URL.createObjectURL(await res.blob());
     const a = document.createElement('a');

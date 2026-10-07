@@ -12,19 +12,28 @@
   <div id="slides"></div>
 
   <div id="controls">
+    <a class="ctrl-logo" href="index.html" title="Home">
+      <img src="img/logos/aps-logo-for-dark-bg.svg" alt="Active Planet Sports">
+    </a>
     <div class="ctrl-header">Генератор PDF</div>
     <div class="ctrl-info" id="ctrl-info"></div>
     <div class="slide-count" id="slide-count"></div>
     <div class="ctrl-buttons">
       <button class="btn-print" id="btn-print">
         <img src="img/svg-icons/pdf.svg" alt="">
-        Сохранить PDF
+        Save PDF
       </button>
       <button class="btn-print btn-pptx" id="btn-pptx">
         <img src="img/svg-icons/pptx.svg" alt="">
-        Экспорт в PPTX
+        Export to PPTX
       </button>
-      <a class="btn-back" id="btn-back" href="#">← Редактировать</a>
+      <button class="btn-print btn-download" id="btn-download">
+        <img src="img/svg-icons/folder.svg" alt="">
+        Download data &amp; images
+      </button>
+      <div class="download-status" id="download-status"></div>
+      <a class="btn-back" id="btn-catalog" href="catalog2.html">Go to catalog</a>
+      <a class="btn-back" id="btn-back" href="#">← Back to editor</a>
     </div>
   </div>
 
@@ -33,6 +42,10 @@
   <script src="js/api.js?v=2"></script>
   <script src="editor/js/fields.js?v=5"></script>
   <script src="editor/js/apply.js?v=14"></script>
-  <script src="js/pdf.js?v=3"></script>
+  <script src="js/zip-writer.js?v=1"></script>
+  <script src="js/offer-backup-json.js?v=1"></script>
+  <script src="js/backup-core.js?v=1"></script>
+  <script src="js/pdf-download.js?v=5"></script>
+  <script src="js/pdf.js?v=6"></script>
 </body>
 </html>

@@ -651,8 +651,8 @@ async function exportPPTX(iframes, state) {
 
     for (let i = 0; i < iframes.length; i++) {
       const iframe = iframes[i];
-      btnPptx.textContent = `Рендер ${i + 1}/${iframes.length}…`;
-      statusEl.textContent = `PPTX: страница ${i + 1} из ${iframes.length}`;
+      btnPptx.textContent = `Rendering ${i + 1}/${iframes.length}…`;
+      statusEl.textContent = `PPTX: page ${i + 1} of ${iframes.length}`;
 
       const doc = iframe.contentDocument;
       if (!doc || !doc.body) continue; // недоступный (cross-origin) кадр — пропускаем
@@ -795,6 +795,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const state  = getParams();
 
   let fieldData = {};
+  let offerRecord = null;
   let meta = {
     sport:   state.sport,
     country: '',
@@ -807,6 +808,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (state.offer) {
     try {
       const record = await apiGet(state.offer);
+      offerRecord = record;
       if (record && record.data) {
         fieldData = safeParseJSON(record.data);
       }
@@ -833,6 +835,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('btn-print').addEventListener('click', () => window.print());
   document.getElementById('btn-pptx').addEventListener('click', () => exportPPTX(slideFrames, state));
+  document.getElementById('btn-download').addEventListener('click', () => {
+    downloadOfferBackup(state.offer, offerRecord, fieldData, document.getElementById('btn-download'),
+      document.getElementById('download-status'));
+  });
   const editorUrl = state.offer
     ? 'editor/editor.html?offer=' + encodeURIComponent(state.offer)
     : 'editor/editor.html';

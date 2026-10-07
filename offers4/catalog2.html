@@ -15,6 +15,10 @@
     <a href="index.html"><img src="img/logos/aps-logo-for-dark-bg.svg" alt="Active Planet Sports" class="header-logo"></a>
     <span class="header-title">Каталог офферов v2 <span id="count-total" class="header-count"></span></span>
     <div class="header-actions">
+      <button class="btn-header" id="btn-backup" title="Скачать все не тестовые офферы: данные и картинки одним ZIP">
+        <img src="img/svg-icons/folder.svg" alt="">
+        Скачать бэкап <span id="backup-count"></span>
+      </button>
       <a class="btn-header btn-header--ghost" href="bases.html">
         <img src="img/svg-icons/folder.svg" alt="">
         Базы
@@ -199,10 +203,16 @@
 
   <footer class="footer">2026</footer>
 
-  <script src="js/api.js?v=2"></script>
-  <script src="editor/js/fields.js?v=5"></script>
+  <div class="backup-status hidden" id="backup-status"></div>
+
+  <script src="js/api.js?v=3"></script>
+  <script src="editor/js/fields.js?v=9"></script>
   <script src="editor/js/apply.js?v=14"></script>
-  <script src="js/catalog2.js?v=2"></script>
+  <script src="js/catalog2.js?v=3"></script>
   <script src="js/catalog2-stats.js?v=1"></script>
+  <script src="js/zip-writer.js?v=1"></script>
+  <script src="js/offer-backup-json.js?v=1"></script>
+  <script src="js/backup-core.js?v=1"></script>
+  <script src="js/catalog-backup.js?v=1"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// templates-filters.js — фильтры каталога сооружений / отелей: поиск, бренд, страна, спорт
+// templates-filters.js — фильтры каталога сооружений / мест проживания: поиск, бренд, страна, спорт
 
 const FILTER_ROWS = [
   { key: 'brand',   title: 'Бренд',  labels: { aps: 'Active Planet Sports', bsc: 'Best Sport Camps' } },

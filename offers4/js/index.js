@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   loadCatalogCount();
+  loadR2Count();
 });
 
 // ── Число офферов в каталоге ──
@@ -24,8 +25,19 @@ async function loadCatalogCount() {
     if (countEl)  countEl.textContent  = '(' + offers.length + ')';
     // Каталог v2: без тестовых / всего
     if (count2El) count2El.textContent = '(' + real + '/' + offers.length + ')';
+    showTemplateCounts(offers);
+    showImageCounts(offers);
   } catch (e) {
     if (countEl)  countEl.textContent  = '';
     if (count2El) count2El.textContent = '';
   }
+}
+
+// ── Число готовых связок (сооружения и места проживания) ──
+
+function showTemplateCounts(offers) {
+  const facilityEl = document.getElementById('tpl-facility-count');
+  const accomEl    = document.getElementById('tpl-accom-count');
+  if (facilityEl) facilityEl.textContent = '(' + groupOffers(offers, SECTIONS.sportfacility).length + ')';
+  if (accomEl)    accomEl.textContent    = '(' + groupOffers(offers, SECTIONS.accommodation).length + ')';
 }

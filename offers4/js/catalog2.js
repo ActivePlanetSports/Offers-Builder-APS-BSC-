@@ -150,6 +150,7 @@ async function loadOffers() {
   buildCountryFilter();
   updateCounts();
   render();
+  if (typeof updateBackupButton === 'function') updateBackupButton(offers);
 }
 
 // ── Фильтрация ──

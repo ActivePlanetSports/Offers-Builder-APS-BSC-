@@ -1,4 +1,4 @@
-// editor-templates.js — копирование страниц из другого оффера: спортсооружение (стр. 4-5) и отель (стр. 6-7-8)
+// editor-templates.js — копирование страниц из другого оффера: спортсооружение (стр. 4-5) и место проживания (стр. 6-7-8)
 // Выбираешь оффер из списка, жмёшь «Применить» — его страницы копируются в текущий оффер
 
 var ACCOM_PAGES    = [6, 7, 8];
@@ -96,7 +96,7 @@ function fillTemplatesLink(inputId, iconId, page) {
 var accomCfg = {
   section:    'accommodation',
   pages:      ACCOM_PAGES,
-  pagesLabel: 'страницы 6, 7 и 8 (отель)',
+  pagesLabel: 'страницы 6, 7 и 8 (место проживания)',
   statusId:   'status-accom-template',
   selectId:   'select-accom-template',
   applyId:    'btn-accom-apply',

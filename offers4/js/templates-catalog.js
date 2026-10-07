@@ -1,10 +1,6 @@
-// templates-catalog.js — каталог сооружений / отелей: миниатюры страниц и офферы с такими же страницами (фильтры — templates-filters.js)
+// templates-catalog.js — каталог сооружений / мест проживания: миниатюры страниц и офферы с такими же страницами (фильтры — templates-filters.js)
 // Секция задаётся в <body data-section="sportfacility|accommodation">
 
-const SECTIONS = {
-  sportfacility: { pages: [4, 5],    nameKeys: ['facilityName'] },
-  accommodation: { pages: [6, 7, 8], nameKeys: ['hotelName', 'resortName'] },
-};
 const BRAND_FOLDER = { aps: 'activeplanetsports', bsc: 'bestcampsports' };
 
 const PW = 595;
@@ -14,25 +10,6 @@ const TH = Math.round(TW * PH / PW);
 const SCALE = TW / PW;
 
 function enc(s) { return encodeURIComponent(s || ''); }
-
-function objectName(o, cfg) {
-  for (const k of cfg.nameKeys) {
-    if (o[k] && String(o[k]).trim()) return String(o[k]).trim();
-  }
-  return '';
-}
-
-// Офферы с заполненными страницами: один набор на название объекта, без названия — по офферу
-function groupOffers(offers, cfg) {
-  const groups = {};
-  offers.filter(o => offerHasPages(o, cfg.pages)).forEach(o => {
-    const name = objectName(o, cfg);
-    const key  = name ? 'n:' + name.toLowerCase() : 'o:' + o.id;
-    if (!groups[key]) groups[key] = { title: name || (o.name || o.id), offers: [] };
-    groups[key].offers.push(o);
-  });
-  return Object.values(groups).sort((a, b) => a.title.localeCompare(b.title));
-}
 
 function renderThumb(num, folder, data, o) {
   const thumb = document.createElement('div');
