@@ -122,3 +122,13 @@ body {
 
 .version-link { color: var(--muted); text-decoration: none; transition: color 0.15s; }
 .version-link:hover { color: rgba(255, 255, 255, 0.9); text-decoration: underline; }
+
+/* Старый каталог — серая кнопка */
+.menu-btn--muted {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.menu-btn--muted:hover {
+  opacity: 0.9;
+}
