@@ -183,7 +183,16 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
     }
     if (pageNum === 3) {
       const additional = doc.querySelector('#p03-additional');
-      if (additional) additional.classList.toggle('hidden', !!data['additional-hidden']);
+      const snackCard  = doc.querySelector('#p03-snack');
+      const gameCard   = doc.querySelector('#p03-game');
+      // Карточка скрывается, если её цена очищена (как пустые пункты списков и Transfer)
+      const snackEmpty = data['snack-price'] != null && String(data['snack-price']).trim() === '';
+      const gameEmpty  = data['game-price']  != null && String(data['game-price']).trim()  === '';
+      if (snackCard) snackCard.classList.toggle('hidden', snackEmpty);
+      if (gameCard)  gameCard.classList.toggle('hidden', gameEmpty);
+      // Весь блок скрыт: переключателем или когда пусты обе карточки
+      const bothHidden = snackEmpty && gameEmpty;
+      if (additional) additional.classList.toggle('hidden', !!data['additional-hidden'] || bothHidden);
     }
     if (pageNum === 4) {
       const photoMain = doc.querySelector('#p04-photo-main');
