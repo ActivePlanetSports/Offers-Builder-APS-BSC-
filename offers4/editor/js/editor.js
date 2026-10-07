@@ -15,6 +15,9 @@ var confirmedFields  = {};   // { pageNum: { key: true } } — badge confirmed s
 var currentPage  = 1;
 var offerRecord  = null;
 var lastSavePayload = null;
+var saveInFlight   = false;
+var knownModified  = null;
+var remoteChanged  = false;
 var roomType     = 'double'; // page 2 variant
 var pendingApply = null;
 var pendingSave  = null;
@@ -276,7 +279,44 @@ window.addEventListener('resize', scaleSlide);
 
 // ── Save ──
 
+// Запись оффера из текущего состояния редактора (для сохранения и экспорта)
+function buildSavePayload(now) {
+  var nameInput = document.getElementById('offer-title');
+  var offerName = (nameInput && nameInput.value.trim()) || OFFER_ID;
+  return Object.assign({}, offerRecord || {}, {
+    id:       OFFER_ID,
+    name:     offerName,
+    manager:  meta.manager,
+    country:  meta.country,
+    lang:     meta.lang,
+    sport:    meta.sport,
+    brand:    meta.brand,
+    base:     meta.base,
+    seasons:  meta.seasons,
+    roomType: roomType,
+    version:  meta.version,
+    types:        meta.types,
+    resortName:   meta.resortName,
+    hotelName:    meta.hotelName,
+    facilityName: meta.facilityName,
+    campLink:     meta.campLink,
+    legacyLink:   meta.legacyLink,
+    isTest:       meta.isTest,
+    city:         meta.city,
+    accomTemplateId:      meta.accomTemplateId,
+    accomTemplateVersion: meta.accomTemplateVersion,
+    sportFacTemplateId:      meta.sportFacTemplateId,
+    sportFacTemplateVersion: meta.sportFacTemplateVersion,
+    data:     fieldData,
+    confirmed: confirmedFields,
+    created:  CREATED || now,
+    modified: now,
+  });
+}
+
 async function doSave(silent) {
+  if (silent && remoteChanged) return;
+  if (!silent && remoteChanged && !window.confirm('Оффер изменён кем-то другим. Ваше сохранение перезапишет его изменения. Продолжить?')) return;
   var btn = document.getElementById('btn-save');
   if (!silent) { btn.disabled = true; btn.textContent = 'Saving...'; }
 
@@ -286,39 +326,14 @@ async function doSave(silent) {
   });
 
   try {
-    var nameInput = document.getElementById('offer-title');
-    var offerName = (nameInput && nameInput.value.trim()) || OFFER_ID;
-    var payload = Object.assign({}, offerRecord || {}, {
-      id:       OFFER_ID,
-      name:     offerName,
-      manager:  meta.manager,
-      country:  meta.country,
-      lang:     meta.lang,
-      sport:    meta.sport,
-      brand:    meta.brand,
-      base:     meta.base,
-      seasons:  meta.seasons,
-      roomType: roomType,
-      version:  meta.version,
-      types:        meta.types,
-      resortName:   meta.resortName,
-      hotelName:    meta.hotelName,
-      facilityName: meta.facilityName,
-      campLink:     meta.campLink,
-      legacyLink:   meta.legacyLink,
-      isTest:       meta.isTest,
-      city:         meta.city,
-      accomTemplateId:      meta.accomTemplateId,
-      accomTemplateVersion: meta.accomTemplateVersion,
-      sportFacTemplateId:      meta.sportFacTemplateId,
-      sportFacTemplateVersion: meta.sportFacTemplateVersion,
-      data:     fieldData,
-      confirmed: confirmedFields,
-      created:  CREATED || now,
-      modified: now,
-    });
+    var payload = buildSavePayload(now);
     lastSavePayload = payload;
+    saveInFlight = true;
     await apiSave(payload);
+    saveInFlight = false;
+    knownModified = now;
+    remoteChanged = false;
+    hideRemoteBanner();
     var modEl = document.getElementById('meta-modified');
     if (modEl) modEl.textContent = now;
     hideSaveErrorBanner();
@@ -328,6 +343,7 @@ async function doSave(silent) {
       setTimeout(function() { btn.disabled = false; btn.textContent = 'Save'; }, 2000);
     }
   } catch (e) {
+    saveInFlight = false;
     showSaveErrorBanner(e.message);
     if (!silent) {
       btn.disabled    = false;

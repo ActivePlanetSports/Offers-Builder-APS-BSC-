@@ -441,3 +441,45 @@
   opacity: 0.6;
   cursor: default;
 }
+
+.remote-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #5a4a14;
+  border-bottom: 1px solid #a08a30;
+  color: #fff1c4;
+  font-size: 13px;
+}
+
+.remote-banner.hidden {
+  display: none;
+}
+
+.remote-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.remote-btn {
+  background: transparent;
+  border: 1px solid #a08a30;
+  color: #fff1c4;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.remote-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.remote-btn--main {
+  background: #a08a30;
+  color: #1a1400;
+  font-weight: 700;
+}
