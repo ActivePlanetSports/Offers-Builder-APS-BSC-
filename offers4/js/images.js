@@ -109,11 +109,11 @@ function renderActions(item) {
   open.href      = item.url;
   open.target    = '_blank';
   open.rel       = 'noopener';
-  open.textContent = 'Открыть в полном размере';
+  open.textContent = 'Open full size';
 
   const download = document.createElement('button');
   download.className   = 'image-btn';
-  download.textContent = 'Скачать оригинал';
+  download.textContent = 'Download original';
   download.addEventListener('click', () => downloadOriginal(item, download));
 
   box.appendChild(open);
