@@ -137,6 +137,45 @@ body {
   text-align: center;
 }
 
+.guide-section {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.guide-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-summary::-webkit-details-marker { display: none; }
+
+.guide-summary::before {
+  content: '▸';
+  color: var(--muted);
+  font-size: 11px;
+  transition: transform 0.15s;
+}
+
+.guide-section[open] .guide-summary::before { transform: rotate(90deg); }
+
+.guide-summary:hover { background: rgba(255, 255, 255, 0.03); }
+
+.guide-body {
+  padding: 4px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (max-width: 640px) {
   .guide-roles { grid-template-columns: 1fr; }
 }
