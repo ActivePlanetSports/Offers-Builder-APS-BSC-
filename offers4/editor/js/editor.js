@@ -50,9 +50,9 @@ function autoFillCountry(countryKey) {
   var countryInput = document.getElementById('field-1-country-name');
   if (countryInput) countryInput.value = name;
 
-  // Highlight city input as a hint
+  // Подсветить поле City как подсказку, только если оно пустое
   var cityInput = document.getElementById('field-1-city');
-  if (cityInput) {
+  if (cityInput && !cityInput.value.trim()) {
     cityInput.classList.add('field-input--hint');
     cityInput.addEventListener('focus', function onFocus() {
       cityInput.classList.remove('field-input--hint');
@@ -103,6 +103,15 @@ function autoTitle() {
 
 // ── Init ──
 
+// Списки в базе бывают завёрнуты в JSON несколько раз — разворачиваем до массива
+function parseDeepList(v) {
+  var val = v;
+  for (var i = 0; i < 10 && typeof val === 'string'; i++) {
+    try { val = JSON.parse(val); } catch (e) { return []; }
+  }
+  return Array.isArray(val) ? val : [];
+}
+
 async function init() {
   var titleEl = document.getElementById('offer-title');
   if (titleEl) {
@@ -123,10 +132,10 @@ async function init() {
       if (offerRecord.lang)    meta.lang    = offerRecord.lang;
       if (offerRecord.brand)    meta.brand   = offerRecord.brand;
       if (offerRecord.base)     meta.base    = offerRecord.base;
-      if (offerRecord.seasons)  meta.seasons = typeof offerRecord.seasons === 'string' ? JSON.parse(offerRecord.seasons) : offerRecord.seasons;
+      if (offerRecord.seasons)  meta.seasons = parseDeepList(offerRecord.seasons);
       if (offerRecord.roomType) roomType     = offerRecord.roomType;
       if (offerRecord.version) meta.version  = offerRecord.version;
-      if (offerRecord.types)        meta.types        = typeof offerRecord.types === 'string' ? JSON.parse(offerRecord.types) : offerRecord.types;
+      if (offerRecord.types)        meta.types        = parseDeepList(offerRecord.types);
       if (offerRecord.resortName)   meta.resortName   = offerRecord.resortName;
       if (offerRecord.hotelName)    meta.hotelName    = offerRecord.hotelName;
       if (offerRecord.facilityName) meta.facilityName = offerRecord.facilityName;
@@ -159,6 +168,7 @@ async function init() {
   buildRightPanel();
   buildVersionChips();
   buildFacilityFields();
+  if (typeof citySyncFromData === 'function') citySyncFromData();
   buildAccomTemplateBox();
   buildFacilityTemplateBox();
   // Always sync country-name from meta.country on load

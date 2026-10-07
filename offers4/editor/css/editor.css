@@ -483,3 +483,10 @@
   color: #1a1400;
   font-weight: 700;
 }
+
+.panel-hint {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  padding: 8px 16px 6px;
+}

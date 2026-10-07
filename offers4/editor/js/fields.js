@@ -35,7 +35,7 @@ const FIELDS = {
   1: [
     { type: 'section', label: 'Shared' },
     { key: 'photo-cover', label: 'Cover photo',    type: 'photo', locked: true, target: '.photo', size: '2480 × 3508 px', category: 'General' },
-    { key: 'city',         label: 'City',         type: 'text', def: 'Zreče' },
+    { key: 'city',         label: 'City',         type: 'text', def: 'TEST' },
     { type: 'section', label: 'Headline' },
     { type: 'fontsize', key: 'h-size', label: 'Font size', def: 46 },
     { key: 'h-pre',    label: 'Headline — before', type: 'text',     def: 'Train where ' },
