@@ -284,3 +284,6 @@ body {
 }
 
 .ml-tip:hover::after { opacity: 1; }
+
+.ml-btn--ghost { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.ml-btn--ghost:hover { background: var(--surface); border-color: var(--text); }

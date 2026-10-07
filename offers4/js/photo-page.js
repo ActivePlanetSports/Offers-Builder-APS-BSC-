@@ -1,9 +1,12 @@
 // photo-page.js — карточка одной картинки из R2: ?key=Type/Country/City/Facility/Category/file.jpg
 
-const photoKey = new URLSearchParams(location.search).get('key') || '';
+const photoParams = new URLSearchParams(location.search);
+const photoKey   = photoParams.get('key') || '';
+const photoSrc   = photoParams.get('src') || '';
 
 // Файл из списка R2 по точному ключу; ключи не по схеме медиатеки тоже показываем (без страны, города и объекта)
 async function photoLoadFile() {
+  if (photoSrc === 'r2') return (await mlFetchR2List()).find(f => f.key === photoKey) || null;
   const res  = await fetch(API + '/api/photos-list?prefix=' + encodeURIComponent(photoKey));
   const data = await res.json();
   const file = (data.files || []).find(f => f.key === photoKey);

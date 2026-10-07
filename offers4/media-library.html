@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Медиатека · ActivePlanet</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/media-library.css?v=10">
+  <link rel="stylesheet" href="css/media-library.css?v=12">
 </head>
 <body>
 
@@ -23,6 +23,14 @@
     <div class="ml-layout">
 
     <div class="ml-form">
+      <div class="ml-field">
+        <div class="ml-field-label">Source</div>
+        <div class="ml-chips" id="ml-source-chips">
+          <button class="ml-chip" data-source="library">Media library</button>
+          <button class="ml-chip" data-source="r2">R2 catalog images / Картинки каталога R2</button>
+        </div>
+      </div>
+
       <div class="ml-field">
         <div class="ml-field-label">Type</div>
         <div class="ml-chips" id="ml-type-chips">
@@ -64,6 +72,7 @@
       </div>
 
       <div class="ml-actions">
+        <button class="ml-btn ml-btn--ghost" id="ml-reset-btn">Reset filters / Сбросить фильтры</button>
         <button class="ml-btn" id="ml-browse-btn">Обновить список</button>
         <label class="ml-btn ml-btn--upload">
           + Загрузить фото сюда
@@ -83,12 +92,13 @@
 
   </main>
 
-  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.13.10</a></footer>
+  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.13.13</a></footer>
 
   <script src="js/api.js?v=2"></script>
   <script src="js/media-library-usage.js?v=1"></script>
-  <script src="js/media-library-grid.js?v=7"></script>
-  <script src="js/media-library.js?v=8"></script>
+  <script src="js/media-library-r2.js?v=1"></script>
+  <script src="js/media-library-grid.js?v=8"></script>
+  <script src="js/media-library.js?v=11"></script>
   <script src="js/versions.js"></script>
   <script src="js/app-version.js"></script>
 </body>

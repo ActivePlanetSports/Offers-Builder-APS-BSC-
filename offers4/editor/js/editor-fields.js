@@ -237,6 +237,7 @@ function buildFields(pageNum) {
           var isLocked = uploadBtn.disabled;
           uploadBtn.disabled  = !isLocked;
           libraryBtn.disabled = !isLocked;
+          r2Btn.disabled      = !isLocked;
           photoLockImg.src = isLocked ? '../img/svg-icons/lock-open.svg' : '../img/svg-icons/lock.svg';
           photoLockBtn.title = isLocked ? 'Заблокировать' : 'Разблокировать';
         });
@@ -254,7 +255,15 @@ function buildFields(pageNum) {
         if (libraryBtn.disabled) return;
         openMediaLibraryPicker(f, pageNum, thumb, status, updateThumbMeta);
       });
+      var r2Btn = document.createElement('button');
+      r2Btn.className = 'btn-upload btn-upload--library';
+      r2Btn.textContent = '📁 Каталог изображений R2';
+      r2Btn.addEventListener('click', function() {
+        if (r2Btn.disabled) return;
+        openMediaLibraryPicker(f, pageNum, thumb, status, updateThumbMeta, 'r2');
+      });
       if (f.locked) libraryBtn.disabled = true;
+      if (f.locked) r2Btn.disabled = true;
 
       fileInput.addEventListener('change', async function() {
         var file = fileInput.files[0];
@@ -287,7 +296,28 @@ function buildFields(pageNum) {
       var thumbMeta = document.createElement('div');
       thumbMeta.className = 'upload-thumb-meta';
 
+      // Убрать фото можно всегда (в том числе выбранное из медиатеки), после подтверждения
+      var removeBtn = document.createElement('button');
+      removeBtn.className   = 'btn-upload btn-upload--remove';
+      removeBtn.textContent = '✕ Remove photo / Убрать фото';
+      removeBtn.style.display = data[f.key] ? '' : 'none';
+      removeBtn.addEventListener('click', function() {
+        if (!window.confirm('Вы уверены, что хотите убрать фото? / Remove this photo?')) return;
+        if (fieldData[pageNum]) delete fieldData[pageNum][f.key];
+        thumb.removeAttribute('src');
+        thumb.style.display = 'none';
+        thumbMeta.textContent = '';
+        removeBtn.style.display = 'none';
+        status.textContent = '';
+        try {
+          var slide = document.getElementById('slide-frame').contentDocument.querySelector(f.target);
+          if (slide) slide.style.backgroundImage = '';
+        } catch (e) { /* превью обновится при следующей загрузке страницы */ }
+        scheduleSave();
+      });
+
       function updateThumbMeta(url, fileName) {
+        removeBtn.style.display = url ? '' : 'none';
         if (!url) { thumbMeta.textContent = ''; return; }
         var tmpImg = new Image();
         tmpImg.onload = function() {
@@ -303,6 +333,8 @@ function buildFields(pageNum) {
       group.appendChild(thumbMeta);
       if (!f.locked) group.appendChild(uploadBtn);
       group.appendChild(libraryBtn);
+      group.appendChild(r2Btn);
+      group.appendChild(removeBtn);
       group.appendChild(fileInput);
       group.appendChild(status);
 
@@ -433,16 +465,21 @@ function scheduleSave() {
 
 var _mediaPickerTarget = null; // { field, pageNum, thumb, status, updateThumbMeta }
 
-function openMediaLibraryPicker(field, pageNum, thumb, status, updateThumbMeta) {
+// source = 'r2': открыть медиатеку сразу с фильтром «Каталог изображений R2»
+function openMediaLibraryPicker(field, pageNum, thumb, status, updateThumbMeta, source) {
   var typeFolder = (typeof mediaTypeFolder === 'function') ? mediaTypeFolder() : null;
   var facility   = (typeof mediaFacilityName === 'function') ? mediaFacilityName() : null;
   var category   = field.category || 'General';
 
   var qs = '?picker=1&category=' + encodeURIComponent(category);
-  if (typeFolder) qs += '&type=' + encodeURIComponent(typeFolder);
-  if (meta.country) qs += '&country=' + encodeURIComponent(meta.country);
-  if (meta.city)    qs += '&city=' + encodeURIComponent(meta.city);
-  if (facility)     qs += '&facility=' + encodeURIComponent(facility);
+  if (source === 'r2') {
+    qs = '?picker=1&source=r2';
+  } else {
+    if (typeFolder) qs += '&type=' + encodeURIComponent(typeFolder);
+    if (meta.country) qs += '&country=' + encodeURIComponent(meta.country);
+    if (meta.city)    qs += '&city=' + encodeURIComponent(meta.city);
+    if (facility)     qs += '&facility=' + encodeURIComponent(facility);
+  }
 
   _mediaPickerTarget = { field: field, pageNum: pageNum, thumb: thumb, status: status, updateThumbMeta: updateThumbMeta };
   window.open('../media-library.html' + qs, 'mediaLibraryPicker', 'width=1000,height=800');

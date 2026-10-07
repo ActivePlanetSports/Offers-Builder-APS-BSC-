@@ -329,3 +329,7 @@ textarea.field-input {
   text-align: center;
 }
 
+
+.btn-upload--remove { margin-top: 4px; }
+
+.btn-upload--remove:hover { border-color: #a04040; color: #ffd6d6; }

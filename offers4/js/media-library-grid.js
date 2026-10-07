@@ -34,40 +34,23 @@ function mlDatesHtml(f) {
     + '<div class="ml-photo-meta"><span class="ml-meta-label">Updated:</span> ' + d + '</div>';
 }
 
-function mlPhotoPageUrl(f) { return 'photo.html?key=' + encodeURIComponent(f.key); }
+function mlPhotoPageUrl(f) {
+  return 'photo.html?key=' + encodeURIComponent(f.key) + (f.source === 'r2' ? '&src=r2' : '');
+}
 
 function mlHas(v) { return v ? mlEsc(v) : '<span class="ml-missing">—</span>'; }
 
 function mlCardInfoHtml(f) {
+  if (f.source === 'r2') {
+    return '<div class="ml-photo-tags"><span class="ml-photo-tag">R2 catalog</span></div>'
+      + '<div class="ml-photo-meta"><span class="ml-meta-label">Folder:</span> ' + mlHas(f.folder) + '</div>';
+  }
   const objLabel = f.type === 'Accommodation' ? 'Accommodation' : 'Facility';
   return '<div class="ml-photo-tags"><span class="ml-photo-tag">' + mlEsc(f.type) + '</span>'
     + '<span class="ml-photo-tag">' + mlEsc(f.category) + '</span></div>'
     + '<div class="ml-photo-meta"><span class="ml-meta-label">Country:</span> ' + mlHas(f.country) + '</div>'
     + '<div class="ml-photo-meta"><span class="ml-meta-label">City:</span> ' + mlHas(f.city) + '</div>'
     + '<div class="ml-photo-meta"><span class="ml-meta-label">' + objLabel + ':</span> ' + mlHas(f.facility) + '</div>';
-}
-
-// Скачать оригинал через прокси (у него настроен CORS); no-store — см. pdf-download.js
-async function mlDownloadOriginal(f, btn) {
-  const label = btn.textContent;
-  btn.disabled    = true;
-  btn.textContent = '...';
-  try {
-    const res = await fetch(ML_PROXY_BASE + encodeURI(f.key), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const blobUrl = URL.createObjectURL(await res.blob());
-    const a = document.createElement('a');
-    a.href     = blobUrl;
-    a.download = f.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-  } catch (e) {
-    window.open(f.url, '_blank', 'noopener');
-  }
-  btn.disabled    = false;
-  btn.textContent = label;
 }
 
 const ML_COPY_TIP = 'Copies the public file link: paste it into MODX, an email or a chat /\n'

@@ -12,7 +12,7 @@ const ML_COUNTRIES = [
   'USA',
 ];
 
-const mlState = { type: '', category: '' };
+const mlState = { type: '', category: '', source: '' };
 
 let mlOffers = []; // все офферы — источник городов для повторного использования
 
@@ -104,6 +104,11 @@ function prefillFromParams() {
     mlState.category = category;
     document.querySelectorAll('#ml-category-chips .ml-chip').forEach(b => b.classList.toggle('on', b.dataset.category === category));
   }
+  const source = mlParams.get('source');
+  if (source) {
+    mlState.source = source;
+    document.querySelectorAll('#ml-source-chips .ml-chip').forEach(b => b.classList.toggle('on', b.dataset.source === source));
+  }
   if (country)  document.getElementById('ml-country').value  = country;
   if (city)     document.getElementById('ml-city').value     = city;
   if (facility) document.getElementById('ml-facility').value = facility;
@@ -131,6 +136,7 @@ function mlApplyFilter() {
   const city     = document.getElementById('ml-city').value;
   const facility = document.getElementById('ml-facility').value;
   const list = mlAll.filter(f =>
+    (!mlState.source || (f.source === 'r2') === (mlState.source === 'r2')) &&
     (!mlState.type || f.type === mlState.type) &&
     (!mlState.category || f.category === mlState.category) &&
     mlContains(f.country, country) && mlContains(f.city, city) && mlContains(f.facility, facility));
@@ -145,8 +151,11 @@ async function mlLoadAll() {
     const res  = await fetch(API + '/api/photos-list?prefix=');
     const data = await res.json();
     mlBuildUsage(mlOffers);
-    mlAll = (data.files || []).map(mlParseFile).filter(Boolean)
+    const library = (data.files || []).map(mlParseFile).filter(Boolean)
       .sort((x, y) => x.key.localeCompare(y.key));
+    let r2 = [];
+    try { r2 = await mlFetchR2List(); } catch (e) { r2 = []; }
+    mlAll = library.concat(r2);
     mlApplyFilter();
   } catch (e) {
     grid.innerHTML = '<div class="ml-empty">Ошибка загрузки списка: ' + e.message + '</div>';
@@ -185,9 +194,20 @@ function initUpload() {
   });
 }
 
+function mlResetFilters() {
+  mlState.type = '';
+  mlState.category = '';
+  mlState.source = '';
+  document.querySelectorAll('.ml-chip').forEach(b => b.classList.remove('on'));
+  ['ml-country', 'ml-city', 'ml-facility'].forEach(id => { document.getElementById(id).value = ''; });
+  updateCityDatalist();
+  mlApplyFilter();
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   initChips('ml-type-chips', 'type', 'type');
   initChips('ml-category-chips', 'category', 'category');
+  initChips('ml-source-chips', 'source', 'source');
   initCountryDatalist();
   initUpload();
   initPickerBanner();
@@ -197,6 +217,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('ml-country').addEventListener('input', () => { updateCityDatalist(); mlApplyFilter(); });
   document.getElementById('ml-city').addEventListener('input', mlApplyFilter);
   document.getElementById('ml-facility').addEventListener('input', mlApplyFilter);
+  document.getElementById('ml-reset-btn').addEventListener('click', mlResetFilters);
   document.getElementById('ml-browse-btn').addEventListener('click', mlLoadAll);
   mlLoadAll();
 });
