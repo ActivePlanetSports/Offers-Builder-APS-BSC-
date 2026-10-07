@@ -18,15 +18,15 @@ const VERSION_LABELS = (typeof OFFER_VERSIONS !== 'undefined')
 const BRAND_META = {
   activeplanetsports: {
     sports:       ['football', 'swimming', 'athletics', 'basketball', 'tennis'],
-    managers:     ['oleg', 'diana', 'violetta'],
-    has13:        ['oleg', 'diana', 'violetta'],
-    readyManagers: ['oleg', 'diana', 'violetta'], // менеджеры с готовыми слайдами
+    managers:     ['oleg', 'diana', 'violetta', 'ruslana'],
+    has13:        ['oleg', 'diana', 'violetta', 'ruslana'],
+    readyManagers: ['oleg', 'diana', 'violetta', 'ruslana'], // менеджеры с готовыми слайдами
   },
   bestcampsports: {
     sports:        ['football', 'swimming', 'athletics', 'basketball', 'tennis'],
-    managers:      ['oleg', 'diana', 'violetta'],
-    has13:         ['oleg', 'diana', 'violetta'],
-    readyManagers: ['oleg', 'diana', 'violetta'],
+    managers:      ['oleg', 'diana', 'violetta', 'ruslana'],
+    has13:         ['oleg', 'diana', 'violetta', 'ruslana'],
+    readyManagers: ['oleg', 'diana', 'violetta', 'ruslana'],
   },
 };
 
@@ -40,7 +40,7 @@ const PRICE_FILES = {
 };
 
 const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball', tennis: '🎾 Tennis' };
-const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta' };
+const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta', ruslana: 'Ruslana' };
 const PRICES_LABELS  = { standard: '2 цены', triple: '3 цены', '4prices': '4 цены', '5prices': '5 цен' };
 const BRAND_LABELS   = { activeplanetsports: 'ActivePlanet Sports', bestcampsports: 'BestSportCamps' };
 
@@ -54,11 +54,11 @@ const SLIDE_COUNTS = {
   '06': 1,
   '07': 1,
   '08': 1,
-  '09': 3, // oleg, diana, violetta
+  '09': 4, // oleg, diana, violetta, ruslana
   '10': 4, // football, swimming, athletics, basketball
   '11': 4, // football, swimming, athletics, basketball
   '12': 1,
-  '13': 3, // oleg, diana, violetta
+  '13': 4, // oleg, diana, violetta, ruslana
 };
 
 const BSC_SLIDE_COUNTS = {
@@ -70,11 +70,11 @@ const BSC_SLIDE_COUNTS = {
   '06': 1,
   '07': 1,
   '08': 1,
-  '09': 3, // oleg, diana, violetta — все готовы
+  '09': 4, // oleg, diana, violetta, ruslana — все готовы
   '10': 4, // football готов, остальные заглушки
   '11': 4, // football готов, остальные заглушки
   '12': 1,
-  '13': 3, // oleg, diana, violetta — diana/violetta заглушки
+  '13': 4, // oleg, diana, violetta, ruslana — diana/violetta заглушки
 };
 
 function slideLabel(displayNum, srcNum, name) {

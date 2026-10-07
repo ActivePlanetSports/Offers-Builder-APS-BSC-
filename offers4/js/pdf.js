@@ -3,15 +3,15 @@
 const BRAND_META = {
   activeplanetsports: {
     sports:        ['football', 'swimming', 'athletics', 'basketball'],
-    managers:      ['oleg', 'diana', 'violetta'],
-    has13:         ['oleg', 'diana', 'violetta'],
-    readyManagers: ['oleg', 'diana', 'violetta'],
+    managers:      ['oleg', 'diana', 'violetta', 'ruslana'],
+    has13:         ['oleg', 'diana', 'violetta', 'ruslana'],
+    readyManagers: ['oleg', 'diana', 'violetta', 'ruslana'],
   },
   bestcampsports: {
     sports:        ['football'],
-    managers:      ['oleg', 'diana', 'violetta'],
-    has13:         ['oleg', 'diana', 'violetta'],
-    readyManagers: ['oleg', 'diana', 'violetta'],
+    managers:      ['oleg', 'diana', 'violetta', 'ruslana'],
+    has13:         ['oleg', 'diana', 'violetta', 'ruslana'],
+    readyManagers: ['oleg', 'diana', 'violetta', 'ruslana'],
   },
 };
 
@@ -24,7 +24,7 @@ const PRICE_FILES = {
 
 const BRAND_LABELS   = { activeplanetsports: 'ActivePlanet Sports', bestcampsports: 'BestSportCamps' };
 const SPORT_LABELS   = { football: '⚽ Football Soccer', swimming: '🏊 Swimming', athletics: '🏃 Athletics', basketball: '🏀 Basketball' };
-const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta' };
+const MANAGER_LABELS = { oleg: 'Oleg', diana: 'Diana', violetta: 'Violetta', ruslana: 'Ruslana' };
 const PRICES_LABELS  = { standard: '2 цены', triple: '3 цены', '4prices': '4 цены', '5prices': '5 цен' };
 
 const PLACEHOLDER = 'common/placeholder.html'; // SHORT_PAGE_IDS приходит из editor/js/fields.js

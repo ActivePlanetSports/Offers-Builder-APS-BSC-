@@ -70,6 +70,7 @@ function updateCounts() {
   set(countEl('n-manager-oleg'),     count(o => o.manager === 'oleg'));
   set(countEl('n-manager-diana'),    count(o => o.manager === 'diana'));
   set(countEl('n-manager-violetta'), count(o => o.manager === 'violetta'));
+  set(countEl('n-manager-ruslana'),  count(o => o.manager === 'ruslana'));
 
   set(countEl('n-lang-all'), base.length);
   set(countEl('n-lang-en'),  count(o => o.lang === 'EN'));

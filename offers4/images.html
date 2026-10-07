@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Все изображения · ActivePlanet</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/images.css?v=2">
+  <link rel="stylesheet" href="css/images.css?v=3">
 </head>
 <body>
 
@@ -20,17 +20,21 @@
     </div>
   </header>
 
-  <main class="images-main" id="images-main">
-    <div class="empty">
-      <img src="img/svg-icons/folder.svg" alt="" class="empty-icon">
-      <div class="empty-title">Loading...</div>
-    </div>
-  </main>
+  <div class="images-columns">
+    <aside class="filters-sidebar" id="filters-sidebar"></aside>
+    <main class="images-main" id="images-main">
+      <div class="empty">
+        <img src="img/svg-icons/folder.svg" alt="" class="empty-icon">
+        <div class="empty-title">Loading...</div>
+      </div>
+    </main>
+  </div>
 
   <footer class="footer">2026 · <a href="versions.html" class="version-link">v1.9.11</a></footer>
 
   <script src="js/api.js?v=2"></script>
   <script src="editor/js/fields.js?v=2"></script>
-  <script src="js/images.js?v=2"></script>
+  <script src="js/images-filters.js?v=1"></script>
+  <script src="js/images.js?v=3"></script>
 </body>
 </html>

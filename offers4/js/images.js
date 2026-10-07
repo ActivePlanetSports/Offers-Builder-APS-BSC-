@@ -1,17 +1,18 @@
-// images.js — все загруженные картинки офферов: превью, оффер, подпись, размер, формат, имя файла
+// images.js — все загруженные картинки офферов: превью, оффер, подпись, размер, формат, дата загрузки
 
-const R2_BASE = 'https://pub-7817a8b908464dac92fff779e004895c.r2.dev/';
+const R2_BASE       = 'https://pub-7817a8b908464dac92fff779e004895c.r2.dev/';
+const R2_PROXY_BASE = 'https://offer-photos-proxy.design-b52.workers.dev/';
 
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 function enc(s) { return encodeURIComponent(s || ''); }
 
-// ── Список файлов из R2 (через Worker — без проблем с CORS) — имя файла + вес ──
+// ── Список файлов из R2 (через Worker — без проблем с CORS) — вес и дата загрузки ──
 async function loadPhotoMeta() {
   const map = {};
   try {
     const res  = await fetch(API + '/api/photos-list?prefix=');
     const data = await res.json();
-    (data.files || []).forEach(f => { map[f.key] = f.size; });
+    (data.files || []).forEach(f => { map[f.key] = { size: f.size, uploaded: f.uploaded }; });
   } catch (e) {}
   return map;
 }
@@ -38,8 +39,17 @@ function fileFormat(url) {
   return m ? m[1].toUpperCase() : '—';
 }
 
+function formatDate(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d)) return '';
+  return d.toLocaleString('ru-RU', {
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  });
+}
+
 // ── Собрать все фото-поля из всех офферов ──
-function collectImages(offers) {
+function collectImages(offers, photoMeta) {
   const items = [];
   offers.forEach(o => {
     const data = offerData(o);
@@ -51,16 +61,70 @@ function collectImages(offers) {
         const url = pageData[f.key];
         if (!url) return;
         const caption = f.cap ? (pageData[f.cap.key] || f.cap.def || '') : '';
-        items.push({ url, caption, offer: o, pageLabel: page.label });
+        const key     = urlToKey(url);
+        const meta    = key ? photoMeta[key] : null;
+        items.push({
+          url, caption, offer: o, pageLabel: page.label, key,
+          format:   fileFormat(url),
+          fileName: (key || url || '').split('/').pop(),
+          size:     meta ? meta.size : null,
+          uploaded: meta ? meta.uploaded : '',
+        });
       });
     });
   });
   return items;
 }
 
-function renderCard(item, photoMeta) {
+// ── Скачать оригинал: через прокси (R2 отдаёт CORS только ему), при ошибке — открыть в новой вкладке ──
+async function downloadOriginal(item, btn) {
+  if (!item.key) { window.open(item.url, '_blank', 'noopener'); return; }
+  const label = btn.textContent;
+  btn.disabled    = true;
+  btn.textContent = '...';
+  try {
+    const res = await fetch(R2_PROXY_BASE + encodeURI(item.key));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blobUrl = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href     = blobUrl;
+    a.download = item.fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  } catch (e) {
+    window.open(item.url, '_blank', 'noopener');
+  }
+  btn.disabled    = false;
+  btn.textContent = label;
+}
+
+function renderActions(item) {
+  const box = document.createElement('div');
+  box.className = 'image-actions';
+
+  const open = document.createElement('a');
+  open.className = 'image-btn';
+  open.href      = item.url;
+  open.target    = '_blank';
+  open.rel       = 'noopener';
+  open.textContent = 'Открыть в полном размере';
+
+  const download = document.createElement('button');
+  download.className   = 'image-btn';
+  download.textContent = 'Скачать оригинал';
+  download.addEventListener('click', () => downloadOriginal(item, download));
+
+  box.appendChild(open);
+  box.appendChild(download);
+  return box;
+}
+
+function renderCard(item) {
   const card = document.createElement('div');
   card.className = 'image-card';
+  item.el = card;
 
   const thumb = document.createElement('div');
   thumb.className = 'image-thumb';
@@ -71,27 +135,31 @@ function renderCard(item, photoMeta) {
 
   const meta = document.createElement('div');
   meta.className = 'image-meta-badge';
-  meta.textContent = fileFormat(item.url);
+  meta.textContent = item.format;
   thumb.appendChild(meta);
 
   img.addEventListener('load', () => {
-    meta.textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' · ' + fileFormat(item.url);
+    item.w = img.naturalWidth;
+    item.h = img.naturalHeight;
+    meta.textContent = item.w + ' × ' + item.h + ' · ' + item.format;
+    scheduleFilterRefresh();
   });
 
   card.appendChild(thumb);
 
-  const key      = urlToKey(item.url);
-  const fileName = key ? key.split('/').pop() : (item.url || '').split('/').pop();
-  const size     = key ? photoMeta[key] : undefined;
-  const sizeKb   = size != null ? Math.round(size / 1024) + ' KB' : '';
+  const sizeKb = item.size != null ? Math.round(item.size / 1024) + ' KB' : '';
+  const date   = formatDate(item.uploaded);
 
   const body = document.createElement('div');
   body.className = 'image-body';
   body.innerHTML =
     (item.caption ? '<div class="image-caption">' + item.caption + '</div>' : '<div class="image-caption image-caption--empty">Без подписи</div>') +
     '<div class="image-page">' + item.pageLabel + '</div>' +
-    '<div class="image-file" title="' + fileName + '">' + fileName + (sizeKb ? ' · ' + sizeKb : '') + '</div>' +
-    '<a class="image-offer-link" href="' + editUrl(item.offer) + '">' + (item.offer.name || item.offer.id) + '</a>';
+    '<div class="image-file" title="' + item.fileName + '">' + item.fileName + (sizeKb ? ' · ' + sizeKb : '') + '</div>' +
+    (date ? '<div class="image-date">Загружено: ' + date + '</div>' : '');
+  body.appendChild(renderActions(item));
+  body.insertAdjacentHTML('beforeend',
+    '<a class="image-offer-link" href="' + editUrl(item.offer) + '">' + (item.offer.name || item.offer.id) + '</a>');
   card.appendChild(body);
 
   return card;
@@ -100,7 +168,7 @@ function renderCard(item, photoMeta) {
 function render(offers, photoMeta) {
   const main    = document.getElementById('images-main');
   const counter = document.getElementById('count-total');
-  const items   = collectImages(offers);
+  const items   = collectImages(offers, photoMeta);
 
   counter.textContent = items.length ? `(${items.length})` : '';
   main.innerHTML = '';
@@ -116,8 +184,9 @@ function render(offers, photoMeta) {
 
   const grid = document.createElement('div');
   grid.className = 'images-grid';
-  items.forEach(item => grid.appendChild(renderCard(item, photoMeta)));
+  items.forEach(item => grid.appendChild(renderCard(item)));
   main.appendChild(grid);
+  buildFilters(items);
 }
 
 async function init() {
