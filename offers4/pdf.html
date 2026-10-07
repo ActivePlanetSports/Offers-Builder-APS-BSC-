@@ -32,6 +32,12 @@
         Download data &amp; images
       </button>
       <div class="download-status" id="download-status"></div>
+      <button class="btn-print btn-download" id="btn-import">
+        <img src="img/svg-icons/folder.svg" alt="">
+        Import from backup
+      </button>
+      <input type="file" id="import-file" accept=".zip" hidden>
+      <div class="download-status" id="import-status"></div>
       <a class="btn-back" id="btn-catalog" href="catalog2.html">Go to catalog</a>
       <a class="btn-back" id="btn-back" href="#">← Back to editor</a>
     </div>
@@ -45,7 +51,9 @@
   <script src="js/zip-writer.js?v=1"></script>
   <script src="js/offer-backup-json.js?v=1"></script>
   <script src="js/backup-core.js?v=1"></script>
+  <script src="js/zip-reader.js?v=1"></script>
   <script src="js/pdf-download.js?v=5"></script>
-  <script src="js/pdf.js?v=6"></script>
+  <script src="js/backup-import.js?v=1"></script>
+  <script src="js/pdf.js?v=7"></script>
 </body>
 </html>

@@ -839,6 +839,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     downloadOfferBackup(state.offer, offerRecord, fieldData, document.getElementById('btn-download'),
       document.getElementById('download-status'));
   });
+  setupBackupImport(document.getElementById('btn-import'), document.getElementById('import-file'),
+    document.getElementById('import-status'));
   const editorUrl = state.offer
     ? 'editor/editor.html?offer=' + encodeURIComponent(state.offer)
     : 'editor/editor.html';
