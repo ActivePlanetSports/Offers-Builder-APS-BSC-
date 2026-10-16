@@ -26,24 +26,13 @@ document.querySelectorAll('.stats-period-btn').forEach(btn => {
   });
 });
 
-// ── Переключение табов ──
-
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tab = btn.dataset.tab;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b === btn));
-    document.getElementById('tab-catalog').classList.toggle('hidden', tab !== 'catalog');
-    document.getElementById('tab-stats').classList.toggle('hidden', tab !== 'stats');
-    if (tab === 'stats') renderStats();
-  });
-});
-
 // ── Переключение режима: All / Created only / Updated only ──
 
 document.querySelectorAll('.stats-mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     statsMode    = btn.dataset.mode;
     selectedDate = null;
+    selectedWeek = null;
     document.querySelectorAll('.stats-mode-btn').forEach(b => b.classList.toggle('on', b === btn));
     renderStats();
   });
@@ -55,6 +44,7 @@ document.getElementById('stats-prev').addEventListener('click', () => {
   statsMonth--;
   if (statsMonth < 0) { statsMonth = 11; statsYear--; }
   selectedDate = null;
+  selectedWeek = null;
   renderStats();
 });
 
@@ -62,6 +52,7 @@ document.getElementById('stats-next').addEventListener('click', () => {
   statsMonth++;
   if (statsMonth > 11) { statsMonth = 0; statsYear++; }
   selectedDate = null;
+  selectedWeek = null;
   renderStats();
 });
 
@@ -310,6 +301,10 @@ function renderMonthGrid(chartId, year, month) {
     head.textContent = name;
     chart.appendChild(head);
   });
+  const weekHead = document.createElement('div');
+  weekHead.className = 'calendar-head';
+  weekHead.textContent = 'Week';
+  chart.appendChild(weekHead);
 
   const firstDow = mondayFirstIndex(new Date(year, month, 1).getDay());
   for (let i = 0; i < firstDow; i++) {
@@ -346,10 +341,14 @@ function renderMonthGrid(chartId, year, month) {
       cell.style.setProperty('--heat', heat);
       cell.addEventListener('click', () => {
         selectedDate = isSelected ? null : { year, month, day };
+        selectedWeek = null;
         renderStats();
       });
     }
     chart.appendChild(cell);
+
+    const pos = (firstDow + day - 1) % 7;
+    if (pos === 6 || day === daysInMonth) appendWeekCell(chart, year, month, day, pos);
   }
 }
 
@@ -363,6 +362,8 @@ function renderStats() {
 
   renderSummary();
 
+  renderMonthSummary('stats-month-summary-prev', prevYear, prevMonth);
+  renderMonthSummary('stats-month-summary-curr', statsYear, statsMonth);
   renderMonthGrid('stats-chart-prev', prevYear, prevMonth);
   renderMonthGrid('stats-chart-curr', statsYear, statsMonth);
 
@@ -403,6 +404,11 @@ function fillColumn(containerId, list) {
 function renderDayDetail() {
   const wrap  = document.getElementById('stats-day-detail');
   const title = document.getElementById('stats-day-title');
+
+  if (selectedWeek) {
+    renderWeekDetail();
+    return;
+  }
 
   if (!selectedDate) {
     wrap.classList.add('hidden');

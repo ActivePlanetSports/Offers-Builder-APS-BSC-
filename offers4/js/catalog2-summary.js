@@ -31,12 +31,15 @@ function updateCatalogSummary() {
   setSummaryCell('summary-manager', withManagers, total + ' × ' + managers + (managers === 1 ? ' manager' : ' managers'));
   setSummaryCell('summary-both',    withBrands, withManagers + ' × ' + brands + (brands === 1 ? ' brand' : ' brands'));
 
-  setTemplateCount('summary-facility-value', SECTIONS.sportfacility);
-  setTemplateCount('summary-accom-value', SECTIONS.accommodation);
+  const testNote = filters.excludeTest ? ' · without test' : (filters.onlyTest ? ' · only test' : ' · with test');
+  setTemplateCount('summary-facility', SECTIONS.sportfacility, 'Pages 4-5' + testNote);
+  setTemplateCount('summary-accom', SECTIONS.accommodation, 'Pages 6-7-8' + testNote);
 }
 
-// Число готовых наборов страниц (как на главной), по всем офферам без учёта фильтров
-function setTemplateCount(id, cfg) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = groupOffers(offers, cfg).length;
+// Число готовых наборов страниц: по тем же офферам, что и первая цифра (учёт Exclude test / Only test)
+function setTemplateCount(id, cfg, caption) {
+  const el = document.getElementById(id + '-value');
+  if (el) el.textContent = groupOffers(summaryBase(), cfg).length;
+  const cap = document.getElementById(id + '-caption');
+  if (cap) cap.textContent = caption + ' · open section →';
 }

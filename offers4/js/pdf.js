@@ -831,6 +831,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const slides = getSlides(state);
 
   buildMeta(state);
+  if (typeof renderOfferInfo === 'function') renderOfferInfo(offerRecord);
   const slideFrames = await buildSlides(slides, fieldData, meta);
 
   document.getElementById('btn-print').addEventListener('click', () => window.print());

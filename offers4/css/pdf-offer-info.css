@@ -1,0 +1,25 @@
+/* pdf-offer-info.css — блок «Данные оффера» в правой панели PDF-превью */
+
+@media screen {
+  .info-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .info-value { word-break: break-word; }
+  .info-value a { color: #6aa9ff; text-decoration: none; word-break: break-all; }
+  .info-value a:hover { text-decoration: underline; }
+  .info-line { margin-top: 2px; }
+  .info-line b { font-weight: 500; color: var(--muted); }
+  .info-empty { color: var(--muted); }
+}
+
+/* Узкие экраны: короткие поля в два столбца, длинные на всю ширину */
+@media screen and (max-width: 899px) {
+  .ctrl-offer .ctrl-row { flex: 1 1 140px; }
+  .ctrl-offer .ctrl-row--wide { flex: 1 1 100%; }
+  .ctrl-offer .info-title { flex: 1 1 100%; }
+}

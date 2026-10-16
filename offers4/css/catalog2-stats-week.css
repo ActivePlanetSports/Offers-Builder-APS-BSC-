@@ -1,0 +1,15 @@
+/* catalog2-stats-week.css — колонка Week в календаре статистики */
+
+.calendar-cell--week {
+  background: rgba(91, 155, 213, 0.06);
+  border-style: dashed;
+}
+
+.calendar-cell--week-active {
+  background: rgba(91, 155, 213, 0.18);
+}
+
+.calendar-cell--week .calendar-day {
+  font-weight: 700;
+  color: #5b9bd5;
+}

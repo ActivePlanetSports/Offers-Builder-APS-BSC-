@@ -1,0 +1,76 @@
+/* pdf-responsive.css — адаптив PDF-превью: страницы по ширине экрана, панель управления сверху на узких экранах */
+
+/* Масштаб страниц (--s задаёт js/pdf-fit.js); в печати не действует */
+@media screen {
+  .page-wrap {
+    width: calc(595px * var(--s, 1));
+    height: calc(842px * var(--s, 1));
+  }
+
+  .page-wrap iframe {
+    transform: scale(var(--s, 1));
+    transform-origin: top left;
+  }
+}
+
+/* Планшеты и телефоны: панель управления над страницами */
+@media screen and (max-width: 899px) {
+  body {
+    margin-right: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #slides {
+    padding: 16px 12px 40px;
+    gap: 16px;
+  }
+
+  #controls {
+    position: static;
+    order: -1;
+    width: 100%;
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .ctrl-logo { padding: 12px 16px 8px; }
+  .ctrl-logo img { width: 150px; }
+  .ctrl-header { padding: 10px 16px; }
+
+  .ctrl-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 10px 16px;
+  }
+
+  .slide-count { padding: 8px 16px; }
+
+  .ctrl-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 0;
+    padding: 12px 16px;
+  }
+
+  .btn-print, .btn-back {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .download-status {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+/* Узкие телефоны (320–359): кнопки в один столбец */
+@media screen and (max-width: 359px) {
+  .ctrl-buttons { grid-template-columns: 1fr; }
+  #slides { padding: 12px 8px 32px; }
+  .ctrl-logo img { width: 130px; }
+}

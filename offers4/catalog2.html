@@ -40,8 +40,8 @@
     <div class="catalog-main">
 
       <div class="tabs-bar">
-        <button class="tab-btn on" data-tab="catalog">Каталог офферов</button>
-        <button class="tab-btn" data-tab="stats">Информация и Статистика</button>
+        <a class="tab-btn on" href="catalog2.html">Каталог офферов</a>
+        <a class="tab-btn" href="stats.html">Информация и Статистика</a>
       </div>
 
       <div class="tab-panel" id="tab-catalog">
@@ -65,12 +65,12 @@
         <a class="summary-cell summary-cell--link" href="templates-facility.html">
           <div class="summary-value" id="summary-facility-value">–</div>
           <div class="summary-label">Sports facility templates</div>
-          <div class="summary-caption">Pages 4-5 · open section →</div>
+          <div class="summary-caption" id="summary-facility-caption">Pages 4-5 · open section →</div>
         </a>
         <a class="summary-cell summary-cell--link" href="templates-hotel.html">
           <div class="summary-value" id="summary-accom-value">–</div>
           <div class="summary-label">Accommodation templates</div>
-          <div class="summary-caption">Pages 6-7-8 · open section →</div>
+          <div class="summary-caption" id="summary-accom-caption">Pages 6-7-8 · open section →</div>
         </a>
       </section>
 
@@ -172,64 +172,6 @@
       </div>
       </div>
 
-      <div class="tab-panel hidden" id="tab-stats">
-        <div class="stats-body">
-          <div class="stats-body-left">
-            <div class="stats-header">
-              <button class="stats-nav-btn" id="stats-prev">← Previous month</button>
-              <div class="stats-nav-hint">Showing previous and current month</div>
-              <button class="stats-nav-btn" id="stats-next">Next month →</button>
-            </div>
-            <div class="stats-mode-bar" id="stats-mode-bar">
-              <button class="stats-mode-btn on" data-mode="all">All</button>
-              <button class="stats-mode-btn" data-mode="created">Created only</button>
-              <button class="stats-mode-btn" data-mode="updated">Updated only</button>
-            </div>
-            <div class="stats-summary-row">
-              <div class="stats-summary" id="stats-summary"></div>
-              <div class="stats-period-bar" id="stats-period-bar">
-                <button class="stats-period-btn" data-period="today">Today</button>
-                <button class="stats-period-btn" data-period="week">Last work week</button>
-                <button class="stats-period-btn" data-period="month">This month</button>
-                <button class="stats-period-btn" data-period="lastMonth">Last month</button>
-                <button class="stats-period-btn on" data-period="all">All time</button>
-              </div>
-            </div>
-            <div class="calendar-block">
-              <div class="calendar-month-title" id="stats-month-label-prev"></div>
-              <div class="chart" id="stats-chart-prev"></div>
-            </div>
-            <div class="calendar-block">
-              <div class="calendar-month-title" id="stats-month-label-curr"></div>
-              <div class="chart" id="stats-chart-curr"></div>
-            </div>
-            <div class="stats-legend">
-              <span class="legend-item"><span class="legend-dot legend-dot--work"></span>Active day</span>
-              <span class="legend-item"><span class="legend-dot legend-dot--created"></span>Created</span>
-              <span class="legend-item"><span class="legend-dot legend-dot--updated"></span>Updated</span>
-              <span class="legend-item"><span class="legend-dot legend-dot--sameday"></span>Created &amp; updated</span>
-            </div>
-          </div>
-          <div class="day-detail hidden" id="stats-day-detail">
-            <div class="day-detail-title" id="stats-day-title"></div>
-            <div class="day-detail-columns">
-              <div class="day-detail-col">
-                <div class="day-detail-col-head day-detail-col-head--created" id="stats-col-created-head"></div>
-                <div class="day-detail-cards" id="stats-col-created"></div>
-              </div>
-              <div class="day-detail-col">
-                <div class="day-detail-col-head day-detail-col-head--updated" id="stats-col-updated-head"></div>
-                <div class="day-detail-cards" id="stats-col-updated"></div>
-              </div>
-              <div class="day-detail-col">
-                <div class="day-detail-col-head day-detail-col-head--sameday" id="stats-col-sameday-head"></div>
-                <div class="day-detail-cards" id="stats-col-sameday"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
 
   </div>
@@ -244,7 +186,6 @@
   <script src="js/templates-groups.js"></script>
   <script src="js/catalog2-summary.js?v=4"></script>
   <script src="js/catalog2.js?v=5"></script>
-  <script src="js/catalog2-stats.js?v=1"></script>
   <script src="js/zip-writer.js?v=1"></script>
   <script src="js/offer-backup-json.js?v=1"></script>
   <script src="js/backup-core.js?v=1"></script>

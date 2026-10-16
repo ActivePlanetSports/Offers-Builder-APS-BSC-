@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Проверка данных · ActivePlanet</title>
+  <link rel="stylesheet" href="css/data-check.css">
+  <link rel="stylesheet" href="css/data-check-filters.css">
+</head>
+<body>
+  <header class="top">
+    <h1><a class="top-back" href="index.html">← Главная</a> Проверка данных <span class="top-note">заполненность офферов, шаблоны, повторы</span></h1>
+    <label class="chk"><input type="checkbox" id="exclude-test" checked> Режим разработчика</label>
+    <label class="chk"><input type="checkbox" id="exclude-dates" checked> Исключить даты</label>
+    <div class="top-count" id="count"></div>
+  </header>
+
+  <div class="layout">
+  <aside class="side" id="filters"></aside>
+  <main class="wrap">
+    <div class="status" id="status">Загрузка…</div>
+    <table class="tbl" id="tbl" hidden>
+      <thead>
+        <tr>
+          <th class="col-id" data-sort="id">ID</th>
+          <th data-sort="name">Название</th>
+          <th class="col-test" data-sort="isTest">Тест</th>
+          <th class="col-date" data-sort="created">Создан</th>
+          <th class="col-date" data-sort="modified">Изменён</th>
+          <th data-sort="campLink">Ссылка на кемп</th>
+          <th data-sort="legacyLink">Ссылка на старый оффер</th>
+          <th data-sort="base">Base name</th>
+          <th data-sort="resortName">Resort</th>
+          <th data-sort="hotelName">Hotel</th>
+          <th data-sort="facilityName">Sports Facility</th>
+          <th data-sort="tplAccom">Шаблон места проживания (стр. 6–7–8)</th>
+          <th data-sort="tplFacility">Шаблон спортивного сооружения (стр. 4–5)</th>
+          <th data-sort="origin">Данные</th>
+          <th class="th-actions">Действия</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  </div>
+
+  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.16.2</a></footer>
+
+  <script src="js/versions.js"></script>
+  <script src="js/app-version.js"></script>
+  <script src="js/api.js"></script>
+  <script src="editor/js/fields.js"></script>
+  <script src="js/data-check-origin.js"></script>
+  <script src="js/data-check-templates.js"></script>
+  <script src="js/data-check-filters.js"></script>
+  <script src="js/data-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* catalog2-stats-month.css — итог за месяц в календаре статистики */
+
+.month-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.month-tile {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(26, 74, 138, 0.08);
+}
+
+.month-tile-value { font-size: 15px; font-weight: 700; color: var(--text); }
+.month-tile-label { font-size: 10px; color: var(--muted); }
+.month-tile--created .month-tile-value { color: rgb(139, 195, 74); }
+.month-tile--updated .month-tile-value { color: #5b9bd5; }
+.month-tile--sameday .month-tile-value { color: #c98a3a; }

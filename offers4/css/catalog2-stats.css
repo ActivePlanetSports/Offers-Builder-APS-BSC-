@@ -21,6 +21,11 @@
   cursor: pointer;
 }
 
+a.tab-btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
 .tab-btn.on {
   color: var(--text);
   border-bottom-color: var(--accent);
@@ -232,7 +237,7 @@
 
 .chart {
   display: grid;
-  grid-template-columns: repeat(7, 80px);
+  grid-template-columns: repeat(7, 80px) 100px;
   grid-auto-rows: 40px;
   gap: 3px;
 }
