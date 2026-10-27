@@ -114,6 +114,7 @@ function buildFilterPanel(list, onChange) {
     filterState.fill = {};
     document.getElementById('only-camp').checked = false;
     document.getElementById('only-legacy').checked = false;
+    document.getElementById('only-other').checked = false;
     buildFilterPanel(list, onChange);
     onChange();
   });

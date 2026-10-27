@@ -176,6 +176,7 @@ async function init() {
   document.getElementById('exclude-tpl').addEventListener('change', render);
   document.getElementById('only-camp').addEventListener('change', render);
   document.getElementById('only-legacy').addEventListener('change', render);
+  document.getElementById('only-other').addEventListener('change', render);
   render();
 }
 
