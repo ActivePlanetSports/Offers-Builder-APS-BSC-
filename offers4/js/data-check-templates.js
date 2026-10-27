@@ -107,12 +107,12 @@ function sameHtml(info) {
 
 function templateCell(o, section) {
   const info = o._tpl[section];
-  if (!info.filled.length && !info.sourceId && !info.users.length) return '<td class="cell-tpl empty miss">—</td>';
+  if (!info.filled.length && !info.sourceId && !info.users.length) return '<td class="cell-tpl col-tpl empty miss">—</td>';
   const fill = info.filled.length
-    ? '<div class="tpl-yes">Заполнено: стр. ' + info.filled.join(', ') + '</div>'
-      + '<div class="tpl-self">Шаблон: ' + templateLink(o, 'lnk-plain') + '</div>'
+    ? '<div class="tpl-yes">Заполнено:<br>стр. ' + info.filled.join(', ') + '</div>'
+      + '<div class="tpl-self">Шаблон:<br>' + templateLink(o, 'lnk-plain') + '</div>'
     : '<div class="tpl-none">Страницы не заполнены</div>';
-  return '<td class="cell-tpl' + (info.filled.length ? '' : ' miss') + '">' + fill + sourceHtml(info) + usersHtml(info) + sameHtml(info) + '</td>';
+  return '<td class="cell-tpl col-tpl' + (info.filled.length ? '' : ' miss') + '">' + fill + sourceHtml(info) + usersHtml(info) + sameHtml(info) + '</td>';
 }
 
 // Для сортировки: 0 — не заполнено, иначе 1 + сколько связанных офферов

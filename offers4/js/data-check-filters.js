@@ -25,16 +25,17 @@ const FILL_FILTERS = [
 
 const filterState = { search: '', select: {}, fill: {} };
 
-function offerMatches(o) {
+// skip — не учитывать один фильтр ('select:key' или 'fill:id'), нужно для цифр в списках
+function offerMatches(o, skip) {
   const q = filterState.search.trim().toLowerCase();
   if (q && !((o.id || '') + ' ' + (o.name || '')).toLowerCase().includes(q)) return false;
   for (const f of SELECT_FILTERS) {
     const want = filterState.select[f.key];
-    if (want && String(o[f.key] || '') !== want) return false;
+    if (skip !== 'select:' + f.key && want && String(o[f.key] || '') !== want) return false;
   }
   for (const f of FILL_FILTERS) {
     const want = filterState.fill[f.id];
-    if (want && f.has(o) !== (want === 'yes')) return false;
+    if (skip !== 'fill:' + f.id && want && f.has(o) !== (want === 'yes')) return false;
   }
   return true;
 }
@@ -56,6 +57,7 @@ function makeSelect(options, onChange) {
     const opt = document.createElement('option');
     opt.value = value;
     opt.textContent = text;
+    opt.dataset.text = text;
     sel.appendChild(opt);
   });
   sel.addEventListener('change', () => onChange(sel.value));
@@ -88,6 +90,8 @@ function buildFilterPanel(list, onChange) {
   SELECT_FILTERS.forEach(f => {
     const opts = [['', 'Все']].concat(uniqueValues(list, f.key).map(v => [v, v]));
     const sel = makeSelect(opts, v => { filterState.select[f.key] = v; onChange(); });
+    sel.dataset.kind = 'select';
+    sel.dataset.key = f.key;
     box.appendChild(makeField(f.label, sel));
   });
 
@@ -95,6 +99,8 @@ function buildFilterPanel(list, onChange) {
   FILL_FILTERS.forEach(f => {
     const sel = makeSelect([['', 'Любой'], ['yes', 'Заполнено'], ['no', 'Не заполнено']],
       v => { filterState.fill[f.id] = v; onChange(); });
+    sel.dataset.kind = 'fill';
+    sel.dataset.key = f.id;
     box.appendChild(makeField(f.label, sel));
   });
 
@@ -106,6 +112,8 @@ function buildFilterPanel(list, onChange) {
     filterState.search = '';
     filterState.select = {};
     filterState.fill = {};
+    document.getElementById('only-camp').checked = false;
+    document.getElementById('only-legacy').checked = false;
     buildFilterPanel(list, onChange);
     onChange();
   });

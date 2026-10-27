@@ -7,18 +7,32 @@
   <title>Проверка данных · ActivePlanet</title>
   <link rel="stylesheet" href="css/data-check.css">
   <link rel="stylesheet" href="css/data-check-filters.css">
+  <link rel="stylesheet" href="css/site-menu.css">
 </head>
 <body>
   <header class="top">
-    <h1><a class="top-back" href="index.html">← Главная</a> Проверка данных <span class="top-note">заполненность офферов, шаблоны, повторы</span></h1>
-    <label class="chk"><input type="checkbox" id="exclude-test" checked> Режим разработчика</label>
-    <label class="chk"><input type="checkbox" id="exclude-dates" checked> Исключить даты</label>
-    <div class="top-count" id="count"></div>
+    <div class="top-left">
+      <a href="index.html"><img class="top-logo" src="img/logos/aps-logo-for-dark-bg.svg" alt="ActivePlanet Sports"></a>
+      <h1>Проверка данных <span class="top-note">заполненность офферов, шаблоны, повторы</span></h1>
+    </div>
+    <div class="top-right">
+      <div class="top-count" id="count"></div>
+      <div class="sm" id="site-menu"></div>
+    </div>
   </header>
 
   <div class="layout">
   <aside class="side" id="filters"></aside>
   <main class="wrap">
+    <div class="options" id="options">
+      <label class="chk"><input type="checkbox" id="exclude-test" checked> Исключить тестовые</label>
+      <label class="chk"><input type="checkbox" id="dev-mode" checked> Режим разработчика</label>
+      <label class="chk"><input type="checkbox" id="exclude-dates" checked> Исключить даты</label>
+      <label class="chk"><input type="checkbox" id="exclude-base" checked> Исключить Base name</label>
+      <label class="chk"><input type="checkbox" id="exclude-tpl"> Исключить колонки шаблонов</label>
+      <label class="chk"><input type="checkbox" id="only-camp"> Только со ссылкой на кемп (<span id="only-camp-n">0</span>)</label>
+      <label class="chk"><input type="checkbox" id="only-legacy"> Только со ссылкой на старый оффер (<span id="only-legacy-n">0</span>)</label>
+    </div>
     <div class="status" id="status">Загрузка…</div>
     <table class="tbl" id="tbl" hidden>
       <thead>
@@ -30,13 +44,13 @@
           <th class="col-date" data-sort="modified">Изменён</th>
           <th data-sort="campLink">Ссылка на кемп</th>
           <th data-sort="legacyLink">Ссылка на старый оффер</th>
-          <th data-sort="base">Base name</th>
+          <th class="col-base" data-sort="base">Base name</th>
           <th data-sort="resortName">Resort</th>
           <th data-sort="hotelName">Hotel</th>
           <th data-sort="facilityName">Sports Facility</th>
-          <th data-sort="tplAccom">Шаблон места проживания (стр. 6–7–8)</th>
-          <th data-sort="tplFacility">Шаблон спортивного сооружения (стр. 4–5)</th>
-          <th data-sort="origin">Данные</th>
+          <th class="col-tpl" data-sort="tplFacility">Шаблон спортивного сооружения (стр. 4–5)</th>
+          <th class="col-tpl" data-sort="tplAccom">Шаблон места проживания (стр. 6–7–8)</th>
+          <th class="col-tpl" data-sort="origin">Данные</th>
           <th class="th-actions">Действия</th>
         </tr>
       </thead>
@@ -45,8 +59,9 @@
   </main>
   </div>
 
-  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.16.2</a></footer>
+  <footer class="footer">2026 · <a href="versions.html" class="version-link app-version">v1.16.3</a></footer>
 
+  <script src="js/site-menu.js"></script>
   <script src="js/versions.js"></script>
   <script src="js/app-version.js"></script>
   <script src="js/api.js"></script>
@@ -54,6 +69,8 @@
   <script src="js/data-check-origin.js"></script>
   <script src="js/data-check-templates.js"></script>
   <script src="js/data-check-filters.js"></script>
+  <script src="js/data-check-links.js"></script>
+  <script src="js/data-check-counts.js"></script>
   <script src="js/data-check.js"></script>
 </body>
 </html>

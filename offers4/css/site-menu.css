@@ -1,0 +1,44 @@
+/* site-menu.css — гамбургер-меню в шапке */
+
+.sm { position: relative; }
+
+.sm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sm-btn:hover { border-color: var(--blue-hi); }
+
+.sm-list {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  z-index: 50;
+  min-width: 280px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.sm-list[hidden] { display: none; }
+
+.sm-list a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.sm-list a:hover { background: rgba(74, 135, 238, 0.18); }
+.sm-list a.current { color: var(--blue-hi); font-weight: 600; }

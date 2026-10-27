@@ -64,7 +64,7 @@ function linkCell(value) {
   const v = String(value || '').trim();
   if (!v) return '<td class="cell-link empty miss">—</td>';
   const short = v.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const label = short.length > 34 ? short.slice(0, 33) + '…' : short;
+  const label = short;
   if (!/^https?:\/\//i.test(v)) return '<td class="cell-link" title="' + esc(v) + '">' + esc(label) + '</td>';
   return '<td class="cell-link"><a target="_blank" rel="noopener" title="' + esc(v) + '" href="' + esc(v) + '">'
     + esc(label) + '</a></td>';
@@ -99,13 +99,13 @@ function rowHtml(o) {
     + '<td class="cell-date col-date">' + esc(o.modified || '—') + '</td>'
     + linkCell(o.campLink)
     + linkCell(o.legacyLink)
-    + '<td class="cell-type' + (isFilled(o.base) ? '' : ' miss') + '">' + esc(o.base || '') + '</td>'
+    + '<td class="cell-type col-base' + (isFilled(o.base) ? '' : ' miss') + '">' + esc(o.base || '') + '</td>'
     + typeCell(o, 'resort', 'resortName')
     + typeCell(o, 'hotel', 'hotelName')
     + typeCell(o, 'facility', 'facilityName')
-    + templateCell(o, 'accom')
     + templateCell(o, 'facility')
-    + '<td class="cell-origin">' + originHtml(o._origin) + '</td>'
+    + templateCell(o, 'accom')
+    + '<td class="cell-origin col-tpl">' + originHtml(o._origin) + '</td>'
     + '<td class="cell-actions">'
     + '<a class="btn primary" target="_blank" rel="noopener" href="' + esc(pdfUrl(o)) + '">PDF</a>'
     + '<a class="btn" target="_blank" rel="noopener" href="' + esc(editUrl(o)) + '">Редактировать</a>'
@@ -130,11 +130,17 @@ function renderCount() {
 
 function render() {
   const excludeTest = document.getElementById('exclude-test').checked;
-  const rows = offers.filter(o => !(excludeTest && o.isTest) && offerMatches(o)).sort(compare);
+  const base = offers.filter(o => !(excludeTest && o.isTest) && offerMatches(o));
+  renderLinkCounts(base);
+  updateFilterCounts(offers.filter(o => !(excludeTest && o.isTest)));
+  const rows = applyLinkOnly(base).sort(compare);
   setFoundCount(rows.length);
   document.getElementById('rows').innerHTML = rows.map(rowHtml).join('');
   document.getElementById('tbl').classList.toggle('hide-test', excludeTest);
+  document.getElementById('tbl').classList.toggle('hide-id', document.getElementById('dev-mode').checked);
   document.getElementById('tbl').classList.toggle('hide-dates', document.getElementById('exclude-dates').checked);
+  document.getElementById('tbl').classList.toggle('hide-base', document.getElementById('exclude-base').checked);
+  document.getElementById('tbl').classList.toggle('hide-tpl', document.getElementById('exclude-tpl').checked);
   renderCount();
   markHeaders();
 }
@@ -164,7 +170,12 @@ async function init() {
   document.getElementById('tbl').hidden = false;
   document.querySelector('#tbl thead').addEventListener('click', onHeaderClick);
   document.getElementById('exclude-test').addEventListener('change', render);
+  document.getElementById('dev-mode').addEventListener('change', render);
   document.getElementById('exclude-dates').addEventListener('change', render);
+  document.getElementById('exclude-base').addEventListener('change', render);
+  document.getElementById('exclude-tpl').addEventListener('change', render);
+  document.getElementById('only-camp').addEventListener('change', render);
+  document.getElementById('only-legacy').addEventListener('change', render);
   render();
 }
 

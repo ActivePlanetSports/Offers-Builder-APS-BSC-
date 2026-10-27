@@ -51,20 +51,22 @@ function originText(origin) {
 // Страницы, которые заполняет менеджер (выделяем отдельным цветом)
 const MANAGER_PAGES = [1, 2, 3];
 
-// Номера страниц списком; страницы менеджера — отдельным классом
+// Номера страниц списком: страницы менеджера (отдельным классом) и остальные — каждые с новой строки
 function pagesHtml(list) {
-  return list.map(n => MANAGER_PAGES.includes(n) ? '<span class="pg-mgr">' + n + '</span>' : n).join(', ');
+  const mgr = list.filter(n => MANAGER_PAGES.includes(n)).map(n => '<span class="pg-mgr">' + n + '</span>');
+  const rest = list.filter(n => !MANAGER_PAGES.includes(n));
+  return [mgr.join(', '), rest.join(', ')].filter(Boolean).join('<br>');
 }
 
 // Текст для таблицы с цветом: изменённые и дефолтные — разными классами
 function originHtml(origin) {
   const parts = [];
   if (origin.changed.length) {
-    const label = origin.defaults.length ? 'Изменены стр.: ' : 'Изменены все стр.: ';
+    const label = origin.defaults.length ? 'Изменены стр.:<br>' : 'Изменены все стр.:<br>';
     parts.push('<div class="origin-changed">' + label + pagesHtml(origin.changed) + '</div>');
   }
   if (origin.defaults.length) {
-    const label = origin.changed.length ? 'Дефолтные стр.: ' : 'Данные дефолтные. Стр.: ';
+    const label = origin.changed.length ? 'Дефолтные стр.:<br>' : 'Данные дефолтные.<br>Стр.: ';
     parts.push('<div class="origin-default">' + label + pagesHtml(origin.defaults) + '</div>');
   }
   return parts.join('');
