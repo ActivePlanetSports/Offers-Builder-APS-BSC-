@@ -1,4 +1,4 @@
-// images-filters.js — фильтры страницы «Все изображения»: размер в оригинале, формат, вес
+// images-filters.js — фильтры страниц изображений: папка (если есть у картинок), размер в оригинале, формат, вес
 
 const KB = 1024;
 
@@ -17,7 +17,8 @@ const WEIGHT_BUCKETS = [
   { id: 'w5', label: '3 MB и больше', test: v => v >= 3072 * KB },
 ];
 
-const activeFilters = { size: '', format: '', weight: '' };
+const activeFilters = { folder: '', size: '', format: '', weight: '' };
+const ROOT_FOLDER = '(корень)';
 let filterItems  = [];
 let refreshQueued = false;
 
@@ -35,6 +36,7 @@ function bucketId(buckets, value) {
 function itemValue(item, key) {
   if (key === 'size')   return bucketId(SIZE_BUCKETS, sizeValue(item));
   if (key === 'weight') return bucketId(WEIGHT_BUCKETS, item.size);
+  if (key === 'folder') return item.folder || ROOT_FOLDER;
   return item.format;
 }
 
@@ -59,7 +61,9 @@ function applyFilters() {
 
   document.querySelectorAll('#filters-sidebar .chip').forEach(chip => {
     const n = chip.querySelector('.chip-count');
-    n.textContent = countFor(chip.dataset.filter, chip.dataset.value);
+    const count = countFor(chip.dataset.filter, chip.dataset.value);
+    n.textContent = count;
+    chip.classList.toggle('chip--zero', count === 0);
   });
 
   const counter = document.getElementById('count-total');
@@ -86,25 +90,30 @@ function makeChip(key, value, label) {
   return chip;
 }
 
-function makeFilterRow(title, key, options) {
+// noAll — не добавлять чип «Все» (нужно, когда значения одного фильтра разложены по нескольким блокам)
+function makeFilterRow(title, key, options, noAll) {
   const row = document.createElement('div');
   row.className = 'filter-row';
 
   const label = document.createElement('span');
   label.className = 'filter-label';
   label.textContent = title;
+  label.addEventListener('click', () => row.classList.toggle('collapsed'));
   row.appendChild(label);
 
   const chips = document.createElement('div');
   chips.className = 'chips';
-  chips.appendChild(makeChip(key, '', 'Все'));
+  if (!noAll) chips.appendChild(makeChip(key, '', 'Все'));
   options.forEach(o => chips.appendChild(makeChip(key, o.value, o.label)));
 
   chips.addEventListener('click', e => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
-    activeFilters[key] = chip.dataset.value;
-    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === chip));
+    // повторный клик по выбранному значению снимает фильтр (возврат к «Все»)
+    const value = activeFilters[key] === chip.dataset.value ? '' : chip.dataset.value;
+    activeFilters[key] = value;
+    document.querySelectorAll('#filters-sidebar .chip[data-filter="' + key + '"]')
+      .forEach(c => c.classList.toggle('on', c.dataset.value === value));
     applyFilters();
   });
 
@@ -124,6 +133,8 @@ function buildFilters(items) {
     formats.map(f => ({ value: f, label: f }))));
   side.appendChild(makeFilterRow('Вес файла', 'weight',
     WEIGHT_BUCKETS.map(b => ({ value: b.id, label: b.label }))));
+  // папки — только там, где у картинок есть поле folder (каталог R2)
+  if (items.some(i => i.folder !== undefined)) addFolderRows(side, items);
 
   applyFilters();
 }

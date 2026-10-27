@@ -1,3 +1,40 @@
 /* r2-catalog.css — дополнения к images.css для страницы «Каталог изображений R2» */
 
 .images-main .images-grid { margin-top: 0; }
+
+/* ширина панели фильтров */
+.filters-sidebar { flex: 0 0 400px; }
+
+/* сортировка над карточками */
+.sort-bar { display: flex; justify-content: flex-start; margin-bottom: 16px; }
+
+.sort-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sort-select {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sort-select:hover { border-color: var(--text); }
+
+/* карточки: длинные имена и пути переносятся, не выходят за рамку */
+.image-card, .image-body { min-width: 0; }
+.image-caption, .image-page { overflow-wrap: anywhere; }
+
+/* лого чуть светлее при наведении */
+.header-logo { transition: filter 0.15s; }
+.header-logo:hover { filter: brightness(1.2); }

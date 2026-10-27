@@ -37,9 +37,24 @@ function buildSiteMenu(box) {
     list.appendChild(a);
   });
 
-  btn.addEventListener('click', e => { e.stopPropagation(); list.hidden = !list.hidden; });
-  document.addEventListener('click', () => { list.hidden = true; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') list.hidden = true; });
+  // наведение открывает меню, клик закрепляет его открытым (повторный клик закрывает)
+  let pinned = false;
+  let timer = 0;
+  const open = () => { clearTimeout(timer); list.hidden = false; };
+  const close = () => { clearTimeout(timer); list.hidden = true; pinned = false; };
+
+  box.addEventListener('mouseenter', open);
+  box.addEventListener('mouseleave', () => {
+    if (!pinned) timer = setTimeout(() => { list.hidden = true; }, 250);
+  });
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (pinned) { close(); return; }
+    pinned = true;
+    open();
+  });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   box.appendChild(btn);
   box.appendChild(list);
 }

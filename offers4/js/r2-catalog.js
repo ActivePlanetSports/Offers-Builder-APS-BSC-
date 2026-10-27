@@ -26,7 +26,9 @@ async function loadR2Items() {
   const res = await fetch(R2_LIST_URL);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const list = await res.json();
-  return list.map(d => {
+  // ключи, оканчивающиеся на «/», — пустые папки (маркеры): только в фильтр, карточек нет
+  emptyFolders = list.filter(d => d.key.endsWith('/')).map(d => d.key.replace(/\/+$/, ''));
+  return list.filter(d => !d.key.endsWith('/')).map(d => {
     const parts = d.key.split('/');
     return {
       url:      d.url,
@@ -117,7 +119,7 @@ function renderCard(item) {
   body.className = 'image-body';
   body.innerHTML =
     '<div class="image-caption">' + esc(item.fileName) + '</div>' +
-    '<div class="image-page">' + esc(item.folder) + '</div>' +
+    '<div class="image-page">' + esc(item.folder).replace(/\//g, '/<wbr>') + '</div>' +
     (sizeKb ? '<div class="image-file">' + sizeKb + '</div>' : '') +
     (date ? '<div class="image-date">Загружено: ' + date + '</div>' : '');
   body.appendChild(renderActions(item));
@@ -145,6 +147,7 @@ function render(items) {
   const grid = document.createElement('div');
   grid.className = 'images-grid';
   items.forEach(item => grid.appendChild(renderCard(item)));
+  main.appendChild(buildSortBar(items, grid));
   main.appendChild(grid);
   buildFilters(items);
 }

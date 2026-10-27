@@ -31,7 +31,8 @@ body {
 .top h1 { margin: 0; font-size: 15px; }
 .top-left { display: flex; align-items: center; gap: 20px; }
 .top-right { display: flex; align-items: center; gap: 16px; }
-.top-logo { display: block; height: 60px; width: auto; }
+.top-logo { display: block; height: 60px; width: auto; transition: filter 0.15s; }
+.top-logo:hover { filter: brightness(1.2); }
 .top-note { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .top-count { color: var(--muted); font-size: 13px; }
 

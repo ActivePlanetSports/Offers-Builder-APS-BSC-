@@ -1,0 +1,53 @@
+/* filters-scroll.css — левая панель фильтров: свой скролл в тёмной теме и сворачивание блоков */
+
+:root { color-scheme: dark; }
+
+.filters-sidebar {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.filters-sidebar::-webkit-scrollbar { width: 6px; }
+.filters-sidebar::-webkit-scrollbar-track { background: transparent; }
+.filters-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 3px; }
+.filters-sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.45); }
+
+/* заголовок блока — кнопка сворачивания */
+.filter-row .filter-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-row .filter-label:hover { color: var(--text); }
+
+.filter-row .filter-label::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.filter-row.collapsed .filter-label::after { transform: rotate(-45deg); }
+.filter-row.collapsed .chips { display: none; }
+
+/* длинные названия переносятся и не заходят под скролл (справа всегда остаётся отступ 8 px) */
+.filter-row { min-width: 0; }
+.filter-row .chips { width: 100%; }
+.filter-row .chip { max-width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.filter-row .chip-count { flex: none; white-space: nowrap; overflow-wrap: normal; }
+
+/* скрытые фильтром карточки: .image-card (display: flex) в images.css перебивал .hidden */
+.image-card.hidden { display: none; }
+
+/* пустые значения фильтра (0 картинок) — серые */
+.filter-row .chip--zero { opacity: 0.4; border-style: dashed; }

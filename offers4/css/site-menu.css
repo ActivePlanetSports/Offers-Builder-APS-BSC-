@@ -9,12 +9,12 @@
   width: 40px;
   height: 40px;
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line, var(--border));
   border-radius: 8px;
   cursor: pointer;
 }
 
-.sm-btn:hover { border-color: var(--blue-hi); }
+.sm-btn:hover { border-color: var(--blue-hi, #4a87ee); }
 
 .sm-list {
   position: absolute;
@@ -23,8 +23,8 @@
   z-index: 50;
   min-width: 280px;
   padding: 6px;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: var(--panel, #111826);
+  border: 1px solid var(--line, var(--border));
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
@@ -41,4 +41,4 @@
 }
 
 .sm-list a:hover { background: rgba(74, 135, 238, 0.18); }
-.sm-list a.current { color: var(--blue-hi); font-weight: 600; }
+.sm-list a.current { color: var(--blue-hi, #4a87ee); font-weight: 600; }
