@@ -446,6 +446,21 @@ function buildFields(pageNum) {
   });
 }
 
+// Поля с dynamic: true (например заголовок стр. 5) следуют за спортом, пока их не правили вручную:
+// при смене спорта обновляем текст в панели, если в fieldData нет своего значения
+function refreshDynamicFields() {
+  Object.keys(FIELDS).forEach(function(pageNum) {
+    (FIELDS[pageNum] || []).forEach(function(f) {
+      if (!f.dynamic) return;
+      var own = fieldData[pageNum] && fieldData[pageNum][f.key];
+      var input = document.getElementById('field-' + pageNum + '-' + f.key);
+      if (!input || (own != null && String(own).trim() !== '')) return;
+      input.value = typeof f.def === 'function' ? f.def(meta) : (f.def || '');
+      autoResize(input);
+    });
+  });
+}
+
 function scheduleApply(pageNum) {
   clearTimeout(pendingApply);
   pendingApply = setTimeout(function() {

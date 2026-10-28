@@ -28,6 +28,7 @@ function buildRightPanel() {
         b.classList.toggle('active', b.dataset.sport === meta.sport);
       });
       autoTitle();
+      refreshDynamicFields();
       loadSlide(currentPage);
     });
   });
@@ -55,6 +56,7 @@ function buildRightPanel() {
           b.classList.toggle('active', b.dataset.sport === meta.sport);
         });
         autoTitle();
+        refreshDynamicFields();
         loadSlide(currentPage);
       });
       btnAddSport.parentNode.insertBefore(btn, btnAddSport);
@@ -63,6 +65,7 @@ function buildRightPanel() {
         b.classList.toggle('active', b.dataset.sport === meta.sport);
       });
       autoTitle();
+      refreshDynamicFields();
       loadSlide(currentPage);
       inputSport.value = '';
       inputSport.classList.add('hidden');

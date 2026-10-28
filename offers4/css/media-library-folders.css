@@ -102,3 +102,18 @@
 .ml-fgroup.collapsed .ml-fgroup-body { display: none; }
 .ml-fgroup-body { padding: 12px 0 0 10px; border-left: 1px solid var(--border); }
 .ml-fsec--bare .ml-fsec-title { display: none; }
+
+/* Compact cards in narrow layout */
+@media (max-width: 1100px) {
+  .ml-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .ml-photo-thumb { aspect-ratio: 16 / 10; }
+  .ml-photo-name { font-size: 12px; padding: 6px 8px 2px; }
+  .ml-photo-info, .ml-photo-meta { font-size: 11px; padding-left: 8px; padding-right: 8px; }
+  .ml-photo-tags { padding: 0 8px 4px; }
+  .ml-photo-actions { margin: 0 8px 6px; }
+}
+
+/* Wrapping of long text in cards */
+.ml-photo-card { min-width: 0; }
+.ml-photo-name, .ml-photo-meta, .ml-photo-info, .ml-usage-link { overflow-wrap: anywhere; word-break: normal; }
+.ml-photo-card .ml-photo-name { word-break: normal; }

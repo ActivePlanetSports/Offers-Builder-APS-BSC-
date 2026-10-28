@@ -14,6 +14,15 @@ function versionPageIds(version) {
   return (v && v.pageIds) ? v.pageIds : null; // null = все страницы
 }
 
+// Заголовок стр. 5 по виду спорта (поле page-title с dynamic: true следует за спортом, пока его не правили вручную)
+const SPORT_FACILITY_TITLES = {
+  football:   'Football Fields',
+  swimming:   'Swimming Pools',
+  athletics:  'Athletics Track & Field',
+  basketball: 'Basketball Courts',
+  tennis:     'Tennis Courts',
+};
+
 const PAGES = [
   { id: 1,  label: 'Cover',        count: 5, file: p => '01-' + p.sport + '.html' },
   { id: 2,  label: 'Prices',       count: 4, file: () => '02.html' },
@@ -132,7 +141,8 @@ const FIELDS = {
     { type: 'fontsize', key: 'photo-2-y', label: 'Photo 2 vertical offset', def: 50, min: 0, max: 100, unit: '%' },
     { key: 'photo-2', label: 'Photo 2', type: 'photo', hint: 'Fill in', target: '#p05-photo2', size: '2480 × 1654 px', cap: { key: 'cap2', def: 'Professional natural grass pitch — field level view', hint: 'Fill in' }, category: 'Sports Facility' },
     { type: 'section', label: 'Header' },
-    { key: 'page-title', label: 'Header title', type: 'text', locked: true, def: 'Football Fields' },
+    { key: 'page-title', label: 'Header title', type: 'text', locked: true, dynamic: true,
+      def: function(m) { return SPORT_FACILITY_TITLES[m && m.sport] || 'Sports Facilities'; } },
   ],
   6: [
     { type: 'fontsize', key: 'photo-main-h', label: 'Main photo height (default — 220px)', def: 220, min: 100, max: 400 },

@@ -175,6 +175,9 @@ function loadSlide() {
       doc.head.appendChild(s);
       if (slide && typeof applyPageNumber === 'function') applyPageNumber(doc, slide.pageNum, { version: state.version });
       if (slide && slide.pageNum === 1 && typeof applyPage1 === 'function') applyDemoCountry(doc);
+      if (slide && slide.pageNum !== 1 && typeof withDynamicDefaults === 'function') {
+        applyPageN(doc, slide.pageNum, withDynamicDefaults(FIELDS[slide.pageNum], {}, { sport: state.sport }));
+      }
     } catch (e) {}
   };
   frame.src = slide?.src || '';

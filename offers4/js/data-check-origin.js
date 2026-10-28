@@ -11,15 +11,17 @@ function findFieldDef(pageNum, key) {
 }
 
 // Значение изменено, если оно не пустое и не равно дефолту поля
-function isChangedValue(def, value) {
+// Дефолт может быть функцией от оффера (спорт, бренд), например заголовок стр. 5
+function isChangedValue(def, value, offer) {
   const v = String(value == null ? '' : value).trim();
   if (!v) return false;
   if (!def || def.def == null) return true;
-  return v !== String(def.def).trim();
+  const base = typeof def.def === 'function' ? def.def(offer || {}) : def.def;
+  return v !== String(base).trim();
 }
 
-function isPageChanged(pageNum, pageData) {
-  return Object.keys(pageData || {}).some(key => isChangedValue(findFieldDef(pageNum, key), pageData[key]));
+function isPageChanged(pageNum, pageData, offer) {
+  return Object.keys(pageData || {}).some(key => isChangedValue(findFieldDef(pageNum, key), pageData[key], offer));
 }
 
 // Страницы, которые не учитываем: 9, 10, 11, 12 и 13
@@ -36,7 +38,7 @@ function offerOrigin(o) {
   const data = offerPagesData(o);
   const result = { changed: [], defaults: [] };
   offerPageNumbers(o).forEach(n => {
-    (isPageChanged(n, data[n]) ? result.changed : result.defaults).push(n);
+    (isPageChanged(n, data[n], o) ? result.changed : result.defaults).push(n);
   });
   return result;
 }

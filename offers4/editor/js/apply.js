@@ -33,6 +33,17 @@ function getFieldDef(fields, key, meta) {
   return typeof f.def === 'function' ? (f.def(meta) || '') : (f.def || '');
 }
 
+// Поля с dynamic: true (дефолт зависит от спорта или бренда): пока значения нет или оно пустое, берём дефолт по meta
+function withDynamicDefaults(fields, data, meta) {
+  const out = Object.assign({}, data);
+  (fields || []).forEach(function(f) {
+    if (f.dynamic && (out[f.key] == null || String(out[f.key]).trim() === '')) {
+      out[f.key] = getFieldDef(fields, f.key, meta);
+    }
+  });
+  return out;
+}
+
 function applyPage1(doc, data, meta, fields) {
   // Offer label + flag
   const label = doc.querySelector('.offer-label');
@@ -173,7 +184,7 @@ function applyToIframe(iframe, pageNum, data, meta, fields) {
     if (pageNum === 1) {
       applyPage1(doc, data, meta, fields);
     } else {
-      applyPageN(doc, pageNum, data);
+      applyPageN(doc, pageNum, withDynamicDefaults(fields, data, meta));
     }
     applyPhotos(doc, fields, data);
     applyPageNumber(doc, pageNum, meta);
