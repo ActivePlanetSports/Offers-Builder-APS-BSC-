@@ -6,6 +6,7 @@
   <title>Медиатека · ActivePlanet</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/media-library.css?v=12">
+  <link rel="stylesheet" href="css/media-library-folders.css?v=2">
 </head>
 <body>
 
@@ -29,6 +30,11 @@
           <button class="ml-chip" data-source="library">Media library</button>
           <button class="ml-chip" data-source="r2">R2 catalog images / Картинки каталога R2</button>
         </div>
+      </div>
+
+      <div class="ml-field" id="ml-folder-field" hidden>
+        <div class="ml-field-label">Folder</div>
+        <div id="ml-folders"></div>
       </div>
 
       <div class="ml-field">
@@ -83,7 +89,10 @@
     </div>
 
     <div class="ml-content">
-      <div class="ml-path" id="ml-path"></div>
+      <div class="ml-toolbar">
+        <div class="ml-path" id="ml-path"></div>
+        <label class="ml-sort-label">Сортировка <select class="ml-sort" id="ml-sort"></select></label>
+      </div>
 
       <div class="ml-grid" id="ml-grid"></div>
     </div>
@@ -96,9 +105,11 @@
 
   <script src="js/api.js?v=2"></script>
   <script src="js/media-library-usage.js?v=1"></script>
-  <script src="js/media-library-r2.js?v=1"></script>
+  <script src="js/media-library-r2.js?v=2"></script>
+  <script src="js/images-folders.js?v=4"></script>
   <script src="js/media-library-grid.js?v=8"></script>
-  <script src="js/media-library.js?v=11"></script>
+  <script src="js/media-library-folders.js?v=2"></script>
+  <script src="js/media-library.js?v=12"></script>
   <script src="js/versions.js"></script>
   <script src="js/app-version.js"></script>
 </body>

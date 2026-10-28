@@ -45,18 +45,52 @@ function folderTop(folder) {
   return FOLDER_TOPS.includes(top) ? top : 'other';
 }
 
-// Один чип «Все» на весь фильтр, дальше блоки с папками
+const FOLDER_TOP_TITLES = { shared: 'Shared', aps: 'APS', bsc: 'BSC', other: 'Другие' };
+
+// Заголовок блока без первой части пути (она уже в названии группы)
+function relTitle(title) {
+  return title.split(' / ').slice(1).join(' / ');
+}
+
+// Группы верхнего уровня (Shared / APS / BSC / Другие), внутри — блоки по подпапкам
+function folderGroups(folders) {
+  return FOLDER_TOPS.concat('other').map(top => {
+    const list = folders.filter(f => folderTop(f) === top);
+    if (!list.length) return null;
+    const sections = top === 'other' ? [{ title: '', folders: list }]
+      : splitSection(list, 1).map(sec => ({ title: relTitle(sec.title), folders: sec.folders }));
+    return { top, title: FOLDER_TOP_TITLES[top], folders: list, sections };
+  }).filter(Boolean);
+}
+
+// Группа в левой панели: заголовок сворачивает всё внутри, внутри блоки тоже сворачиваются
+function makeFolderGroup(g, items) {
+  const group = document.createElement('div');
+  group.className = 'filter-group';
+
+  const total = items.filter(i => folderTop(itemValue(i, 'folder')) === g.top).length;
+  const head = document.createElement('div');
+  head.className = 'filter-group-title';
+  head.innerHTML = g.title + ' <span class="filter-group-count">' + total + '</span>';
+  head.addEventListener('click', () => group.classList.toggle('collapsed'));
+  group.appendChild(head);
+
+  const body = document.createElement('div');
+  body.className = 'filter-group-body';
+  g.sections.forEach(sec => {
+    const options = sec.folders.map(f => ({ value: f, label: f }));
+    const row = makeFilterRow(sec.title, 'folder', options, true);
+    if (!sec.title) row.classList.add('filter-row--bare');
+    body.appendChild(row);
+  });
+  group.appendChild(body);
+  return group;
+}
+
+// Один чип «Все» на весь фильтр, дальше группы с папками
 function addFolderRows(side, items) {
   const used = items.map(i => itemValue(i, 'folder'));
   const folders = [...new Set(used.concat(emptyFolders))].sort();
   side.appendChild(makeFilterRow('Папка', 'folder', []));
-  FOLDER_TOPS.concat('other').forEach(top => {
-    const list = folders.filter(f => folderTop(f) === top);
-    if (!list.length) return;
-    const sections = top === 'other' ? [{ title: 'Другие', folders: list }] : splitSection(list, 1);
-    sections.forEach(s => {
-      const options = s.folders.map(f => ({ value: f, label: f }));
-      side.appendChild(makeFilterRow(s.title, 'folder', options, true));
-    });
-  });
+  folderGroups(folders).forEach(g => side.appendChild(makeFolderGroup(g, items)));
 }

@@ -12,7 +12,7 @@ const ML_COUNTRIES = [
   'USA',
 ];
 
-const mlState = { type: '', category: '', source: '' };
+const mlState = { type: '', category: '', source: '', folder: '', sort: 'new' };
 
 let mlOffers = []; // все офферы — источник городов для повторного использования
 
@@ -132,6 +132,7 @@ function mlContains(value, query) {
 }
 
 function mlApplyFilter() {
+  mlShowFolderBlock();
   const country  = document.getElementById('ml-country').value;
   const city     = document.getElementById('ml-city').value;
   const facility = document.getElementById('ml-facility').value;
@@ -139,9 +140,10 @@ function mlApplyFilter() {
     (!mlState.source || (f.source === 'r2') === (mlState.source === 'r2')) &&
     (!mlState.type || f.type === mlState.type) &&
     (!mlState.category || f.category === mlState.category) &&
+    (!mlState.folder || (f.source === 'r2' && f.folder === mlState.folder)) &&
     mlContains(f.country, country) && mlContains(f.city, city) && mlContains(f.facility, facility));
   document.getElementById('ml-path').textContent = 'Показано ' + list.length + ' из ' + mlAll.length;
-  renderGrid(list);
+  renderGrid(mlSortList(list));
 }
 
 async function mlLoadAll() {
@@ -156,6 +158,7 @@ async function mlLoadAll() {
     let r2 = [];
     try { r2 = await mlFetchR2List(); } catch (e) { r2 = []; }
     mlAll = library.concat(r2);
+    mlBuildFolders();
     mlApplyFilter();
   } catch (e) {
     grid.innerHTML = '<div class="ml-empty">Ошибка загрузки списка: ' + e.message + '</div>';
@@ -198,6 +201,7 @@ function mlResetFilters() {
   mlState.type = '';
   mlState.category = '';
   mlState.source = '';
+  mlState.folder = '';
   document.querySelectorAll('.ml-chip').forEach(b => b.classList.remove('on'));
   ['ml-country', 'ml-city', 'ml-facility'].forEach(id => { document.getElementById(id).value = ''; });
   updateCityDatalist();
@@ -210,6 +214,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   initChips('ml-source-chips', 'source', 'source');
   initCountryDatalist();
   initUpload();
+  mlInitSort();
+  mlInitFolderClicks();
   initPickerBanner();
   await loadMlOffers();
   prefillFromParams();

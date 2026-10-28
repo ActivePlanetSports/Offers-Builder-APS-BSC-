@@ -1,0 +1,104 @@
+/* media-library-folders.css — фильтр папок и сортировка в медиатеке */
+
+.ml-field[hidden] { display: none; }
+
+/* блок папок: заголовок раздела сворачивает его чипы */
+.ml-fsec { margin-bottom: 12px; }
+.ml-fsec:last-child { margin-bottom: 0; }
+
+.ml-fsec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ml-fsec-title:hover { color: var(--text); }
+
+.ml-fsec-title::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.ml-fsec.collapsed .ml-fsec-title::after { transform: rotate(-45deg); }
+.ml-fsec.collapsed .ml-chips { display: none; }
+
+/* длинные названия переносятся, цифра не разрывается */
+.ml-fsec .ml-chip { max-width: 100%; padding: 6px 10px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.ml-chip-count { flex: none; white-space: nowrap; overflow-wrap: normal; opacity: 0.6; font-weight: 400; font-size: 11px; }
+.ml-chip--zero { opacity: 0.4; border-style: dashed; }
+
+/* строка над карточками: счётчик слева, сортировка справа */
+.ml-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.ml-toolbar .ml-path { margin-bottom: 0; }
+
+.ml-sort-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ml-sort {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.ml-sort:hover { border-color: var(--text); }
+
+/* группа Shared / APS / BSC: заголовок сворачивает всё внутри, внутри блоки с отступом */
+.ml-fgroup { margin-bottom: 16px; }
+.ml-fgroup:last-child { margin-bottom: 0; }
+
+.ml-fgroup-title {
+  display: flex;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ml-fgroup-title::after {
+  content: '';
+  margin-left: 8px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.ml-fgroup-count { margin-left: auto; color: var(--muted); font-weight: 400; }
+.ml-fgroup.collapsed .ml-fgroup-title::after { transform: rotate(-45deg); }
+.ml-fgroup.collapsed .ml-fgroup-body { display: none; }
+.ml-fgroup-body { padding: 12px 0 0 10px; border-left: 1px solid var(--border); }
+.ml-fsec--bare .ml-fsec-title { display: none; }

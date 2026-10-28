@@ -51,3 +51,38 @@
 
 /* пустые значения фильтра (0 картинок) — серые */
 .filter-row .chip--zero { opacity: 0.4; border-style: dashed; }
+
+/* группа папок (Shared / APS / BSC): свой заголовок и сворачивание, внутри блоки с отступом */
+.filter-group { width: 100%; }
+
+.filter-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-group-title::after {
+  content: '';
+  margin-left: 8px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.filter-group-count { margin-left: auto; color: var(--muted); font-weight: 400; }
+.filter-group.collapsed .filter-group-title::after { transform: rotate(-45deg); }
+.filter-group.collapsed .filter-group-body { display: none; }
+.filter-group-body { display: flex; flex-direction: column; gap: 16px; padding: 12px 0 0 10px; border-left: 1px solid var(--border); }
+.filter-row--bare .filter-label { display: none; }

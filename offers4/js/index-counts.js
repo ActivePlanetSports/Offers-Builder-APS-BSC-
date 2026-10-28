@@ -30,7 +30,8 @@ async function loadR2Count() {
   try {
     const res  = await fetch(R2_LIST_URL);
     const list = await res.json();
-    if (el) el.textContent = '(' + list.length + ')';
+    // ключи на «/» — папки, не картинки
+    if (el) el.textContent = '(' + list.filter(d => !d.key.endsWith('/')).length + ')';
   } catch (e) {
     if (el) el.textContent = '';
   }
